@@ -760,3 +760,15 @@ details.faq p {
     font-size: 30px;
   }
 }
+
+/* Django form feedback */
+.form-error,
+.errorlist {
+  color: #b91c1c;
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+.errorlist {
+  list-style: none;
+  padding: 0;
+}

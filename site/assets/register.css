@@ -1,0 +1,543 @@
+/* Uruhushya Academy registration — translated from the exact Figma frames
+   "02 | Registration (mobile)" (1:1038) and "D2 - Registration (desktop)" (75:240).
+   Scoped to core/register.html; the shared style.css is untouched. */
+
+:root {
+  --rg-green: #0e7347;
+  --rg-navy: #1a2b6d;
+  --rg-ink: #0f1b2d;
+  --rg-muted: #5a6670;
+  --rg-soft: #6b7a85;
+  --rg-line: #d8e3dd;
+  --rg-input-line: #c8ddd5;
+  --rg-mint: #dcf0e8;
+  --rg-gold: #f2c200;
+  --rg-header-mint: #a8d9bf;
+  --rg-white: #ffffff;
+  --rg-error: #d14343;
+}
+
+.rg-mobile,
+.rg-desktop {
+  display: none;
+}
+
+.rg-form-errors,
+.rg-field-error {
+  margin: 0;
+  color: var(--rg-error);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.rg-form-errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.rg-required {
+  color: var(--rg-error);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.rg-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 2px solid var(--rg-green);
+  border-radius: 4px;
+  background: var(--rg-white);
+  cursor: pointer;
+}
+.rg-checkbox:checked {
+  background: var(--rg-green);
+}
+.rg-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--rg-white);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.rg-submit {
+  border: 0;
+  border-radius: 12px;
+  background: var(--rg-green);
+  color: var(--rg-white);
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rg-submit span {
+  white-space: nowrap;
+}
+
+/* ── 02 | Registration (mobile): frame 1:1038 ─────────────────── */
+@media (max-width: 719px) {
+  body {
+    background: var(--rg-white);
+  }
+
+  .rg-mobile {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    min-height: 1180px;
+    margin: 0 auto;
+    background-color: var(--rg-white);
+    background-image: url("figma/7b70d.png");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 45.5px 222.5px;
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  .rg-mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 16px;
+    background: var(--rg-white);
+  }
+  .rg-logo {
+    position: relative;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+  }
+  .rg-logo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+  .rg-mobile-title {
+    margin: 0;
+    color: var(--rg-ink);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.32;
+    white-space: nowrap;
+    word-break: break-word;
+  }
+
+  .rg-mobile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    padding: 24px 20px;
+  }
+  .rg-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    word-break: break-word;
+  }
+  .rg-intro-title,
+  .rg-intro-copy {
+    width: 100%;
+    margin: 0;
+    word-break: break-word;
+  }
+  .rg-intro-title {
+    color: var(--rg-ink);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .rg-intro-copy {
+    color: var(--rg-muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .rg-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    word-break: break-word;
+  }
+  .rg-field-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--rg-line);
+    border-radius: 12px;
+    background: var(--rg-white);
+  }
+  .rg-field-label {
+    color: var(--rg-muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.32;
+    white-space: nowrap;
+  }
+  .rg-card-input {
+    width: 100%;
+    min-width: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--rg-ink);
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .rg-card-input::placeholder {
+    color: var(--rg-ink);
+    opacity: 1;
+    font-weight: 600;
+  }
+
+  .rg-liveness-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    padding: 20px;
+    border: 1px solid var(--rg-line);
+    border-radius: 16px;
+    background: var(--rg-white);
+    word-break: break-word;
+  }
+  .rg-liveness-title {
+    margin: 0;
+    color: var(--rg-ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.32;
+    white-space: nowrap;
+  }
+  .rg-liveness-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 180px;
+    border-radius: 16px;
+    background: var(--rg-mint);
+  }
+  .rg-liveness-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 36px;
+    background: var(--rg-white);
+  }
+  .rg-liveness-figure span {
+    color: var(--rg-green);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .rg-liveness-copy {
+    min-width: 100%;
+    width: min-content;
+    margin: 0;
+    color: var(--rg-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    word-break: break-word;
+  }
+  .rg-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rg-liveness-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--rg-green);
+    color: var(--rg-white);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .rg-liveness-button span {
+    white-space: nowrap;
+  }
+
+  .rg-submit {
+    width: 100%;
+    height: 52px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .rg-privacy {
+    width: 100%;
+    margin: 0;
+    color: var(--rg-muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    word-break: break-word;
+  }
+}
+
+/* ── D2 - Registration (desktop): frame 75:240 ────────────────── */
+@media (min-width: 720px) {
+  body {
+    background: var(--rg-white);
+  }
+
+  .rg-desktop {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .rg-desktop-frame {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--rg-white);
+    background-image: url("figma/7b70d.png");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 45.5px 222.5px;
+  }
+
+  .rg-desktop-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .rg-header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 64px;
+    padding: 0 48px;
+    background: var(--rg-navy);
+  }
+  .rg-header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .rg-header-overline {
+    margin: 0;
+    color: var(--rg-header-mint);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .rg-header-title {
+    margin: 0;
+    color: var(--rg-white);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .rg-header-right {
+    position: relative;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+  }
+  .rg-checkered {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    height: 16px;
+    overflow: hidden;
+  }
+  .rg-checkered span {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 16px;
+  }
+  .rg-checkered span:nth-child(odd) {
+    background: var(--rg-gold);
+  }
+  .rg-checkered span:nth-child(even) {
+    background: var(--rg-navy);
+  }
+
+  .rg-desktop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    padding: 64px;
+  }
+  .rg-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    width: 500px;
+    max-width: 100%;
+    padding: 32px;
+    border: 1px solid var(--rg-input-line);
+    border-radius: 20px;
+    background: var(--rg-white);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+  }
+  .rg-card-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .rg-card-title {
+    margin: 0;
+    color: var(--rg-ink);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: normal;
+  }
+  .rg-card-subtitle {
+    margin: 0;
+    color: var(--rg-soft);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  /* The Figma card is one 24px-gap stack; display:contents lets the form's
+     children participate in that same stack. */
+  .rg-form-desktop {
+    display: contents;
+  }
+  .rg-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+  }
+  .rg-field-heading,
+  .rg-field-heading-single {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .rg-field-label {
+    color: var(--rg-ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .rg-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--rg-input-line);
+    border-radius: 12px;
+    outline: 0;
+    background: var(--rg-white);
+    color: var(--rg-soft);
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+    appearance: none;
+  }
+  .rg-input::placeholder {
+    color: var(--rg-soft);
+    opacity: 1;
+  }
+  .rg-input:focus {
+    border-color: var(--rg-green);
+  }
+  select.rg-input {
+    background-image: linear-gradient(45deg, transparent 50%, var(--rg-soft) 50%),
+      linear-gradient(135deg, var(--rg-soft) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 36px;
+  }
+
+  .rg-terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    color: var(--rg-ink);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    word-break: break-word;
+    cursor: pointer;
+  }
+  .rg-submit-desktop {
+    width: 100%;
+    height: 48px;
+    font-size: 15px;
+    line-height: normal;
+  }
+  .rg-signin-line {
+    width: 100%;
+    margin: 0;
+    color: var(--rg-soft);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .rg-signin-line a {
+    color: var(--rg-green);
+    font-weight: 700;
+  }
+}
