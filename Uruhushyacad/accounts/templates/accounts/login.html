@@ -1,0 +1,43 @@
+{% extends "core/base.html" %}
+
+{% block title %}Login — Uruhushya Academy{% endblock %}
+
+{% block content %}
+
+<div class="wrap-narrow">
+  <h2>Welcome Back</h2>
+  <p class="sub">Log in to continue your course.</p>
+
+  <form method="post" action="{% url 'core:login' %}">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}
+      <p class="form-error">{{ error }}</p>
+    {% endfor %}
+
+    <label for="{{ form.identifier.id_for_label }}">Email</label>
+    {{ form.identifier }}
+    {{ form.identifier.errors }}
+
+    <label for="{{ form.password.id_for_label }}">Password</label>
+    {{ form.password }}
+    {{ form.password.errors }}
+
+    <button class="btn btn-green btn-block" style="margin-top:4px">SIGN IN →</button>
+  </form>
+
+  <p style="margin-top:14px;font-size:14px">
+    {# TODO: wire to SMS/email password recovery (FR-06) #}
+    <a href="#" style="color:var(--green)">Forgot password?</a>
+  </p>
+</div>
+
+<div class="wrap-narrow">
+  <div class="panel">
+    <h3>Resume Course</h3>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Keep where you left off.</p>
+    {# TODO: link to the lessons app once it exists #}
+    <a class="btn btn-green btn-block" href="#">Continue 4/6 — Module 3</a>
+  </div>
+</div>
+
+{% endblock %}

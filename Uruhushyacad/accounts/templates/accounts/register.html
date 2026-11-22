@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+
+{% block title %}Register — Uruhushya Academy{% endblock %}
+
+{% block content %}
+
+<div class="wrap-narrow">
+  <h2>CREATE YOUR ACCOUNT</h2>
+  <p class="sub">Choose your study region to continue.</p>
+
+  <form method="post" action="{% url 'core:register' %}">
+    {% csrf_token %}
+    <div class="panel">
+      <label class="option sel">
+        <input type="radio" name="region" value="kigali" checked>
+        Rwanda · Kigali <span style="margin-left:auto;font-size:12px;opacity:.7">(recommended)</span>
+      </label>
+      <label class="option">
+        <input type="radio" name="region" value="other_district">
+        Rwanda · Other district
+      </label>
+      <label class="option">
+        <input type="radio" name="region" value="east_africa">
+        East Africa · Kenya / Uganda / Tanzania
+      </label>
+    </div>
+
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+
+    <button class="btn btn-green btn-block">CONTINUE →</button>
+    <p style="margin-top:14px;font-size:12px;color:var(--muted)">By continuing you accept our Terms &amp; Privacy Policy.</p>
+  </form>
+</div>
+
+{% endblock %}

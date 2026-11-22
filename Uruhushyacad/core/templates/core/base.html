@@ -1,0 +1,71 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Uruhushya Academy{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% block contact %}
+<div class="contact-strip">
+  <div class="container">
+    <span>(+250) 788 123 456 · info@uruhushya.academy</span>
+    <span>Mon–Sat 7:00–20:00</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block header %}
+<header class="topbar">
+  <div class="container">
+    <div class="brand"><a href="{% url 'core:home' %}">Uruhushya Academy</a></div>
+    <nav class="nav-links">
+      <a href="{% url 'core:home' %}"{% if active == 'home' %} style="text-decoration:underline"{% endif %}>Home</a>
+      <a href="{% url 'core:courses' %}"{% if active == 'courses' %} style="text-decoration:underline"{% endif %}>Courses</a>
+      <a href="{% url 'core:faq' %}"{% if active == 'faq' %} style="text-decoration:underline"{% endif %}>FAQ</a>
+      <a href="{% url 'core:contact' %}"{% if active == 'contact' %} style="text-decoration:underline"{% endif %}>Contact</a>
+    </nav>
+    <div class="top-actions">
+      {% if user.is_authenticated %}
+        <span style="font-size:13px;margin-right:8px">{{ user.get_short_name|default:user.username }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-ghost" type="submit">LOGOUT</button>
+        </form>
+      {% else %}
+        <a class="btn btn-sm btn-ghost" href="{% url 'core:login' %}">LOGIN</a>
+        <a class="btn btn-sm btn-gold" href="{% url 'core:register' %}">REGISTER</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block footer %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div><div class="brand">URUHUSHYA ACADEMY</div></div>
+      <div>
+        <p>
+          <a href="{% url 'core:courses' %}">Courses</a> ·
+          <a href="{% url 'core:faq' %}">FAQ</a> ·
+          <a href="{% url 'core:contact' %}">Contact</a> · Terms
+        </p>
+      </div>
+      <div>
+        <p>info@uruhushya.academy<br>(+250) 788 123 456<br>KN 4 Ave, Kigali, Rwanda</p>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Uruhushya Academy — Rwanda's online driving school.</p>
+  </div>
+</footer>
+{% endblock %}
+
+</body>
+</html>
