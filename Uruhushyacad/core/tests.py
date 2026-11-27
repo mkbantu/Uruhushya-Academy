@@ -9,11 +9,20 @@ from .models import AuditLog, log_action
 
 class PublicPageTests(TestCase):
     def test_public_pages_render(self):
-        for name in ("home", "courses", "faq", "contact", "login", "register"):
+        templates = {
+            "home": "core/home.html",
+            "welcome": "core/home.html",
+            "courses": "core/courses.html",
+            "faq": "core/faq.html",
+            "contact": "core/contact.html",
+            "login": "core/login.html",
+            "register": "core/register.html",
+        }
+        for name, template in templates.items():
             with self.subTest(page=name):
                 response = self.client.get(reverse(f"core:{name}"))
                 self.assertEqual(response.status_code, 200)
-                self.assertTemplateUsed(response, f"core/{name}.html")
+                self.assertTemplateUsed(response, template)
 
     def test_nav_uses_named_urls(self):
         # The landing page has its own Figma header; the shared header is used elsewhere.
@@ -22,6 +31,12 @@ class PublicPageTests(TestCase):
         self.assertContains(response, reverse("core:faq"))
         self.assertContains(response, reverse("core:login"))
         self.assertContains(response, reverse("core:register"))
+
+    def test_welcome_uses_the_figma_landing_page(self):
+        response = self.client.get(reverse("core:welcome"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "core/home.html")
+        self.assertContains(response, "Get Training Certificate")
 
     def test_landing_matches_figma_frames(self):
         response = self.client.get(reverse("core:home"))

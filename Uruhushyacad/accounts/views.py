@@ -8,4 +8,4 @@ def logout_view(request):
     if request.method == "POST":
         log_action(request, "user logged out", request.user.username)
         logout(request)
-    return redirect("core:home")
+    return redirect("core:welcome")

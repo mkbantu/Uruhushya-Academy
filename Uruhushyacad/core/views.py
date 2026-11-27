@@ -13,6 +13,11 @@ def home(request):
     return render(request, "core/home.html", {"active": "home"})
 
 
+def welcome(request):
+    """Post-auth welcome destination — the Figma landing page."""
+    return render(request, "core/home.html", {"active": "home"})
+
+
 def courses(request):
     return render(request, "core/courses.html", {"active": "courses"})
 
@@ -44,7 +49,7 @@ def login_view(request):
                 login(request, user)
                 request.session.set_expiry(1209600 if form.cleaned_data["remember"] else 0)
                 log_action(request, "user logged in", user.username)
-                return redirect("core:home")
+                return redirect("core:welcome")
             form.add_error(None, "Invalid email/phone or password.")
     else:
         form = LoginForm()
@@ -55,7 +60,7 @@ def logout_view(request):
     if request.method == "POST":
         log_action(request, "user logged out", request.user.username)
         logout(request)
-    return redirect("core:home")
+    return redirect("core:welcome")
 
 
 def register_view(request):
@@ -110,7 +115,7 @@ def register_view(request):
 
                     login(request, user)
                     log_action(request, "learner registered", national_id)
-                    return redirect("core:home")
+                    return redirect("core:welcome")
         else:
             desktop_form = DesktopRegisterForm(request.POST)
             if desktop_form.is_valid():
@@ -142,7 +147,7 @@ def register_view(request):
 
                     login(request, user)
                     log_action(request, "learner registered", user.username)
-                    return redirect("core:home")
+                    return redirect("core:welcome")
 
     return render(
         request,

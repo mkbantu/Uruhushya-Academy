@@ -40,7 +40,7 @@ class AccountsTests(TestCase):
         self.assertIn("desktop_form", response.context)
 
         response = self.register_desktop()
-        self.assertRedirects(response, reverse("core:home"))
+        self.assertRedirects(response, reverse("core:welcome"))
         user = User.objects.get(username="+250788000111")
         self.assertEqual(user.email, "eric@example.com")
         self.assertEqual(user.profile.role, Role.LEARNER)
@@ -50,7 +50,7 @@ class AccountsTests(TestCase):
 
     def test_mobile_frame_creates_learner_with_national_id(self):
         response = self.register_mobile()
-        self.assertRedirects(response, reverse("core:home"))
+        self.assertRedirects(response, reverse("core:welcome"))
         user = User.objects.get(username="0793201162")
         self.assertEqual(user.get_full_name(), "Mukundabantu Mohammed")
         self.assertEqual(user.profile.role, Role.LEARNER)
@@ -68,7 +68,7 @@ class AccountsTests(TestCase):
                     reverse("core:login"),
                     {"identifier": identifier, "password": "a-strong-pass-123"},
                 )
-                self.assertRedirects(response, reverse("core:home"))
+                self.assertRedirects(response, reverse("core:welcome"))
                 self.client.logout()
 
     def test_remember_me_extends_session(self):
@@ -82,7 +82,7 @@ class AccountsTests(TestCase):
                 "remember": "on",
             },
         )
-        self.assertRedirects(response, reverse("core:home"))
+        self.assertRedirects(response, reverse("core:welcome"))
         self.assertEqual(self.client.session.get_expiry_age(), 1209600)
 
     def test_bad_login_shows_error(self):
@@ -107,7 +107,7 @@ class AccountsTests(TestCase):
     def test_logout(self):
         self.register_desktop()
         response = self.client.post(reverse("accounts:logout"))
-        self.assertRedirects(response, reverse("core:home"))
+        self.assertRedirects(response, reverse("core:welcome"))
         self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_duplicate_national_id_is_rejected(self):
