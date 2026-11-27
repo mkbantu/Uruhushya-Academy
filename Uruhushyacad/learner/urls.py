@@ -6,4 +6,5 @@ app_name = "learner"
 
 urlpatterns = [
     path("dashboard/", views.dashboard, name="dashboard"),
+    path("lesson/", views.lesson, name="lesson"),
 ]
