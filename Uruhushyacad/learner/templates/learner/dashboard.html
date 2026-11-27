@@ -1,0 +1,272 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Learner Dashboard — Uruhushya Academy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+{% endblock %}
+
+{# Both dashboard frames supply their own header/footer/contact blocks. #}
+{% block contact %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+{# ── 04 | Learner Dashboard (mobile) — frame 1:1079, 390 × 1405 ── #}
+<section class="ld-mobile" data-node-id="1:1079" data-name="04 | Learner Dashboard (mobile)" aria-label="Your road-law course">
+  <header class="ld-m-header" data-node-id="10:322" data-name="header">
+    <div class="ld-m-header-top" data-node-id="10:323" data-name="header-top">
+      <div class="ld-m-header-copy" data-node-id="10:324" data-name="header-copy">
+        <p class="ld-m-greeting" data-node-id="1:1081">Muraho, Mukundabantu</p>
+        <p class="ld-m-course" data-node-id="1:1082">Your road-law course</p>
+      </div>
+      <div class="ld-m-chip" data-node-id="10:325" data-name="header-chip">
+        <p data-node-id="10:326">62% complete</p>
+      </div>
+    </div>
+    <div class="ld-m-progress-card" data-node-id="10:327" data-name="progress-card">
+      <div class="ld-m-progress-top" data-node-id="10:328" data-name="progress-top">
+        <p data-node-id="1:1084">Overall progress</p>
+        <p class="ld-m-pg-value" data-node-id="1:1085">62%</p>
+      </div>
+      <div class="ld-m-pg-track" data-node-id="10:329" data-name="progress-track">
+        <div class="ld-m-pg-fill" data-node-id="10:330" data-name="pg-fill"></div>
+      </div>
+      <p class="ld-m-pg-note" data-node-id="1:1088">Lessons 8 of 13 completed</p>
+    </div>
+  </header>
+
+  <div class="ld-m-continue" data-node-id="10:331" data-name="continue-section">
+    <h2 data-node-id="1:1089">Continue</h2>
+    <div class="ld-m-next-card" data-node-id="10:332" data-name="next-card">
+      <div class="ld-m-next-icon" data-node-id="10:333" data-name="next-icon">
+        <img src="{% static 'figma/24613.svg' %}" alt="" width="40" height="40">
+      </div>
+      <div class="ld-m-next-copy" data-node-id="10:334" data-name="next-copy">
+        <p class="ld-m-next-title" data-node-id="1:1093">Lesson 9 - Traffic signs</p>
+        <p class="ld-m-next-note" data-node-id="1:1094">Continue from where you stopped</p>
+      </div>
+      <div class="ld-m-next-actions" data-node-id="10:335" data-name="next-actions">
+        <div class="ld-m-resume" data-node-id="10:336" data-name="next-btn"><p data-node-id="1:1096">Resume</p></div>
+        <div class="ld-m-badge" data-node-id="10:337" data-name="badge"><p data-node-id="1:1098">62%</p></div>
+      </div>
+    </div>
+
+    <div class="ld-m-row" data-node-id="13:167" data-name="accountability-row">
+      <div class="ld-m-mini-card" data-node-id="13:168" data-name="study-time-card">
+        <div class="ld-m-mini-head" data-node-id="13:169">
+          <div class="ld-m-mini-icon" data-node-id="13:170"><img src="{% static 'figma/9596b.svg' %}" alt="" width="14" height="14" data-node-id="13:221"></div>
+          <p data-node-id="13:172">Active study time</p>
+        </div>
+        <p class="ld-m-mini-value" data-node-id="13:173">2h 18m this week</p>
+        <p class="ld-m-mini-note" data-node-id="13:174">3h target reached</p>
+      </div>
+      <div class="ld-m-mini-card" data-node-id="13:175" data-name="knowledge-check-card">
+        <div class="ld-m-mini-head" data-node-id="13:176">
+          <div class="ld-m-mini-icon" data-node-id="13:177"><img src="{% static 'figma/a366a.svg' %}" alt="" width="14" height="14" data-node-id="13:224"></div>
+          <p data-node-id="13:179">Knowledge check</p>
+        </div>
+        <p class="ld-m-mini-value" data-node-id="13:180">2 of 3 passed</p>
+        <p class="ld-m-mini-note" data-node-id="13:181">Road rules needs review</p>
+      </div>
+    </div>
+
+    <div class="ld-m-row" data-node-id="13:182" data-name="accountability-row">
+      <div class="ld-m-mini-card" data-node-id="13:183" data-name="deadline-card">
+        <div class="ld-m-mini-head" data-node-id="13:184">
+          <div class="ld-m-mini-icon" data-node-id="13:185"><img src="{% static 'figma/6a42a.svg' %}" alt="" width="14" height="14" data-node-id="13:227"></div>
+          <p data-node-id="13:187">Deadline</p>
+        </div>
+        <p class="ld-m-mini-value" data-node-id="13:188">Module 2 due in 3 days</p>
+        <p class="ld-m-mini-note" data-node-id="13:189">Complete lesson 10 before Friday</p>
+      </div>
+      <div class="ld-m-mini-card" data-node-id="13:190" data-name="inactivity-card">
+        <div class="ld-m-mini-head" data-node-id="13:191">
+          <div class="ld-m-mini-icon ld-m-mini-icon-warn" data-node-id="13:192"><img src="{% static 'figma/bea37.svg' %}" alt="" width="14" height="14" data-node-id="13:230"></div>
+          <p data-node-id="13:194">Inactivity alert</p>
+        </div>
+        <p class="ld-m-mini-value ld-m-warn" data-node-id="13:195">2 days since last study</p>
+        <p class="ld-m-mini-note" data-node-id="13:196">Resume within 24 hours to stay on track</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ld-m-quizzes" data-node-id="10:338" data-name="quizzes-section">
+    <h2 data-node-id="1:1099">Recent quizzes</h2>
+    <div class="ld-m-quiz" data-node-id="10:339" data-name="qz0">
+      <div class="ld-m-quiz-copy" data-node-id="10:340">
+        <p data-node-id="1:1101">Signs &amp; markings</p>
+        <p class="ld-m-pass" data-node-id="1:1102">Passed - 80%</p>
+      </div>
+      <p class="ld-m-chevron" data-node-id="1:1103">&gt;</p>
+    </div>
+    <div class="ld-m-quiz" data-node-id="10:341" data-name="qz1">
+      <div class="ld-m-quiz-copy" data-node-id="10:342">
+        <p data-node-id="1:1105">Right of way</p>
+        <p class="ld-m-pass" data-node-id="1:1106">Passed - 70%</p>
+      </div>
+      <p class="ld-m-chevron" data-node-id="1:1107">&gt;</p>
+    </div>
+    <div class="ld-m-quiz" data-node-id="10:343" data-name="qz2">
+      <div class="ld-m-quiz-copy" data-node-id="10:344">
+        <p data-node-id="1:1109">Road rules</p>
+        <p class="ld-m-fail" data-node-id="1:1110">Failed - 48%</p>
+      </div>
+      <p class="ld-m-chevron" data-node-id="1:1111">&gt;</p>
+    </div>
+    <div class="ld-m-lock-card" data-node-id="13:197" data-name="lesson-lock-state">
+      <div class="ld-m-lock-icon" data-node-id="13:198"><img src="{% static 'figma/f2d68.svg' %}" alt="" width="18" height="18" data-node-id="13:233"></div>
+      <div class="ld-m-lock-copy" data-node-id="13:200">
+        <p data-node-id="13:201">Lesson 10 locked</p>
+        <p class="ld-m-lock-note" data-node-id="13:202">Complete lesson 9 and pass the traffic signs quiz to unlock the next lesson.</p>
+      </div>
+      <div class="ld-m-lock-chip" data-node-id="13:203"><p data-node-id="13:204">Locked</p></div>
+    </div>
+  </div>
+
+  <div class="ld-m-checkin" data-node-id="10:345" data-name="checkin-section">
+    <h2 data-node-id="1:1112">Next check-in</h2>
+    <div class="ld-m-check-card" data-node-id="10:346" data-name="check-card">
+      <div class="ld-m-check-bar" data-node-id="1:1114"></div>
+      <div class="ld-m-check-copy" data-node-id="10:347">
+        <p data-node-id="1:1115">Random identity check-in scheduled</p>
+        <p class="ld-m-check-note" data-node-id="1:1116">Tomorrow, 14:00 - answer within 15 minutes</p>
+        <p class="ld-m-check-note-sm" data-node-id="1:1117">A certified instructor will confirm your identity.</p>
+      </div>
+    </div>
+    <div class="ld-m-row" data-node-id="13:205" data-name="accountability-row">
+      <div class="ld-m-mini-card" data-node-id="13:206" data-name="completion-card">
+        <div class="ld-m-mini-head" data-node-id="13:207">
+          <div class="ld-m-mini-icon" data-node-id="13:208"><img src="{% static 'figma/a366a.svg' %}" alt="" width="14" height="14" data-node-id="13:236"></div>
+          <p data-node-id="13:210">Required completion</p>
+        </div>
+        <p class="ld-m-mini-value" data-node-id="13:211">75% required</p>
+        <p class="ld-m-mini-note" data-node-id="13:212">Finish lesson 9 to meet the next review threshold</p>
+      </div>
+      <div class="ld-m-mini-card" data-node-id="13:213" data-name="checkin-status-card">
+        <div class="ld-m-mini-head" data-node-id="13:214">
+          <div class="ld-m-mini-icon ld-m-mini-icon-warn" data-node-id="13:215"><img src="{% static 'figma/bea37.svg' %}" alt="" width="14" height="14" data-node-id="13:239"></div>
+          <p data-node-id="13:217">Check-in status</p>
+        </div>
+        <p class="ld-m-mini-value ld-m-warn" data-node-id="13:218">Pending review</p>
+        <p class="ld-m-mini-note" data-node-id="13:219">Missed check-ins may pause your next lesson</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ld-m-bottom-spacer" data-node-id="10:348" data-name="bottom-spacer"></div>
+  <nav class="ld-m-bottom-nav" data-node-id="10:349" data-name="bottom-nav">
+    <div class="ld-m-nav-item ld-m-nav-active" data-node-id="10:350" data-name="nav-home"><span class="ld-m-nav-glyph" data-node-id="1:1119">.</span><span data-node-id="1:1120">Home</span></div>
+    <div class="ld-m-nav-item" data-node-id="10:351" data-name="nav-learn"><span class="ld-m-nav-glyph" data-node-id="1:1121">●</span><span data-node-id="1:1122">Learn</span></div>
+    <div class="ld-m-nav-item" data-node-id="10:352" data-name="nav-checkin"><span class="ld-m-nav-glyph" data-node-id="1:1123">✓</span><span data-node-id="1:1124">Check-in</span></div>
+    <div class="ld-m-nav-item" data-node-id="10:353" data-name="nav-profile"><span class="ld-m-nav-glyph" data-node-id="1:1125">○</span><span data-node-id="1:1126">Profile</span></div>
+  </nav>
+</section>
+
+{# ── D4 - Learner Dashboard (desktop) — frame 75:409, 1100 × 1167 ─ #}
+<section class="ld-desktop" data-node-id="75:409" data-name="learner-dashboard" aria-label="Learner Workspace">
+  <header class="ld-d-header" data-node-id="75:410" data-name="header">
+    <div class="ld-d-header-main" data-node-id="75:411" data-name="header-main">
+      <div class="ld-d-header-left" data-node-id="75:412" data-name="header-left">
+        <p data-node-id="75:413">Uruhushya Academy</p>
+        <p class="ld-d-header-title" data-node-id="75:414">Learner Workspace</p>
+      </div>
+      <div class="ld-d-header-right" data-node-id="75:415" data-name="header-right">
+        <div class="ld-d-header-right-inner" data-node-id="75:416">
+          <div class="ld-d-role-chip" data-node-id="75:417"><p data-node-id="75:418">Active Learner</p></div>
+          <p class="ld-d-user" data-node-id="75:419">Olivier G.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ld-d-checkered" data-node-id="75:420" data-name="checkered-band" aria-hidden="true">
+      <span data-node-id="75:421"></span><span data-node-id="75:422"></span><span data-node-id="75:423"></span><span data-node-id="75:424"></span>
+      <span data-node-id="75:425"></span><span data-node-id="75:426"></span><span data-node-id="75:427"></span><span data-node-id="75:428"></span>
+      <span data-node-id="75:429"></span><span data-node-id="75:430"></span><span data-node-id="75:431"></span><span data-node-id="75:432"></span>
+      <span data-node-id="75:433"></span><span data-node-id="75:434"></span><span data-node-id="75:435"></span><span data-node-id="75:436"></span>
+      <span data-node-id="75:437"></span><span data-node-id="75:438"></span><span data-node-id="75:439"></span><span data-node-id="75:440"></span>
+      <span data-node-id="75:441"></span><span data-node-id="75:442"></span><span data-node-id="75:443"></span><span data-node-id="75:444"></span>
+      <span data-node-id="75:445"></span><span data-node-id="75:446"></span><span data-node-id="75:447"></span><span data-node-id="75:448"></span>
+      <span data-node-id="75:449"></span><span data-node-id="75:450"></span><span data-node-id="75:451"></span><span data-node-id="75:452"></span>
+      <span data-node-id="75:453"></span><span data-node-id="75:454"></span><span data-node-id="75:455"></span>
+    </div>
+  </header>
+
+  <div class="ld-d-content" data-node-id="75:456" data-name="content">
+    <div class="ld-d-card ld-d-welcome" data-node-id="75:457" data-name="card">
+      <div class="ld-d-welcome-top" data-node-id="75:458">
+        <div class="ld-d-welcome-copy" data-node-id="75:459">
+          <p class="ld-d-welcome-title" data-node-id="75:460">Muraho, Olivier!</p>
+          <p class="ld-d-welcome-note" data-node-id="75:461">You are currently ranking higher than 78% of provisional license candidates in Kigali.</p>
+        </div>
+        <div class="ld-d-quiz-btn" data-node-id="75:462"><p data-node-id="75:463">Launch Practice Quiz</p></div>
+      </div>
+    </div>
+
+    <div class="ld-d-stats" data-node-id="75:464">
+      <div class="ld-d-stat" data-node-id="75:465">
+        <p class="ld-d-stat-label" data-node-id="75:466">Overall Progress</p>
+        <p class="ld-d-stat-value" data-node-id="75:467">65%</p>
+        <p class="ld-d-stat-note" data-node-id="75:468">4 of 6 modules done</p>
+      </div>
+      <div class="ld-d-stat" data-node-id="75:469">
+        <p class="ld-d-stat-label" data-node-id="75:470">Average Quiz Score</p>
+        <p class="ld-d-stat-value" data-node-id="75:471">88%</p>
+        <p class="ld-d-stat-note" data-node-id="75:472">Passing limit is 80%</p>
+      </div>
+      <div class="ld-d-stat" data-node-id="75:473">
+        <p class="ld-d-stat-label" data-node-id="75:474">Check-in Streak</p>
+        <p class="ld-d-stat-value" data-node-id="75:475">5 Days</p>
+        <p class="ld-d-stat-note" data-node-id="75:476">Keep practicing daily!</p>
+      </div>
+    </div>
+
+    <div class="ld-d-columns" data-node-id="75:477">
+      <div class="ld-d-col-main" data-node-id="75:478">
+        <div class="ld-d-card ld-d-syllabus" data-node-id="75:479" data-name="card">
+          <p class="ld-d-card-title" data-node-id="75:480">Syllabus Progress</p>
+          <div class="ld-d-syllabus-list" data-node-id="75:481">
+            <div class="ld-d-module" data-node-id="75:482" data-name="module-progress-item">
+              <div class="ld-d-module-copy" data-node-id="75:483"><p data-node-id="75:484">Road Signs (Class A/B)</p><p class="ld-d-module-note" data-node-id="75:485">100% Completed</p></div>
+              <div class="ld-d-track" data-node-id="75:486"><div class="ld-d-fill" data-node-id="75:487" style="width:100%"></div></div>
+            </div>
+            <div class="ld-d-module" data-node-id="75:488" data-name="module-progress-item">
+              <div class="ld-d-module-copy" data-node-id="75:489"><p data-node-id="75:490">Right of Way at Junctions</p><p class="ld-d-module-note" data-node-id="75:491">80% Completed</p></div>
+              <div class="ld-d-track" data-node-id="75:492"><div class="ld-d-fill" data-node-id="75:493" style="width:80%"></div></div>
+            </div>
+            <div class="ld-d-module" data-node-id="75:494" data-name="module-progress-item">
+              <div class="ld-d-module-copy" data-node-id="75:495"><p data-node-id="75:496">Penalties &amp; Fines Regulations</p><p class="ld-d-module-note" data-node-id="75:497">45% Completed</p></div>
+              <div class="ld-d-track" data-node-id="75:498"><div class="ld-d-fill" data-node-id="75:499" style="width:45%"></div></div>
+            </div>
+            <div class="ld-d-module" data-node-id="75:500" data-name="module-progress-item">
+              <div class="ld-d-module-copy" data-node-id="75:501"><p data-node-id="75:502">Vehicle Mechanical Safety</p><p class="ld-d-module-note" data-node-id="75:503">20% Completed</p></div>
+              <div class="ld-d-track" data-node-id="75:504"><div class="ld-d-fill" data-node-id="75:505" style="width:20%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ld-d-col-side" data-node-id="75:506">
+        <div class="ld-d-card ld-d-achievements" data-node-id="75:507" data-name="card">
+          <p class="ld-d-card-title" data-node-id="75:508">Recent Achievements</p>
+          <div class="ld-d-achievement-list" data-node-id="75:509">
+            <div class="ld-d-achievement" data-node-id="75:510">
+              <div class="ld-d-dot" data-node-id="75:511"><img src="{% static 'figma/d6289.svg' %}" alt="" width="8" height="8"></div>
+              <div class="ld-d-achievement-copy" data-node-id="75:512"><p data-node-id="75:513">Perfect Score: Road Signs</p><p class="ld-d-achievement-note" data-node-id="75:514">2 hours ago</p></div>
+            </div>
+            <div class="ld-d-achievement" data-node-id="75:515">
+              <div class="ld-d-dot" data-node-id="75:516"><img src="{% static 'figma/d6289.svg' %}" alt="" width="8" height="8"></div>
+              <div class="ld-d-achievement-copy" data-node-id="75:517"><p data-node-id="75:518">Lesson 3: Priority rules completed</p><p class="ld-d-achievement-note" data-node-id="75:519">Yesterday</p></div>
+            </div>
+            <div class="ld-d-achievement" data-node-id="75:520">
+              <div class="ld-d-dot" data-node-id="75:521"><img src="{% static 'figma/d6289.svg' %}" alt="" width="8" height="8"></div>
+              <div class="ld-d-achievement-copy" data-node-id="75:522"><p data-node-id="75:523">Daily Check-in Earned</p><p class="ld-d-achievement-note" data-node-id="75:524">Jan 12</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
