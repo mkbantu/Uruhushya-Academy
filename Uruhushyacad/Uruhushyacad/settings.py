@@ -37,6 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # Local apps
+    'core',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -116,7 +119,14 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Reuse the existing stylesheet from the static prototype in ../site/assets
+STATICFILES_DIRS = [BASE_DIR.parent / 'site' / 'assets']
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Public entry points live in core so every visitor can reach them.
+LOGIN_URL = 'core:login'
+LOGIN_REDIRECT_URL = 'core:home'
