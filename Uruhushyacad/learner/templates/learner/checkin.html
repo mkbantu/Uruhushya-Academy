@@ -1,0 +1,192 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Verification check-in — Uruhushya Academy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'checkin.css' %}">
+{% endblock %}
+
+{% block contact %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+{# ── 07 | Check-in (mobile) — frame 1:1190, 390 × 1510 ────────── #}
+<section class="ci-mobile" data-node-id="1:1190" data-name="07 | Check-in (mobile)" aria-label="Verification check-in">
+  <header class="ci-m-header" data-node-id="10:680" data-name="ci-header">
+    <div class="ci-m-header-icon" data-node-id="10:681" data-name="ci-icon"><img src="{% static 'figma/8fed8.svg' %}" alt="" width="24" height="24"></div>
+    <p data-node-id="1:1192">Verification check-in</p>
+  </header>
+
+  <div class="ci-m-content" data-node-id="10:682" data-name="content">
+    <div class="ci-m-intro" data-node-id="10:683" data-name="intro">
+      <p class="ci-m-intro-title" data-node-id="1:1196">Identity confirmed</p>
+      <p class="ci-m-intro-note" data-node-id="1:1197">Instructor Mukinisha (certified road-law) verified you by a live call on 19 Sept at 14:02.</p>
+    </div>
+
+    <div class="ci-m-note" data-node-id="10:684" data-name="ci-note">
+      <p data-node-id="1:1205">Repeated missed or failed check-ins may suspend the course pending review.</p>
+    </div>
+
+    <div class="ci-m-card" data-node-id="13:680" data-name="verification-controls">
+      <p class="ci-m-card-title" data-node-id="13:681">Attendance and identity controls</p>
+      <div class="ci-m-row" data-node-id="13:682" data-name="controls-row">
+        <div class="ci-m-mini" data-node-id="13:683" data-name="identity-control">
+          <p class="ci-m-mini-label" data-node-id="13:684">Identity verified</p>
+          <p class="ci-m-mini-value" data-node-id="13:685">Face match confirmed</p>
+          <p class="ci-m-mini-note" data-node-id="13:686">Photo ID matched the enrolled learner.</p>
+        </div>
+        <div class="ci-m-mini" data-node-id="13:687" data-name="liveness-control">
+          <p class="ci-m-mini-label" data-node-id="13:688">Liveness verified</p>
+          <p class="ci-m-mini-value" data-node-id="13:689">Live session active</p>
+          <p class="ci-m-mini-note" data-node-id="13:690">Voice and camera signals were live.</p>
+        </div>
+      </div>
+      <div class="ci-m-mini ci-m-mini-wide" data-node-id="13:691" data-name="timestamp-control">
+        <p class="ci-m-mini-label" data-node-id="13:692">Attendance timestamp</p>
+        <p class="ci-m-mini-value" data-node-id="13:693">19 Sept 2026 · 14:02 UTC</p>
+        <p class="ci-m-mini-note" data-node-id="13:694">Session start time is recorded for attendance and audit logs.</p>
+      </div>
+    </div>
+
+    <div class="ci-m-card ci-m-status" data-node-id="10:685" data-name="status-card">
+      <div class="ci-m-status-top" data-node-id="10:686" data-name="status-top">
+        <div class="ci-m-status-icon-wrap" data-node-id="10:687" data-name="status-icon-wrap">
+          <div class="ci-m-status-icon" data-node-id="10:688" data-name="ci-icon"><p data-node-id="1:1195">✓</p></div>
+        </div>
+        <div class="ci-m-status-copy" data-node-id="10:689" data-name="status-copy">
+          <p class="ci-m-status-label" data-node-id="10:690">Verification status</p>
+          <p class="ci-m-status-title" data-node-id="10:691">Identity confirmed</p>
+          <p class="ci-m-status-note" data-node-id="10:692">Instructor Mukinisha (certified road-law) verified your identity and attendance by a live voice call on 19 Sept at 14:02.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ci-m-card" data-node-id="13:695" data-name="session-status-card">
+      <p class="ci-m-card-title" data-node-id="13:696">Session status</p>
+      <div class="ci-m-row" data-node-id="13:697" data-name="session-status-row">
+        <div class="ci-m-mini" data-node-id="13:698" data-name="session-status-item">
+          <p class="ci-m-mini-label" data-node-id="13:699">Session status</p>
+          <p class="ci-m-mini-value" data-node-id="13:700">Verified</p>
+          <p class="ci-m-mini-note" data-node-id="13:701">Attendance and identity checks passed.</p>
+        </div>
+        <div class="ci-m-mini" data-node-id="13:702" data-name="session-audit-item">
+          <p class="ci-m-mini-label" data-node-id="13:703">Audit status</p>
+          <p class="ci-m-mini-value" data-node-id="13:704">Recorded</p>
+          <p class="ci-m-mini-note" data-node-id="13:705">Timestamp and verification result are logged.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ci-m-card ci-m-detail" data-node-id="10:693" data-name="ci-detail">
+      <p class="ci-m-card-title" data-node-id="1:1199">Check-in details</p>
+      <p class="ci-m-detail-row" data-node-id="1:1200">Type: Live voice call</p>
+      <p class="ci-m-detail-row" data-node-id="1:1201">Question: "What does a red circle mean?"</p>
+      <p class="ci-m-detail-row ci-m-detail-pass" data-node-id="1:1202">Answer given: Correct</p>
+      <div class="ci-m-detail-privacy" data-node-id="13:706" data-name="privacy-row">
+        <p class="ci-m-mini-label" data-node-id="13:707">What is recorded</p>
+        <p class="ci-m-detail-note" data-node-id="13:708">Attendance timestamp, verification result, and the fact that the check-in was completed.</p>
+      </div>
+      <p class="ci-m-detail-note ci-m-detail-foot" data-node-id="1:1203">Recorded for the school's ANPAER audit.</p>
+    </div>
+
+    <div class="ci-m-button" data-node-id="10:698" data-name="ci-btn"><p data-node-id="1:1207">Continue course</p></div>
+  </div>
+</section>
+
+{# ── D7 | Check-in (desktop) — frame 75:619, 1100 × 1167 ─────── #}
+<section class="ci-desktop" data-node-id="75:619" data-name="check-in-screen" aria-label="Daily Attendance & Progress">
+  <header class="ci-d-header" data-node-id="75:620" data-name="header">
+    <div class="ci-d-header-main" data-node-id="75:621" data-name="header-main">
+      <div class="ci-d-header-left" data-node-id="75:622" data-name="header-left">
+        <p data-node-id="75:623">Uruhushya Academy</p>
+        <p class="ci-d-header-title" data-node-id="75:624">Daily Attendance &amp; Progress</p>
+      </div>
+      <div class="ci-d-header-right" data-node-id="75:625" data-name="header-right"></div>
+    </div>
+    <div class="ci-d-checkered" data-node-id="75:626" data-name="checkered-band" aria-hidden="true">
+      <span data-node-id="75:627"></span><span data-node-id="75:628"></span><span data-node-id="75:629"></span><span data-node-id="75:630"></span>
+      <span data-node-id="75:631"></span><span data-node-id="75:632"></span><span data-node-id="75:633"></span><span data-node-id="75:634"></span>
+      <span data-node-id="75:635"></span><span data-node-id="75:636"></span><span data-node-id="75:637"></span><span data-node-id="75:638"></span>
+      <span data-node-id="75:639"></span><span data-node-id="75:640"></span><span data-node-id="75:641"></span><span data-node-id="75:642"></span>
+      <span data-node-id="75:643"></span><span data-node-id="75:644"></span><span data-node-id="75:645"></span><span data-node-id="75:646"></span>
+      <span data-node-id="75:647"></span><span data-node-id="75:648"></span><span data-node-id="75:649"></span><span data-node-id="75:650"></span>
+      <span data-node-id="75:651"></span><span data-node-id="75:652"></span><span data-node-id="75:653"></span><span data-node-id="75:654"></span>
+      <span data-node-id="75:655"></span><span data-node-id="75:656"></span><span data-node-id="75:657"></span><span data-node-id="75:658"></span>
+      <span data-node-id="75:659"></span><span data-node-id="75:660"></span><span data-node-id="75:661"></span>
+    </div>
+  </header>
+
+  <div class="ci-d-content" data-node-id="75:662" data-name="content">
+    <div class="ci-d-calendar-col" data-node-id="75:663" data-name="calendar-column">
+      <div class="ci-d-card ci-d-calendar" data-node-id="75:664" data-name="card">
+        <div class="ci-d-calendar-intro" data-node-id="75:665">
+          <p class="ci-d-calendar-title" data-node-id="75:666">January 2026</p>
+          <p class="ci-d-calendar-note" data-node-id="75:667">Complete a 5-minute study session daily to maintain your learning multiplier.</p>
+        </div>
+        <div class="ci-d-calendar-grid" data-node-id="75:668">
+          <div class="ci-d-weekdays" data-node-id="75:669">
+            <p data-node-id="75:670">Mon</p><p data-node-id="75:671">Tue</p><p data-node-id="75:672">Wed</p>
+            <p data-node-id="75:673">Thu</p><p data-node-id="75:674">Fri</p><p data-node-id="75:675">Sat</p><p data-node-id="75:676">Sun</p>
+          </div>
+          <div class="ci-d-weeks" data-node-id="75:677">
+            <div class="ci-d-week" data-node-id="75:678">
+              <div class="ci-d-day ci-d-day-muted" data-node-id="75:679"><p data-node-id="75:680">29</p></div>
+              <div class="ci-d-day ci-d-day-muted" data-node-id="75:681"><p data-node-id="75:682">30</p></div>
+              <div class="ci-d-day ci-d-day-muted" data-node-id="75:683"><p data-node-id="75:684">31</p></div>
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:685"><p data-node-id="75:686">1</p><span data-node-id="75:687"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:688"><p data-node-id="75:689">2</p><span data-node-id="75:690"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:691"><p data-node-id="75:692">3</p><span data-node-id="75:693"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day" data-node-id="75:694"><p data-node-id="75:695">4</p></div>
+            </div>
+            <div class="ci-d-week" data-node-id="75:696">
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:697"><p data-node-id="75:698">5</p><span data-node-id="75:699"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:700"><p data-node-id="75:701">6</p><span data-node-id="75:702"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:703"><p data-node-id="75:704">7</p><span data-node-id="75:705"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day ci-d-day-done" data-node-id="75:706"><p data-node-id="75:707">8</p><span data-node-id="75:708"><img src="{% static 'figma/accfc.svg' %}" alt="" width="6" height="6"></span></div>
+              <div class="ci-d-day" data-node-id="75:709"><p data-node-id="75:710">9</p></div>
+              <div class="ci-d-day" data-node-id="75:711"><p data-node-id="75:712">10</p></div>
+              <div class="ci-d-day" data-node-id="75:713"><p data-node-id="75:714">11</p></div>
+            </div>
+            <div class="ci-d-week" data-node-id="75:715">
+              <div class="ci-d-day ci-d-day-today" data-node-id="75:716"><p data-node-id="75:717">12</p></div>
+              <div class="ci-d-day" data-node-id="75:718"><p data-node-id="75:719">13</p></div>
+              <div class="ci-d-day" data-node-id="75:720"><p data-node-id="75:721">14</p></div>
+              <div class="ci-d-day" data-node-id="75:722"><p data-node-id="75:723">15</p></div>
+              <div class="ci-d-day" data-node-id="75:724"><p data-node-id="75:725">16</p></div>
+              <div class="ci-d-day" data-node-id="75:726"><p data-node-id="75:727">17</p></div>
+              <div class="ci-d-day" data-node-id="75:728"><p data-node-id="75:729">18</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ci-d-side" data-node-id="75:730" data-name="side-column">
+      <div class="ci-d-card ci-d-streak" data-node-id="75:731" data-name="card">
+        <div class="ci-d-streak-inner" data-node-id="75:732">
+          <p class="ci-d-streak-label" data-node-id="75:733">Current Streak</p>
+          <div class="ci-d-streak-value" data-node-id="75:734"><p data-node-id="75:735">5</p><p class="ci-d-flame" data-node-id="75:736">🔥</p></div>
+          <p class="ci-d-streak-note" data-node-id="75:737">Fantastic job! Complete tomorrow's check-in to boost your streak.</p>
+        </div>
+      </div>
+      <div class="ci-d-card ci-d-reminders" data-node-id="75:738" data-name="card">
+        <p class="ci-d-card-title" data-node-id="75:739">Reminder Settings</p>
+        <div class="ci-d-reminder-list" data-node-id="75:740">
+          <div class="ci-d-reminder" data-node-id="75:741">
+            <p data-node-id="75:742">Daily WhatsApp Alerts</p>
+            <div class="ci-d-chip" data-node-id="75:743"><p data-node-id="75:744">Enabled</p></div>
+          </div>
+          <div class="ci-d-reminder" data-node-id="75:745">
+            <p data-node-id="75:746">Weekly Mock Test Reminders</p>
+            <div class="ci-d-chip" data-node-id="75:747"><p data-node-id="75:748">Disabled</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

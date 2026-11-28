@@ -115,6 +115,37 @@ class DashboardTests(TestCase):
                       "f6f5a.svg"):
             self.assertIn(f"/static/figma/{asset}", html)
 
+    def test_checkin_uses_figma_frames(self):
+        response = self.client.get(reverse("learner:checkin"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/checkin.html")
+        html = response.content.decode()
+
+        # Mobile frame 1:1190
+        self.assertContains(response, 'data-node-id="1:1190"')
+        self.assertContains(response, "Verification check-in")
+        self.assertContains(response, "Identity confirmed")
+        self.assertContains(response, "Face match confirmed")
+        self.assertContains(response, "Live session active")
+        self.assertContains(response, "19 Sept 2026 · 14:02 UTC")
+        self.assertContains(response, "Attendance and identity controls")
+        self.assertContains(response, "Answer given: Correct")
+        self.assertContains(response, "Continue course")
+        self.assertContains(response, "/static/figma/8fed8.svg")
+
+        # Desktop frame 75:619
+        self.assertContains(response, 'data-node-id="75:619"')
+        self.assertContains(response, "Daily Attendance &amp; Progress")
+        self.assertContains(response, "January 2026")
+        self.assertContains(response, "Current Streak")
+        self.assertContains(response, "Reminder Settings")
+        self.assertContains(response, "Daily WhatsApp Alerts")
+        self.assertContains(response, "Weekly Mock Test Reminders")
+        self.assertContains(response, 'data-node-id="75:661"')
+        self.assertContains(response, "/static/figma/accfc.svg")
+
+        self.assertContains(response, "/static/checkin.css")
+
     def test_certificate_uses_figma_frames(self):
         response = self.client.get(reverse("learner:certificate"))
         self.assertEqual(response.status_code, 200)

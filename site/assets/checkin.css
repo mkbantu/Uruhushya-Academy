@@ -1,0 +1,145 @@
+/* Uruhushya Academy check-in — translated from Figma frames 1:1190 and 75:619. */
+
+:root {
+  --ci-green: #0e7347;
+  --ci-deep: #283a64;
+  --ci-navy: #1a2b6d;
+  --ci-ink: #0f1b2d;
+  --ci-body: #3a4146;
+  --ci-muted: #5a6670;
+  --ci-soft: #6b7a85;
+  --ci-line: #d8e3dd;
+  --ci-blue-line: #d2dae8;
+  --ci-mint: #dcf0e8;
+  --ci-pale: #f4f7f5;
+  --ci-gold: #f2c200;
+  --ci-pass: #2e9e5b;
+  --ci-white: #ffffff;
+}
+
+.ci-mobile, .ci-desktop { display: none; }
+
+/* ── 07 | Check-in (mobile): frame 1:1190 ─────────────────────── */
+@media (max-width: 719px) {
+  body { background: var(--ci-white); }
+  .ci-mobile {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--ci-white);
+    background-image: url("figma/7b70d.png");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 45.5px 222.5px;
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .ci-mobile p { margin: 0; word-break: break-word; }
+
+  .ci-m-header { display: flex; align-items: center; gap: 12px; height: 56px; padding: 16px 20px; background: var(--ci-green); }
+  .ci-m-header-icon { flex: 0 0 24px; width: 24px; height: 24px; }
+  .ci-m-header-icon img { display: block; width: 100%; height: 100%; }
+  .ci-m-header p { color: var(--ci-white); font-size: 17px; font-weight: 700; line-height: 1.32; white-space: nowrap; }
+
+  .ci-m-content { display: flex; flex-direction: column; gap: 16px; width: 100%; padding: 24px 20px; }
+  .ci-m-intro { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .ci-m-intro-title { color: var(--ci-ink); font-size: 28px; font-weight: 700; line-height: 1.2; }
+  .ci-m-intro-note { color: var(--ci-muted); font-size: 14px; font-weight: 400; line-height: 1.5; }
+
+  .ci-m-note { width: 100%; padding: 16px; border-radius: 12px; background: var(--ci-mint); }
+  .ci-m-note p { color: #095434; font-size: 11px; font-weight: 700; line-height: 1.32; }
+
+  .ci-m-card { display: flex; flex-direction: column; gap: 12px; width: 100%; padding: 16px; border: 1px solid var(--ci-line); border-radius: 12px; background: var(--ci-white); }
+  .ci-m-card-title { color: var(--ci-ink); font-size: 13px; font-weight: 700; line-height: 1.32; }
+  .ci-m-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
+  .ci-m-mini { display: flex; flex: 0 0 158px; flex-direction: column; gap: 4px; width: 158px; padding: 12px; border-radius: 12px; background: var(--ci-pale); }
+  .ci-m-mini-wide { flex-basis: auto; width: 100%; }
+  .ci-m-mini-label { color: var(--ci-muted); font-size: 11px; font-weight: 700; line-height: 1.32; }
+  .ci-m-mini-value { color: var(--ci-ink); font-size: 13px; font-weight: 700; line-height: 1.32; }
+  .ci-m-mini-note { color: var(--ci-muted); font-size: 10px; font-weight: 400; line-height: 1.32; }
+
+  .ci-m-status { padding: 20px; border-radius: 16px; }
+  .ci-m-status-top { display: flex; align-items: center; gap: 16px; width: 100%; }
+  .ci-m-status-icon-wrap { display: flex; align-items: center; justify-content: center; flex: 0 0 72px; width: 72px; height: 72px; border-radius: 36px; background: var(--ci-mint); }
+  .ci-m-status-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 28px; background: var(--ci-green); }
+  .ci-m-status-icon p { color: var(--ci-white); font-size: 28px; font-weight: 700; line-height: 1.2; }
+  .ci-m-status-copy { display: flex; flex: 1 0 0; flex-direction: column; gap: 4px; min-width: 0; }
+  .ci-m-status-label { color: var(--ci-muted); font-size: 11px; font-weight: 700; line-height: 1.32; white-space: nowrap; }
+  .ci-m-status-title { color: var(--ci-ink); font-size: 18px; font-weight: 700; line-height: 1.32; }
+  .ci-m-status-note { color: var(--ci-muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
+
+  .ci-m-detail-row { color: var(--ci-body); font-size: 11px; font-weight: 400; line-height: 1.32; }
+  .ci-m-detail-pass { color: var(--ci-pass); font-weight: 700; }
+  .ci-m-detail-privacy { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .ci-m-detail-note { color: var(--ci-body); font-size: 11px; font-weight: 400; line-height: 1.32; }
+  .ci-m-detail-foot { color: var(--ci-muted); font-size: 10px; }
+
+  .ci-m-button { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; border-radius: 12px; background: var(--ci-green); }
+  .ci-m-button p { color: var(--ci-white); font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+}
+
+/* ── D7 | Check-in (desktop): frame 75:619 ────────────────────── */
+@media (min-width: 720px) {
+  body { background: var(--ci-white); }
+  .ci-desktop {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--ci-white);
+    background-image: url("figma/7b70d.png");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 45.5px 222.5px;
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .ci-desktop p { margin: 0; word-break: break-word; }
+
+  .ci-d-header-main { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 48px; background: var(--ci-deep); }
+  .ci-d-header-left { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; white-space: nowrap; }
+  .ci-d-header-left > p:first-child { color: #a0b2d2; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .ci-d-header-title { color: var(--ci-white); font-size: 18px; font-weight: 700; }
+  .ci-d-header-right { flex: 0 0 100px; width: 100px; height: 100px; }
+  .ci-d-checkered { display: flex; align-items: flex-start; height: 16px; overflow: hidden; }
+  .ci-d-checkered span { flex: 0 0 32px; width: 32px; height: 16px; }
+  .ci-d-checkered span:nth-child(odd) { background: var(--ci-gold); }
+  .ci-d-checkered span:nth-child(even) { background: var(--ci-navy); }
+
+  .ci-d-content { display: flex; align-items: flex-start; gap: 24px; width: 100%; max-width: 1100px; margin: 0 auto; padding: 32px 48px; }
+  .ci-d-calendar-col { flex: 0 0 640px; width: 640px; max-width: 100%; }
+  .ci-d-side { display: flex; flex: 1 0 0; flex-direction: column; gap: 20px; min-width: 0; }
+  .ci-d-card { width: 100%; padding: 24px; border: 1px solid #b8c4d8; border-radius: 20px; background: var(--ci-white); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+
+  .ci-d-calendar { display: flex; flex-direction: column; gap: 20px; }
+  .ci-d-calendar-intro { display: flex; flex-direction: column; gap: 6px; line-height: normal; white-space: nowrap; }
+  .ci-d-calendar-title { color: var(--ci-ink); font-size: 20px; font-weight: 800; }
+  .ci-d-calendar-note { color: var(--ci-soft); font-size: 13px; font-weight: 400; }
+  .ci-d-calendar-grid { display: flex; flex-direction: column; gap: 12px; width: 100%; padding: 16px; border-radius: 16px; background: #f6faf8; }
+  .ci-d-weekdays { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
+  .ci-d-weekdays p { width: 50px; color: var(--ci-soft); font-size: 12px; font-weight: 700; line-height: normal; text-align: center; }
+  .ci-d-weeks { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .ci-d-week { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
+  .ci-d-day { display: flex; flex: 0 0 50px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 50px; height: 50px; border: 1px solid var(--ci-blue-line); border-radius: 25px; background: var(--ci-white); }
+  .ci-d-day p { color: var(--ci-ink); font-size: 14px; font-weight: 700; line-height: normal; white-space: nowrap; }
+  .ci-d-day span { flex: 0 0 6px; width: 6px; height: 6px; }
+  .ci-d-day span img { display: block; width: 100%; height: 100%; }
+  .ci-d-day-muted p { color: #8296b9; }
+  .ci-d-day-done { border-color: var(--ci-blue-line); background: var(--ci-blue-line); }
+  .ci-d-day-today { background: var(--ci-deep); }
+  .ci-d-day-today p { color: var(--ci-white); }
+
+  .ci-d-streak-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  .ci-d-streak-label { color: var(--ci-soft); font-size: 12px; font-weight: 700; line-height: normal; text-transform: uppercase; white-space: nowrap; }
+  .ci-d-streak-value { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .ci-d-streak-value p:first-child { color: var(--ci-deep); font-size: 48px; font-weight: 800; line-height: normal; }
+  .ci-d-flame { color: var(--ci-gold); font-size: 20px; font-weight: 600; line-height: normal; }
+  .ci-d-streak-note { color: var(--ci-soft); font-size: 13px; font-weight: 400; line-height: normal; text-align: center; }
+
+  .ci-d-reminders { display: flex; flex-direction: column; gap: 20px; }
+  .ci-d-card-title { color: var(--ci-ink); font-size: 16px; font-weight: 800; line-height: normal; white-space: nowrap; }
+  .ci-d-reminder-list { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+  .ci-d-reminder { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 0; }
+  .ci-d-reminder p { color: var(--ci-ink); font-size: 14px; font-weight: 600; line-height: normal; white-space: nowrap; }
+  .ci-d-chip { padding: 4px 10px; border-radius: 8px; background: var(--ci-blue-line); }
+  .ci-d-chip p { color: var(--ci-deep); font-size: 11px; font-weight: 700; line-height: normal; white-space: nowrap; }
+}
