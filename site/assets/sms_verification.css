@@ -1,0 +1,95 @@
+/* Uruhushya Academy SMS verification — translated from Figma frame 84:666. */
+
+:root {
+  --sv-bg: #f4f6f5;
+  --sv-ink: #1f2937;
+  --sv-muted: #6b7280;
+  --sv-green: #0e7347;
+  --sv-mint: #dcf0e8;
+  --sv-navy: #0f172a;
+  --sv-gold: #f4b41a;
+  --sv-line: #e5e7eb;
+  --sv-white: #ffffff;
+}
+
+.sv-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--sv-bg);
+  font-family: "Manrope", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+.sv-screen p { margin: 0; word-break: break-word; }
+
+.sv-top { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+
+.sv-status { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; padding: 0 20px; }
+.sv-status > p { color: var(--sv-ink); font-size: 14px; font-weight: 700; line-height: normal; white-space: nowrap; }
+.sv-status-icons { display: flex; align-items: flex-start; gap: 6px; }
+.sv-signal { width: 17px; height: 11px; }
+.sv-wifi { width: 15px; height: 11px; }
+.sv-battery { width: 25px; height: 11px; }
+.sv-signal img, .sv-wifi img, .sv-battery img { display: block; width: 100%; height: 100%; }
+
+.sv-header-container { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+.sv-header-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 20px; }
+.sv-back { display: flex; align-items: flex-start; padding: 8px; border-radius: 20px; background: var(--sv-mint); }
+.sv-icon-16, .sv-icon-18, .sv-icon-20 { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.sv-icon-16 { width: 16px; height: 16px; }
+.sv-icon-18 { width: 18px; height: 18px; }
+.sv-icon-20 { width: 20px; height: 20px; }
+.sv-icon-16 img, .sv-icon-18 img, .sv-icon-20 img { display: block; max-width: 100%; max-height: 100%; }
+.sv-brand { color: var(--sv-ink); font-size: 18px; font-weight: 800; line-height: normal; text-align: center; white-space: nowrap; }
+.sv-step { padding: 4px 8px; border-radius: 6px; background: var(--sv-navy); }
+.sv-step p { color: var(--sv-white); font-size: 11px; font-weight: 700; line-height: normal; white-space: nowrap; }
+
+.sv-checkered { display: flex; align-items: flex-start; width: 100%; height: 4px; overflow: hidden; }
+.sv-checkered span { flex: 0 0 12px; width: 12px; height: 4px; }
+.sv-checkered span:nth-child(odd) { background: var(--sv-gold); }
+.sv-checkered span:nth-child(even) { background: var(--sv-navy); }
+
+.sv-subtitle { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 16px 20px 0; line-height: normal; }
+.sv-title { width: 100%; color: var(--sv-ink); font-size: 20px; font-weight: 800; }
+.sv-copy { width: 100%; color: var(--sv-muted); font-size: 13px; font-weight: 400; }
+
+.sv-content { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; width: 100%; padding: 16px 20px 0; }
+.sv-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; width: 100%; padding: 14px; border: 1px solid var(--sv-line); border-radius: 12px; background: var(--sv-white); }
+.sv-card-head { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sv-card-title { color: var(--sv-green); font-size: 13px; font-weight: 700; line-height: normal; white-space: nowrap; }
+.sv-card-copy { width: 100%; color: var(--sv-muted); font-size: 12px; font-weight: 400; line-height: normal; }
+
+.sv-viewfinder { display: flex; align-items: center; justify-content: center; width: 100%; height: 280px; overflow: hidden; border-radius: 16px; background: var(--sv-navy); }
+.sv-viewfinder-inside { position: relative; display: flex; flex: 1 0 0; align-items: center; justify-content: center; width: 100%; min-height: 0; }
+.sv-viewfinder-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sv-oval { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 170px; height: 220px; border: 3px dashed var(--sv-green); border-radius: 100px; }
+.sv-oval p { color: var(--sv-mint); font-size: 11px; font-weight: 700; line-height: normal; text-align: center; white-space: nowrap; }
+.sv-hint { width: 100%; color: var(--sv-muted); font-size: 13px; font-weight: 400; line-height: normal; text-align: center; }
+
+.sv-bottom { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; width: 100%; padding: 16px 20px 8px; }
+.sv-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; border-radius: 26px; background: var(--sv-green); }
+.sv-primary p { color: var(--sv-white); font-size: 16px; font-weight: 700; line-height: normal; white-space: nowrap; }
+.sv-safe { display: flex; align-items: center; justify-content: center; width: 100%; height: 34px; }
+.sv-home { width: 134px; height: 5px; border-radius: 10px; background: var(--sv-ink); }
+
+/* SMS verification — frame 84:666 refinements. */
+.sv-icon-48 { display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 48px; }
+.sv-icon-48 img { display: block; max-width: 100%; max-height: 100%; }
+.sv-illustration { display: flex; align-items: center; justify-content: center; width: 110px; height: 110px; border-radius: 55px; background: var(--sv-mint); }
+.sv-info { display: flex; flex-direction: column; gap: 6px; width: 100%; line-height: normal; text-align: center; }
+.sv-info > p:first-child { color: var(--sv-muted); font-size: 14px; font-weight: 400; }
+.sv-phone { width: 100%; color: var(--sv-ink); font-size: 16px; font-weight: 800; }
+.sv-otp { display: flex; align-items: flex-start; justify-content: center; gap: 8px; width: 100%; }
+.sv-digit { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 46px; width: 46px; height: 56px; border: 1px solid var(--sv-line); border-radius: 10px; background: var(--sv-white); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04); }
+.sv-digit p { color: var(--sv-ink); font-size: 22px; font-weight: 800; line-height: normal; white-space: nowrap; }
+.sv-digit-active { border: 2px solid var(--sv-green); }
+.sv-caret { position: absolute; top: -2px; left: -2px; width: 2px; height: 16px; background: var(--sv-green); }
+.sv-resend { display: flex; align-items: center; gap: 6px; }
+.sv-resend > p:first-child { color: var(--sv-muted); font-size: 13px; font-weight: 400; line-height: normal; white-space: nowrap; }
+.sv-resend-link { color: var(--sv-green); font-size: 13px; font-weight: 700; line-height: normal; white-space: nowrap; }
+.sv-timer { padding: 2px 6px; border-radius: 4px; background: var(--sv-mint); }
+.sv-timer p { color: var(--sv-green); font-size: 11px; font-weight: 700; line-height: normal; white-space: nowrap; }

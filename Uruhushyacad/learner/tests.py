@@ -376,3 +376,35 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/admin_panel.css")
 
+    def test_sms_verification_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:sms_verification"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/sms_verification.html")
+        html = response.content.decode()
+
+        self.assertContains(response, 'data-node-id="84:666"')
+        self.assertContains(response, "9:41")
+        for node_id in range(682, 717):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+        self.assertContains(response, "Uruhushya Academy")
+        self.assertContains(response, "Step 4 of 5")
+        self.assertContains(response, "Verification Code")
+        self.assertContains(response, "We've sent a 6-digit confirmation code to your phone number.")
+
+        self.assertContains(response, "Enter the 6-digit code sent to")
+        self.assertContains(response, "+250 788 456 123")
+        for node_id, digit in ((728, "4"), (730, "8"), (732, "9"), (734, "2")):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+            self.assertContains(response, digit)
+        self.assertContains(response, 'data-node-id="84:727"')
+        self.assertContains(response, 'data-node-id="84:735"')
+        self.assertContains(response, 'data-node-id="84:737"')
+        self.assertContains(response, "Didn't receive code?")
+        self.assertContains(response, "Resend code")
+        self.assertContains(response, "00:45")
+        self.assertContains(response, "Verify")
+
+        for asset in ("b4058.svg", "13b26.svg", "a6268.svg", "59747.svg", "d0e43.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/sms_verification.css")
+

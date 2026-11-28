@@ -187,3 +187,10 @@ def admin_panel(request):
     })
 
 
+def sms_verification(request):
+    """Figma frame 84:666 (SMS verification, mobile)."""
+    return render(request, "learner/sms_verification.html", {
+        "active": "sms_verification",
+    })
+
+
