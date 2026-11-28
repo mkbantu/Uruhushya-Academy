@@ -467,3 +467,33 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/password_recovery.css")
 
+    def test_quiz_results_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:quiz_results"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/quiz_results.html")
+        html = response.content.decode()
+
+        self.assertContains(response, 'data-node-id="84:837"')
+        self.assertContains(response, "9:41")
+        for node_id in range(851, 886):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+        self.assertContains(response, "Uruhushya Academy")
+        self.assertContains(response, "Quiz Summary")
+        self.assertContains(response, "Congratulations on completing this practice module.")
+
+        self.assertContains(response, "80%")
+        self.assertContains(response, "PASSED")
+        self.assertContains(response, "Quiz Passed!")
+        self.assertContains(response, "Score: 8 / 10 correct answers")
+        self.assertContains(response, "3 questions added to your review queue")
+        self.assertContains(response, "Topic Accuracy")
+        self.assertContains(response, "Road Signs")
+        self.assertContains(response, "90%")
+        self.assertContains(response, "Penalties &amp; Fees")
+        self.assertContains(response, "70%")
+        self.assertContains(response, "Next Lesson")
+
+        for asset in ("e6be7.svg", "87f08.svg", "13b26.svg", "a6268.svg", "59747.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/quiz_results.css")
+

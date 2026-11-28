@@ -208,3 +208,10 @@ def password_recovery(request):
     })
 
 
+def quiz_results(request):
+    """Figma frame 84:837 (quiz results, mobile)."""
+    return render(request, "learner/quiz_results.html", {
+        "active": "quiz_results",
+    })
+
+
