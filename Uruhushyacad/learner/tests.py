@@ -376,6 +376,34 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/admin_panel.css")
 
+    def test_liveness_check_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:liveness_check"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/liveness_check.html")
+        html = response.content.decode()
+
+        # Frame 84:594 — status bar, header and checkered band.
+        self.assertContains(response, 'data-node-id="84:594"')
+        self.assertContains(response, "9:41")
+        for node_id in range(610, 645):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+        self.assertContains(response, "Uruhushya Academy")
+        self.assertContains(response, "Step 3 of 5")
+        self.assertContains(response, "Identity Verification")
+        self.assertContains(response, "Verify your identity to unlock exams and certificates.")
+
+        # Instructions, viewfinder and capture action.
+        self.assertContains(response, "National ID Comparison")
+        self.assertContains(response, "NIDA registration photo")
+        self.assertContains(response, "ALIGN FACE HERE")
+        self.assertContains(response, "Position your face in the frame and take a photo")
+        self.assertContains(response, "Take Photo")
+
+        for asset in ("0730c.png", "13b26.svg", "a6268.svg", "59747.svg",
+                      "d0e43.svg", "3b3ac.svg", "69327.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/liveness.css")
+
     def test_sms_verification_uses_figma_frame(self):
         response = self.client.get(reverse("learner:sms_verification"))
         self.assertEqual(response.status_code, 200)

@@ -187,6 +187,13 @@ def admin_panel(request):
     })
 
 
+def liveness_check(request):
+    """Figma frame 84:594 (liveness check, mobile)."""
+    return render(request, "learner/liveness_check.html", {
+        "active": "liveness_check",
+    })
+
+
 def sms_verification(request):
     """Figma frame 84:666 (SMS verification, mobile)."""
     return render(request, "learner/sms_verification.html", {
