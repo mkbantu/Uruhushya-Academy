@@ -181,3 +181,37 @@ class DashboardTests(TestCase):
 
         self.assertContains(response, "/static/certificate.css")
 
+    def test_verification_uses_figma_frames(self):
+        response = self.client.get(reverse("learner:verification"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/verification.html")
+        html = response.content.decode()
+
+        # Mobile frame 1:1231
+        self.assertContains(response, 'data-node-id="1:1231"')
+        self.assertContains(response, "Verify a certificate")
+        self.assertContains(response, "Enter the serial number")
+        self.assertContains(response, "UR-2026-000421")
+        self.assertContains(response, "Check certificate")
+        self.assertContains(response, "VALID - Authentic certificate")
+        self.assertContains(response, "Mukundabantu Mohammed")
+        self.assertContains(response, "final score 84%")
+        self.assertContains(response, "public and tamper-evident")
+        self.assertIn("/static/figma/2cc23.svg", html)
+
+        # Desktop frame 75:863
+        self.assertContains(response, 'data-node-id="75:863"')
+        self.assertContains(response, "Certificate Verification System")
+        self.assertContains(response, "Government Compliant")
+        self.assertContains(response, "Verify Graduate Authenticity")
+        self.assertContains(response, "UA-982-8472-MC")
+        self.assertContains(response, "AUTHENTIC CERTIFICATE FOUND")
+        self.assertContains(response, "Verified Graduate")
+        self.assertContains(response, "Jean-Claude Mugabo")
+        self.assertContains(response, "priority provisional exams")
+        self.assertContains(response, 'data-node-id="75:909"')
+        for asset in ("fbba0.svg", "271d1.svg", "5522c.svg", "1f654.svg", "23574.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+
+        self.assertContains(response, "/static/verification.css")
+

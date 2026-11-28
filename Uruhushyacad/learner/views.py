@@ -26,3 +26,8 @@ def certificate(request):
     return render(request, "learner/certificate.html", {"active": "certificate"})
 
 
+def verification(request):
+    """Figma frames 1:1231 (mobile) and 75:863 (desktop)."""
+    return render(request, "learner/verification.html", {"active": "verification"})
+
+
