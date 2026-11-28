@@ -16,3 +16,8 @@ def quiz(request):
     return render(request, "learner/quiz.html", {"active": "quiz"})
 
 
+def certificate(request):
+    """Figma frames 1:1208 (mobile) and 75:756 (desktop)."""
+    return render(request, "learner/certificate.html", {"active": "certificate"})
+
+

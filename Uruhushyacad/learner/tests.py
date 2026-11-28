@@ -115,3 +115,38 @@ class DashboardTests(TestCase):
                       "f6f5a.svg"):
             self.assertIn(f"/static/figma/{asset}", html)
 
+    def test_certificate_uses_figma_frames(self):
+        response = self.client.get(reverse("learner:certificate"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/certificate.html")
+        html = response.content.decode()
+
+        # Mobile frame 1:1208
+        self.assertContains(response, 'data-node-id="1:1208"')
+        self.assertContains(response, "Your certificate is ready")
+        self.assertContains(response, "Partner-School Training Certificate")
+        self.assertContains(response, "Mukundabantu Mohammed")
+        self.assertContains(response, "Serial: UR-2026-000421")
+        self.assertContains(response, "Download PDF")
+        self.assertContains(response, "Verify online")
+        self.assertContains(response, "Completion evidence")
+        self.assertContains(response, "Final identity confirmation")
+        self.assertContains(response, "register for the RNP theory test via Irembo")
+        for asset in ("428ba.svg", "01d30.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+
+        # Desktop frame 75:756
+        self.assertContains(response, 'data-node-id="75:756"')
+        self.assertContains(response, "Course Completed!")
+        self.assertContains(response, "Certified")
+        self.assertContains(response, "Inzozi Zabaye Impamo, Jean-Claude!")
+        self.assertContains(response, "Jean-Claude Mugabo")
+        self.assertContains(response, "UA-982-8472-MC")
+        self.assertContains(response, "Download Official PDF Certificate")
+        self.assertContains(response, "Share on LinkedIn / Twitter")
+        self.assertContains(response, 'data-node-id="75:801"')
+        for asset in ("8f1e1.svg", "47e56.svg", "40188.svg", "c3692.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+
+        self.assertContains(response, "/static/certificate.css")
+
