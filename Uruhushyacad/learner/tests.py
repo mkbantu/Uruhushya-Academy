@@ -215,3 +215,54 @@ class DashboardTests(TestCase):
 
         self.assertContains(response, "/static/verification.css")
 
+    def test_school_officer_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:school_officer"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/school_officer.html")
+        html = response.content.decode()
+
+        # Desktop frame 1:1489 — sidebar navigation.
+        self.assertContains(response, 'data-node-id="1:1489"')
+        for node_id, label in (
+            ("10:924", "Dashboard"),
+            ("10:926", "Learners"),
+            ("10:928", "Lessons"),
+            ("10:930", "Check-ins"),
+            ("10:932", "Instructors"),
+            ("10:934", "Certificates"),
+            ("1:1506", "Reports"),
+            ("13:818", "Learner accountability"),
+        ):
+            self.assertContains(response, f'data-node-id="{node_id}"')
+            self.assertContains(response, label)
+
+        # Instructor qualification records.
+        self.assertContains(response, "Instructor qualifications")
+        self.assertContains(response, "Instructor qualification records")
+        self.assertContains(response, "ANPAER reg.")
+        self.assertContains(response, "Mukinisha J.")
+        self.assertContains(response, "Uwase A.")
+        self.assertContains(response, "Habimana P.")
+        self.assertContains(response, "Nsengimana S.")
+        self.assertContains(response, "RL-6307")
+        self.assertContains(response, "RL-2210")
+        self.assertContains(response, "TD-1188")
+        self.assertContains(response, "Pending review")
+        self.assertContains(response, "Expiring in 30d")
+
+        # Learner accountability rows.
+        self.assertContains(response, "Learner accountability monitoring")
+        self.assertContains(response, "6 learners require follow-up")
+        self.assertContains(response, "Identity verification")
+        self.assertContains(response, "Niyonsaba C.")
+        self.assertContains(response, "Uwamahoro E.")
+        self.assertContains(response, "Niyomugabo A.")
+        self.assertContains(response, "Mukamurara J.")
+        self.assertContains(response, "Muhimpundu D.")
+        self.assertContains(response, "Niyitegeka M.")
+        self.assertContains(response, "Follow up")
+        self.assertContains(response, "Only instructors marked Certified")
+        self.assertContains(response, "FR-48")
+        self.assertContains(response, "/static/figma/428ba.svg")
+        self.assertContains(response, "/static/school_officer.css")
+
