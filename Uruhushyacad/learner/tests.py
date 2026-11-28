@@ -322,3 +322,57 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/instructor.css")
 
+    def test_admin_panel_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:admin_panel"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/admin_panel.html")
+        html = response.content.decode()
+
+        # Frame 84:245 — sidebar and header.
+        self.assertContains(response, 'data-node-id="84:245"')
+        self.assertContains(response, "Academy Platform")
+        for label in ("Dashboard", "Users", "Instructors", "Certificates", "Audit Log", "Payments", "Settings"):
+            self.assertContains(response, label)
+        self.assertContains(response, "Sano Hubert")
+        self.assertContains(response, "Platform Administrator")
+        self.assertContains(response, "System Administration")
+        self.assertContains(response, "Platform health, registrar status, and instructor onboarding.")
+
+        # Stat cards.
+        for label, value in (("Total Users", "1,247"), ("Active Learners", "892"),
+                             ("Certificates Issued", "456"), ("Revenue Collected", "RWF 2.3M")):
+            self.assertContains(response, label)
+            self.assertContains(response, value)
+        self.assertContains(response, "Through Momo &amp; Card")
+
+        # User registrations and audit log.
+        self.assertContains(response, "User Registrations")
+        self.assertContains(response, "Search name...")
+        self.assertContains(response, "Role: All")
+        self.assertContains(response, "Pascal Niyomugabo")
+        self.assertContains(response, "Marie-Claire Uwera")
+        self.assertContains(response, "Felicien Gasasira")
+        self.assertContains(response, "Sylvestre Habimana")
+        self.assertContains(response, "School Officer")
+        self.assertContains(response, "Suspend")
+        self.assertContains(response, "Security &amp; Activity Audit Log")
+        self.assertContains(response, "Verified Certification")
+        self.assertContains(response, "Automatic Certificate Issued")
+        self.assertContains(response, "Revoked License Access")
+
+        # Instructor onboarding.
+        self.assertContains(response, "Instructor Onboarding")
+        self.assertContains(response, "Karemera Dieudonne")
+        self.assertContains(response, "Kigali Driving Academy")
+        self.assertContains(response, "Kanyange Alice")
+        self.assertContains(response, "Rubavu Road Law School")
+        self.assertContains(response, "ANPAER / RNP CREDENTIAL:")
+        self.assertContains(response, "Approve")
+        self.assertContains(response, "Reject")
+
+        for asset in ("384d5.svg", "1957f.svg", "b1087.svg", "1dc90.svg", "702d8.svg",
+                      "07450.svg", "cc531.svg", "6f71c.svg", "ad482.svg", "b46e6.svg",
+                      "dc961.svg", "3c747.svg", "08c2c.svg", "b3f12.svg", "7d0e5.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/admin_panel.css")
+

@@ -1,0 +1,178 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}System Administration — Uruhushya Academy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'admin_panel.css' %}">
+{% endblock %}
+
+{% block contact %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+{# ── Admin panel — frame 84:245 ────────────────────────────────── #}
+<section class="ap-screen" data-node-id="84:245" data-name="admin-panel" aria-label="System Administration">
+  <div class="ap-checkered" data-node-id="84:246" data-name="checkered-band" aria-hidden="true">
+    {% for node_id in "123456789012345678901234567890123456" %}<span data-node-id="84:{{ forloop.counter|add:246 }}"></span>{% endfor %}
+  </div>
+
+  <div class="ap-shell" data-node-id="84:283">
+    <aside class="ap-sidebar" data-node-id="84:284" data-name="sidebar">
+      <div class="ap-brand" data-node-id="84:285" data-name="brand">
+        <div class="ap-brand-top" data-node-id="84:286">
+          <div class="ap-brand-mark" data-node-id="84:287">
+            <div class="ap-icon-18" data-node-id="84:525" data-name="book-open"><img src="{% static 'figma/b3f12.svg' %}" alt="" width="18" height="18"></div>
+          </div>
+          <p data-node-id="84:289">Uruhushya</p>
+        </div>
+        <p class="ap-brand-sub" data-node-id="84:290">Academy Platform</p>
+      </div>
+
+      <nav class="ap-nav" data-node-id="84:291" data-name="nav-list">
+        {% for item_id, label_id, label, icon_id, icon, active in nav %}
+        <div class="ap-nav-item{% if active %} ap-nav-active{% endif %}" data-node-id="{{ item_id }}" data-name="nav-item-{{ label|slugify }}">
+          <div class="ap-icon-16" data-node-id="{{ icon_id }}"><img src="{% static 'figma/' %}{{ icon }}" alt="" width="16" height="16"></div>
+          <p data-node-id="{{ label_id }}">{{ label }}</p>
+        </div>
+        {% endfor %}
+      </nav>
+
+      <div class="ap-profile-wrap" data-node-id="84:313" data-name="user-profile">
+        <div class="ap-profile" data-node-id="84:314">
+          <div class="ap-avatar" data-node-id="84:315"><p data-node-id="84:316">S</p></div>
+          <div class="ap-profile-copy" data-node-id="84:317">
+            <p data-node-id="84:318">Sano Hubert</p>
+            <p data-node-id="84:319">Platform Administrator</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="ap-main" data-node-id="84:320">
+      <div class="ap-page-head" data-node-id="84:321">
+        <div class="ap-page-title" data-node-id="84:322">
+          <p data-node-id="84:323">System Administration</p>
+          <p class="ap-page-sub" data-node-id="84:324">Platform health, registrar status, and instructor onboarding.</p>
+        </div>
+        <div class="ap-today" data-node-id="84:326">
+          <div class="ap-icon-14" data-node-id="84:528" data-name="calendar"><img src="{% static 'figma/7d0e5.svg' %}" alt="" width="14" height="14"></div>
+          <p data-node-id="84:328">Today, 09/21/2026</p>
+        </div>
+      </div>
+
+      <div class="ap-stats" data-node-id="84:329">
+        {% for card_id, top_id, label_id, label, icon_wrap_id, icon_id, icon, values_id, value_id, value, note_id, note in stats %}
+        <div class="ap-stat" data-node-id="{{ card_id }}" data-name="stat-card">
+          <div class="ap-stat-top" data-node-id="{{ top_id }}">
+            <p data-node-id="{{ label_id }}">{{ label }}</p>
+            <div class="ap-stat-icon" data-node-id="{{ icon_wrap_id }}"><div class="ap-icon-18" data-node-id="{{ icon_id }}"><img src="{% static 'figma/' %}{{ icon }}" alt="" width="18" height="18"></div></div>
+          </div>
+          <div class="ap-stat-values" data-node-id="{{ values_id }}">
+            <p class="ap-stat-value" data-node-id="{{ value_id }}">{{ value }}</p>
+            <p class="ap-stat-note" data-node-id="{{ note_id }}">{{ note }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="ap-columns" data-node-id="84:362">
+        <div class="ap-primary" data-node-id="84:363">
+          <div class="ap-card" data-node-id="84:364">
+            <div class="ap-card-head" data-node-id="84:365">
+              <div class="ap-card-title" data-node-id="84:366">
+                <p data-node-id="84:367">User Registrations</p>
+                <p class="ap-card-sub" data-node-id="84:368">Manage roles, verification status, and credentials.</p>
+              </div>
+              <div class="ap-tools" data-node-id="84:369">
+                <div class="ap-search" data-node-id="84:370">
+                  <div class="ap-icon-12" data-node-id="84:540"><img src="{% static 'figma/3c747.svg' %}" alt="" width="12" height="12"></div>
+                  <p data-node-id="84:372">Search name...</p>
+                </div>
+                <div class="ap-role" data-node-id="84:373">
+                  <p data-node-id="84:374">Role: All</p>
+                  <div class="ap-icon-10" data-node-id="84:543"><img src="{% static 'figma/08c2c.svg' %}" alt="" width="10" height="10"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ap-table" data-node-id="84:376">
+              <div class="ap-table-head" data-node-id="84:377">
+                <p data-node-id="84:378">User</p>
+                <p data-node-id="84:379">Role</p>
+                <p data-node-id="84:380">Status</p>
+                <p data-node-id="84:381">Registered Date</p>
+                <p data-node-id="84:382">Actions</p>
+              </div>
+              {% for row_id, person_id, name_id, name, email_id, email, role_id, role, status_wrap_id, status_id, status, tone, date_id, date, actions_id in users %}
+              <div class="ap-table-row" data-node-id="{{ row_id }}">
+                <div class="ap-user" data-node-id="{{ person_id }}">
+                  <p class="ap-user-name" data-node-id="{{ name_id }}">{{ name }}</p>
+                  <p class="ap-user-email" data-node-id="{{ email_id }}">{{ email }}</p>
+                </div>
+                <p data-node-id="{{ role_id }}">{{ role }}</p>
+                <div class="ap-status-wrap" data-node-id="{{ status_wrap_id }}">
+                  <div class="ap-status ap-status-{{ tone }}"><p data-node-id="{{ status_id }}">{{ status }}</p></div>
+                </div>
+                <p data-node-id="{{ date_id }}">{{ date }}</p>
+                <div class="ap-actions" data-node-id="{{ actions_id }}">
+                  <div class="ap-action-edit"><p>Edit</p></div>
+                  <div class="ap-action-suspend"><p>Suspend</p></div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="ap-card" data-node-id="84:439">
+            <p class="ap-audit-title" data-node-id="84:440">Security &amp; Activity Audit Log</p>
+            <div class="ap-table" data-node-id="84:441">
+              <div class="ap-audit-head" data-node-id="84:442">
+                <p data-node-id="84:443">Actor</p>
+                <p data-node-id="84:444">Action</p>
+                <p data-node-id="84:445">Target</p>
+                <p data-node-id="84:446">Timestamp</p>
+              </div>
+              {% for row_id, actor_id, actor, action_id, action, target_id, target, time_id, time in audits %}
+              <div class="ap-audit-row" data-node-id="{{ row_id }}">
+                <p class="ap-audit-actor" data-node-id="{{ actor_id }}">{{ actor }}</p>
+                <p data-node-id="{{ action_id }}">{{ action }}</p>
+                <p data-node-id="{{ target_id }}">{{ target }}</p>
+                <p class="ap-audit-time" data-node-id="{{ time_id }}">{{ time }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <aside class="ap-review" data-node-id="84:462" data-name="review-column">
+          <div class="ap-review-head" data-node-id="84:463">
+            <p data-node-id="84:464">Instructor Onboarding</p>
+            <p class="ap-review-sub" data-node-id="84:465">Review registrations awaiting ANPAER credential approval.</p>
+          </div>
+          <div class="ap-review-list" data-node-id="84:466">
+            {% for card_id, person_id, name_id, name, school_id, school, cred_wrap_id, cred_label_id, cred_id, cred, actions_id, approve_wrap_id, approve_id, reject_wrap_id, reject_id in onboarding %}
+            <div class="ap-review-card" data-node-id="{{ card_id }}">
+              <div class="ap-review-person" data-node-id="{{ person_id }}">
+                <p data-node-id="{{ name_id }}">{{ name }}</p>
+                <p class="ap-review-school" data-node-id="{{ school_id }}">{{ school }}</p>
+              </div>
+              <div class="ap-review-credential" data-node-id="{{ cred_wrap_id }}">
+                <p class="ap-review-label" data-node-id="{{ cred_label_id }}">ANPAER / RNP CREDENTIAL:</p>
+                <p data-node-id="{{ cred_id }}">{{ cred }}</p>
+              </div>
+              <div class="ap-review-actions" data-node-id="{{ actions_id }}">
+                <div class="ap-approve" data-node-id="{{ approve_wrap_id }}"><p data-node-id="{{ approve_id }}">Approve</p></div>
+                <div class="ap-reject" data-node-id="{{ reject_wrap_id }}"><p data-node-id="{{ reject_id }}">Reject</p></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</section>
+
+{% endblock %}

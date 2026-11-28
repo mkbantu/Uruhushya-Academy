@@ -13,4 +13,5 @@ urlpatterns = [
     path("verify/", views.verification, name="verification"),
     path("school-officer/", views.school_officer, name="school_officer"),
     path("instructor/", views.instructor_dashboard, name="instructor_dashboard"),
+    path("admin/", views.admin_panel, name="admin_panel"),
 ]

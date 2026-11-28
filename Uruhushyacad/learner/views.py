@@ -137,3 +137,53 @@ def instructor_dashboard(request):
     })
 
 
+def admin_panel(request):
+    """Figma frame 84:245 (admin panel, desktop)."""
+    nav = [
+        ("84:292", "84:294", "Dashboard", "84:552", "384d5.svg", True),
+        ("84:295", "84:297", "Users", "84:555", "1957f.svg", False),
+        ("84:298", "84:300", "Instructors", "84:585", "b1087.svg", False),
+        ("84:301", "84:303", "Certificates", "84:561", "1dc90.svg", False),
+        ("84:304", "84:306", "Audit Log", "84:573", "702d8.svg", False),
+        ("84:307", "84:309", "Payments", "84:567", "07450.svg", False),
+        ("84:310", "84:312", "Settings", "84:546", "cc531.svg", False),
+    ]
+    stats = [
+        ("84:330", "84:331", "84:332", "Total Users", "84:333", "84:531", "6f71c.svg", "84:335", "84:336", "1,247", "84:337", "All roles combined"),
+        ("84:338", "84:339", "84:340", "Active Learners", "84:341", "84:534", "ad482.svg", "84:343", "84:344", "892", "84:345", "83% actively practicing"),
+        ("84:346", "84:347", "84:348", "Certificates Issued", "84:349", "84:537", "b46e6.svg", "84:351", "84:352", "456", "84:353", "Official road law passes"),
+        ("84:354", "84:355", "84:356", "Revenue Collected", "84:357", "84:558", "dc961.svg", "84:359", "84:360", "RWF 2.3M", "84:361", "Through Momo & Card"),
+    ]
+    users = [
+        ("84:383", "84:384", "84:385", "Pascal Niyomugabo", "84:386", "pascal@gmail.com", "84:387", "Learner",
+         "84:388", "84:390", "Active", "active", "84:391", "Jan 12, 2025", "84:392"),
+        ("84:397", "84:398", "84:399", "Marie-Claire Uwera", "84:400", "marie@yahoo.fr", "84:401", "Instructor",
+         "84:402", "84:404", "Active", "active", "84:405", "Dec 04, 2024", "84:406"),
+        ("84:411", "84:412", "84:413", "Felicien Gasasira", "84:414", "f.gasasira@shool.rw", "84:415", "School Officer",
+         "84:416", "84:418", "Pending", "pending", "84:419", "Jan 28, 2025", "84:420"),
+        ("84:425", "84:426", "84:427", "Sylvestre Habimana", "84:428", "sylvestre@gmail.com", "84:429", "Admin",
+         "84:430", "84:432", "Active", "active", "84:433", "Aug 15, 2024", "84:434"),
+    ]
+    audits = [
+        ("84:447", "84:448", "Admin: Sano H.", "84:449", "Verified Certification", "84:450", "Instructor: Gaspard M.", "84:451", "10 mins ago"),
+        ("84:452", "84:453", "System", "84:454", "Automatic Certificate Issued", "84:455", "Learner: Divine U.", "84:456", "1 hour ago"),
+        ("84:457", "84:458", "Officer: John K.", "84:459", "Revoked License Access", "84:460", "School ID: #KGL-772", "84:461", "3 hours ago"),
+    ]
+    onboarding = [
+        ("84:467", "84:468", "84:469", "Karemera Dieudonne", "84:470", "Kigali Driving Academy", "84:471", "84:472",
+         "84:473", "ANPAER Class B Instructors License (Valid)", "84:474", "84:475", "84:476",
+         "84:477", "84:478"),
+        ("84:479", "84:480", "84:481", "Kanyange Alice", "84:482", "Rubavu Road Law School", "84:483", "84:484",
+         "84:485", "RNP Traffic Inspector Certificate (Pending)", "84:486", "84:487", "84:488",
+         "84:489", "84:490"),
+    ]
+    return render(request, "learner/admin_panel.html", {
+        "active": "admin_panel",
+        "nav": nav,
+        "stats": stats,
+        "users": users,
+        "audits": audits,
+        "onboarding": onboarding,
+    })
+
+
