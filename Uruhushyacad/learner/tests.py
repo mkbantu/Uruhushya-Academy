@@ -266,3 +266,59 @@ class DashboardTests(TestCase):
         self.assertContains(response, "/static/figma/428ba.svg")
         self.assertContains(response, "/static/school_officer.css")
 
+    def test_instructor_dashboard_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:instructor_dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/instructor_dashboard.html")
+        html = response.content.decode()
+
+        # Frame 84:15 — sidebar and workspace header.
+        self.assertContains(response, 'data-node-id="84:15"')
+        self.assertContains(response, "Uruhushya")
+        self.assertContains(response, "Academy Platform")
+        for label in ("Dashboard", "Lessons", "Question Bank", "Check-ins", "Learners", "My Qualifications"):
+            self.assertContains(response, label)
+        self.assertContains(response, "Jean-Paul Nkurunziza")
+        self.assertContains(response, "Senior Road Law Instructor")
+        self.assertContains(response, "Instructor Workspace")
+        self.assertContains(response, "Today, 09/21/2026")
+
+        # Stat cards.
+        for label, value in (("Active Learners", "43"), ("Pending Check-ins", "5"),
+                             ("Questions Created", "128"), ("Pass Rate", "74%")):
+            self.assertContains(response, label)
+            self.assertContains(response, value)
+        self.assertContains(response, "+4 new this week")
+        self.assertContains(response, "Across 3 languages")
+
+        # Verification check-in table.
+        self.assertContains(response, "Pending Verification Check-ins")
+        self.assertContains(response, "5 Remaining")
+        self.assertContains(response, "Alain Mugisha")
+        self.assertContains(response, "Divine Umutoni")
+        self.assertContains(response, "Olivier Kwizera")
+        self.assertContains(response, "Chantal Ineza")
+        self.assertContains(response, "Start Check-in")
+        self.assertContains(response, "Missed")
+
+        # Question bank preview.
+        self.assertContains(response, "Question Bank Preview")
+        self.assertContains(response, "Add Question")
+        self.assertContains(response, "Ndege cyangwa ibinyabiziga")
+        self.assertContains(response, "Kinyarwanda")
+        self.assertContains(response, "Overtaking Law")
+        self.assertContains(response, "Permit Regulations")
+
+        # Qualifications panel.
+        self.assertContains(response, "Certified &amp; Active")
+        self.assertContains(response, "RNP &amp; ANPAER Approved")
+        self.assertContains(response, "Road Law Teaching Diploma")
+        self.assertContains(response, "REG-2024-RNP-9402")
+        self.assertContains(response, "Nov 20, 2025")
+
+        for asset in ("b3f12.svg", "0ec01.svg", "0c383.svg", "73f2a.svg", "0df9e.svg",
+                      "25967.svg", "7d0e5.svg", "16fe8.svg", "a2931.svg", "98163.svg",
+                      "b847e.svg", "65946.svg", "711b2.svg", "a366a.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/instructor.css")
+

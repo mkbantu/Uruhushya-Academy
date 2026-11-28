@@ -1,0 +1,174 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Instructor Workspace — Uruhushya Academy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'instructor.css' %}">
+{% endblock %}
+
+{% block contact %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+{# ── Instructor dashboard — frame 84:15 ───────────────────────── #}
+<section class="id-screen" data-node-id="84:15" data-name="instructor-dashboard" aria-label="Instructor Workspace">
+  <div class="id-checkered" data-node-id="84:16" data-name="checkered-band" aria-hidden="true">
+    {% for node_id in "123456789012345678901234567890123456" %}<span data-node-id="84:{{ forloop.counter|add:16 }}"></span>{% endfor %}
+  </div>
+
+  <div class="id-shell" data-node-id="84:53">
+    <aside class="id-sidebar" data-node-id="84:54" data-name="sidebar">
+      <div class="id-brand" data-node-id="84:55" data-name="brand">
+        <div class="id-brand-top" data-node-id="84:56">
+          <div class="id-brand-mark" data-node-id="84:57">
+            <div class="id-icon-18" data-node-id="84:492" data-name="book-open"><img src="{% static 'figma/b3f12.svg' %}" alt="" width="18" height="18"></div>
+          </div>
+          <p data-node-id="84:59">Uruhushya</p>
+        </div>
+        <p class="id-brand-sub" data-node-id="84:60">Academy Platform</p>
+      </div>
+
+      <nav class="id-nav" data-node-id="84:61" data-name="nav-list">
+        {% for item_id, label_id, label, icon_id, icon, active in nav %}
+        <div class="id-nav-item{% if active %} id-nav-active{% endif %}" data-node-id="{{ item_id }}" data-name="nav-item-{{ label|slugify }}">
+          <div class="id-icon-16" data-node-id="{{ icon_id }}"><img src="{% static 'figma/' %}{{ icon }}" alt="" width="16" height="16"></div>
+          <p data-node-id="{{ label_id }}">{{ label }}</p>
+        </div>
+        {% endfor %}
+      </nav>
+
+      <div class="id-profile-wrap" data-node-id="84:80" data-name="user-profile">
+        <div class="id-profile" data-node-id="84:81">
+          <div class="id-avatar" data-node-id="84:82"><p data-node-id="84:83">J</p></div>
+          <div class="id-profile-copy" data-node-id="84:84">
+            <p data-node-id="84:85">Jean-Paul Nkurunziza</p>
+            <p data-node-id="84:86">Senior Road Law Instructor</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="id-main" data-node-id="84:87">
+      <div class="id-page-head" data-node-id="84:88">
+        <div class="id-page-title" data-node-id="84:89">
+          <p data-node-id="84:90">Instructor Workspace</p>
+          <p class="id-page-sub" data-node-id="84:91">Manage learner verification, class progress, and question authoring.</p>
+        </div>
+        <div class="id-today" data-node-id="84:93">
+          <div class="id-icon-14" data-node-id="84:495" data-name="calendar"><img src="{% static 'figma/7d0e5.svg' %}" alt="" width="14" height="14"></div>
+          <p data-node-id="84:95">Today, 09/21/2026</p>
+        </div>
+      </div>
+
+      <div class="id-stats" data-node-id="84:96">
+        {% for card_id, top_id, label_id, label, icon_wrap_id, icon_id, icon, values_id, value_id, value, note_id, note in stats %}
+        <div class="id-stat" data-node-id="{{ card_id }}" data-name="stat-card">
+          <div class="id-stat-top" data-node-id="{{ top_id }}">
+            <p data-node-id="{{ label_id }}">{{ label }}</p>
+            <div class="id-stat-icon" data-node-id="{{ icon_wrap_id }}"><div class="id-icon-18" data-node-id="{{ icon_id }}"><img src="{% static 'figma/' %}{{ icon }}" alt="" width="18" height="18"></div></div>
+          </div>
+          <div class="id-stat-values" data-node-id="{{ values_id }}">
+            <p class="id-stat-value" data-node-id="{{ value_id }}">{{ value }}</p>
+            <p class="id-stat-note" data-node-id="{{ note_id }}">{{ note }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="id-columns" data-node-id="84:129">
+        <div class="id-primary" data-node-id="84:130">
+          <div class="id-card" data-node-id="84:131">
+            <div class="id-card-head" data-node-id="84:132">
+              <div class="id-card-title" data-node-id="84:133">
+                <p data-node-id="84:134">Pending Verification Check-ins</p>
+                <p class="id-card-sub" data-node-id="84:135">Schedule of identity checks before final practice examinations.</p>
+              </div>
+              <div class="id-pill" data-node-id="84:136"><p data-node-id="84:137">5 Remaining</p></div>
+            </div>
+            <div class="id-table" data-node-id="84:138">
+              <div class="id-table-head" data-node-id="84:139">
+                <p data-node-id="84:140">Learner Name</p>
+                <p data-node-id="84:141">Scheduled Time</p>
+                <p data-node-id="84:142">Type</p>
+                <p data-node-id="84:143">Status</p>
+                <p data-node-id="84:144">Action</p>
+              </div>
+              {% for row_id, name_id, name, time_id, time, type_id, kind, status_wrap_id, status_id, status, tone, action_wrap_id, action_id, action in checkins %}
+              <div class="id-table-row" data-node-id="{{ row_id }}">
+                <p class="id-row-name" data-node-id="{{ name_id }}">{{ name }}</p>
+                <p data-node-id="{{ time_id }}">{{ time }}</p>
+                <p data-node-id="{{ type_id }}">{{ kind }}</p>
+                <div class="id-status-wrap" data-node-id="{{ status_wrap_id }}">
+                  <div class="id-status id-status-{{ tone }}"><p data-node-id="{{ status_id }}">{{ status }}</p></div>
+                </div>
+                {% if tone == 'pending' %}
+                <div class="id-action-wrap" data-node-id="{{ action_wrap_id }}">
+                  <div class="id-action"><p data-node-id="{{ action_id }}">{{ action }}</p></div>
+                </div>
+                {% else %}
+                <div class="id-action-wrap" data-node-id="{{ action_wrap_id }}"><p class="id-no-action" data-node-id="{{ action_id }}">{{ action }}</p></div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="id-card" data-node-id="84:183">
+            <div class="id-card-head" data-node-id="84:184">
+              <div class="id-card-title" data-node-id="84:185">
+                <p data-node-id="84:186">Question Bank Preview</p>
+                <p class="id-card-sub" data-node-id="84:187">Recent questions contributed to the official traffic theory practice system.</p>
+              </div>
+              <div class="id-add" data-node-id="84:188">
+                <div class="id-icon-14" data-node-id="84:510"><img src="{% static 'figma/65946.svg' %}" alt="" width="14" height="14"></div>
+                <p data-node-id="84:190">Add Question</p>
+              </div>
+            </div>
+            <div class="id-questions" data-node-id="84:191">
+              {% for card_id, text_id, text, tags_id, category_id, category, lang_id, lang, level_id, level, tone in questions %}
+              <div class="id-question" data-node-id="{{ card_id }}">
+                <p class="id-question-text" data-node-id="{{ text_id }}">{{ text }}</p>
+                <div class="id-tags" data-node-id="{{ tags_id }}">
+                  <div class="id-tag id-tag-neutral"><p data-node-id="{{ category_id }}">{{ category }}</p></div>
+                  <div class="id-tag id-tag-lang"><p data-node-id="{{ lang_id }}">{{ lang }}</p></div>
+                  <div class="id-tag id-tag-{{ tone }}"><p data-node-id="{{ level_id }}">{{ level }}</p></div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <aside class="id-qualifications" data-node-id="84:219" data-name="qualifications-column">
+          <p data-node-id="84:220">My Qualifications</p>
+          <div class="id-certified" data-node-id="84:221">
+            <div class="id-icon-24" data-node-id="84:513"><img src="{% static 'figma/711b2.svg' %}" alt="" width="24" height="24"></div>
+            <div class="id-certified-copy" data-node-id="84:223">
+              <p data-node-id="84:224">Certified &amp; Active</p>
+              <p data-node-id="84:225">RNP &amp; ANPAER Approved</p>
+            </div>
+          </div>
+          <div class="id-qual-list" data-node-id="84:226">
+            {% for row_id, title_id, icon_id, name_id, name, note_id, note in qualifications %}
+            <div class="id-qual" data-node-id="{{ row_id }}">
+              <div class="id-qual-title" data-node-id="{{ title_id }}">
+                <div class="id-icon-14" data-node-id="{{ icon_id }}"><img src="{% static 'figma/a366a.svg' %}" alt="" width="14" height="14"></div>
+                <p data-node-id="{{ name_id }}">{{ name }}</p>
+              </div>
+              <p class="id-qual-note" data-node-id="{{ note_id }}">{{ note }}</p>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="id-sync-note" data-node-id="84:242">
+            <p data-node-id="84:243">Your National Traffic School credentials are synchronized directly with Rwanda National Police (RNP) database. Next renewal date: Nov 20, 2025.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</section>
+
+{% endblock %}

@@ -95,3 +95,45 @@ def school_officer(request):
     })
 
 
+def instructor_dashboard(request):
+    """Figma frame 84:15 (instructor dashboard, desktop)."""
+    nav = [
+        ("84:62", "84:64", "Dashboard", "84:549", "0ec01.svg", True),
+        ("84:65", "84:67", "Lessons", "84:582", "0c383.svg", False),
+        ("84:68", "84:70", "Question Bank", "84:576", "73f2a.svg", False),
+        ("84:71", "84:73", "Check-ins", "84:564", "0df9e.svg", False),
+        ("84:74", "84:76", "Learners", "84:579", "0c383.svg", False),
+        ("84:77", "84:79", "My Qualifications", "84:570", "25967.svg", False),
+    ]
+    stats = [
+        ("84:97", "84:98", "84:99", "Active Learners", "84:100", "84:498", "16fe8.svg", "84:102", "84:103", "43", "84:104", "+4 new this week"),
+        ("84:105", "84:106", "84:107", "Pending Check-ins", "84:108", "84:501", "a2931.svg", "84:110", "84:111", "5", "84:112", "Requires photo/call verification"),
+        ("84:113", "84:114", "84:115", "Questions Created", "84:116", "84:504", "98163.svg", "84:118", "84:119", "128", "84:120", "Across 3 languages"),
+        ("84:121", "84:122", "84:123", "Pass Rate", "84:124", "84:507", "b847e.svg", "84:126", "84:127", "74%", "84:128", "Avg. final exam success"),
+    ]
+    checkins = [
+        ("84:145", "84:146", "Alain Mugisha", "84:147", "Today, 10:15 AM", "84:148", "Photo", "84:149", "84:151", "Pending", "pending", "84:152", "84:154", "Start Check-in"),
+        ("84:155", "84:156", "Divine Umutoni", "84:157", "Today, 11:30 AM", "84:158", "Call", "84:159", "84:161", "Pending", "pending", "84:162", "84:164", "Start Check-in"),
+        ("84:165", "84:166", "Olivier Kwizera", "84:167", "Yesterday, 03:00 PM", "84:168", "Photo", "84:169", "84:171", "Completed", "done", "84:172", "84:173", "No action required"),
+        ("84:174", "84:175", "Chantal Ineza", "84:176", "Yesterday, 09:15 AM", "84:177", "Call", "84:178", "84:180", "Missed", "missed", "84:181", "84:182", "No action required"),
+    ]
+    questions = [
+        ("84:192", "84:193", "Ndege cyangwa ibinyabiziga bifite icyerekezo kimwe bibujijwe guhindukira mu muhanda ufunganye?", "84:194", "84:196", "Umuvuduko n'Ibyapa", "84:198", "Kinyarwanda", "84:200", "Hard", "hard"),
+        ("84:201", "84:202", "Is a driver permitted to pass another vehicle near a high-pedestrian railway crossing?", "84:203", "84:205", "Overtaking Law", "84:207", "English", "84:209", "Medium", "medium"),
+        ("84:210", "84:211", "Quelles sont les sanctions en cas de conduite sans permis au Rwanda?", "84:212", "84:214", "Permit Regulations", "84:216", "French", "84:218", "Medium", "medium"),
+    ]
+    qualifications = [
+        ("84:227", "84:228", "84:516", "84:230", "Road Law Teaching Diploma", "84:231", "Class A Law Instructors Association (ANPAER)"),
+        ("84:232", "84:233", "84:519", "84:235", "Teaching Certificate", "84:236", "National Traffic Board (REB & RNP)"),
+        ("84:237", "84:238", "84:522", "84:240", "ANPAER/RNP Registration", "84:241", "Ref: REG-2024-RNP-9402"),
+    ]
+    return render(request, "learner/instructor_dashboard.html", {
+        "active": "instructor_dashboard",
+        "nav": nav,
+        "stats": stats,
+        "checkins": checkins,
+        "questions": questions,
+        "qualifications": qualifications,
+    })
+
+
