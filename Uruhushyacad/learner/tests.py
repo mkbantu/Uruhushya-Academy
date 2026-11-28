@@ -530,3 +530,35 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/payment.css")
 
+    def test_spaced_repetition_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:spaced_repetition"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/spaced_repetition.html")
+        html = response.content.decode()
+
+        self.assertContains(response, 'data-node-id="84:1013"')
+        self.assertContains(response, "9:41")
+        for node_id in range(1028, 1063):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+        self.assertContains(response, "Uruhushya Academy")
+        self.assertContains(response, "Daily Review")
+        self.assertContains(response, "Reinforce key concepts with scientific spaced repetition.")
+
+        self.assertContains(response, "STREAK")
+        self.assertContains(response, "12 Days 🔥")
+        self.assertContains(response, "REVIEWED")
+        self.assertContains(response, "234 Cards")
+        self.assertContains(response, "MASTERY")
+        self.assertContains(response, "78%")
+        self.assertContains(response, "QUESTION 1 OF 5")
+        self.assertContains(response, "DUE TODAY")
+        self.assertContains(response, "absolute maximum speed limit")
+        self.assertContains(response, "40 km/h")
+        self.assertContains(response, "How easily did you recall this?")
+        for label, interval in (("Again", "&lt;1m"), ("Hard", "12h"), ("Good", "2d"), ("Easy", "4d")):
+            self.assertContains(response, label)
+            self.assertContains(response, interval)
+
+        for asset in ("d0e43.svg", "13b26.svg", "a6268.svg", "59747.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/spaced_repetition.css")

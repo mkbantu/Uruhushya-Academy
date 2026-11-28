@@ -1,0 +1,103 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Daily Review — Uruhushya Academy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'spaced_repetition.css' %}">
+{% endblock %}
+
+{% block contact %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+{# ── Spaced repetition — frame 84:1013 ─────────────────────────── #}
+<section class="sr-screen" data-node-id="84:1013" data-name="spaced-repetition" aria-label="Daily Review">
+  <div class="sr-top" data-node-id="84:1014" data-name="top-section">
+    <div class="sr-status" data-node-id="84:1015" data-name="status-bar">
+      <p data-node-id="84:1016">9:41</p>
+      <div class="sr-status-icons" data-node-id="84:1017" data-name="status-icons">
+        <div class="sr-signal" data-node-id="84:1178" data-name="ios-signal"><img src="{% static 'figma/13b26.svg' %}" alt=""></div>
+        <div class="sr-wifi" data-node-id="84:1181" data-name="ios-wifi-signal"><img src="{% static 'figma/a6268.svg' %}" alt=""></div>
+        <div class="sr-battery" data-node-id="84:1184" data-name="ios-battery-full"><img src="{% static 'figma/59747.svg' %}" alt=""></div>
+      </div>
+    </div>
+
+    <div class="sr-header" data-node-id="84:1021" data-name="header-container">
+      <div class="sr-header-row" data-node-id="84:1022" data-name="header-row">
+        <div class="sr-back" data-node-id="84:1023" data-name="back-btn">
+          <div class="sr-icon-16" data-node-id="84:1187" data-name="arrow-left"><img src="{% static 'figma/d0e43.svg' %}" alt="" width="16" height="16"></div>
+        </div>
+        <p class="sr-brand" data-node-id="84:1025">Uruhushya Academy</p>
+        <div class="sr-spacer" data-node-id="84:1026" data-name="Rectangle"></div>
+      </div>
+      <div class="sr-checkered" data-node-id="84:1027" data-name="checkered-band" aria-hidden="true">
+        {% for node_id in "12345678901234567890123456789012345" %}<span data-node-id="84:{{ forloop.counter|add:1027 }}"></span>{% endfor %}
+      </div>
+      <div class="sr-subtitle" data-node-id="84:1063" data-name="subtitle-row">
+        <p class="sr-title" data-node-id="84:1064">Daily Review</p>
+        <p class="sr-copy" data-node-id="84:1065">Reinforce key concepts with scientific spaced repetition.</p>
+      </div>
+    </div>
+
+    <div class="sr-content" data-node-id="84:1066" data-name="content">
+      <div class="sr-stats" data-node-id="84:1067" data-name="stats-row">
+        <div class="sr-stat" data-node-id="84:1068" data-name="stat-box-1">
+          <p data-node-id="84:1069">STREAK</p>
+          <p class="sr-stat-green" data-node-id="84:1070">12 Days 🔥</p>
+        </div>
+        <div class="sr-stat" data-node-id="84:1071" data-name="stat-box-2">
+          <p data-node-id="84:1072">REVIEWED</p>
+          <p class="sr-stat-ink" data-node-id="84:1073">234 Cards</p>
+        </div>
+        <div class="sr-stat" data-node-id="84:1074" data-name="stat-box-3">
+          <p data-node-id="84:1075">MASTERY</p>
+          <p class="sr-stat-green" data-node-id="84:1076">78%</p>
+        </div>
+      </div>
+
+      <div class="sr-card" data-node-id="84:1077" data-name="flashcard">
+        <div class="sr-card-head" data-node-id="84:1078">
+          <p data-node-id="84:1079">QUESTION 1 OF 5</p>
+          <div class="sr-due" data-node-id="84:1080"><p data-node-id="84:1081">DUE TODAY</p></div>
+        </div>
+        <p class="sr-question" data-node-id="84:1082">What is the absolute maximum speed limit allowed on urban public roads in Rwanda if there are no signs?</p>
+        <div class="sr-divider" data-node-id="84:1083" data-name="divider"></div>
+        <div class="sr-answer" data-node-id="84:1084" data-name="revealed-answer">
+          <p class="sr-answer-label" data-node-id="84:1085">ANSWER</p>
+          <p class="sr-answer-text" data-node-id="84:1086">The speed limit is 40 km/h in urban/built-up areas unless indicated otherwise.</p>
+        </div>
+      </div>
+
+      <div class="sr-confidence" data-node-id="84:1087" data-name="confidence-area">
+        <p class="sr-prompt" data-node-id="84:1088">How easily did you recall this?</p>
+        <div class="sr-grid" data-node-id="84:1089" data-name="confidence-grid">
+          <div class="sr-choice" data-node-id="84:1090" data-name="btn-again">
+            <p class="sr-again" data-node-id="84:1091">Again</p>
+            <p class="sr-note" data-node-id="84:1092">&lt;1m</p>
+          </div>
+          <div class="sr-choice" data-node-id="84:1093" data-name="btn-hard">
+            <p class="sr-hard" data-node-id="84:1094">Hard</p>
+            <p class="sr-note" data-node-id="84:1095">12h</p>
+          </div>
+          <div class="sr-choice sr-choice-selected" data-node-id="84:1096" data-name="btn-good">
+            <p class="sr-good" data-node-id="84:1097">Good</p>
+            <p class="sr-note sr-note-selected" data-node-id="84:1098">2d</p>
+          </div>
+          <div class="sr-choice" data-node-id="84:1099" data-name="btn-easy">
+            <p class="sr-easy" data-node-id="84:1100">Easy</p>
+            <p class="sr-note" data-node-id="84:1101">4d</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-bottom" data-node-id="84:1102" data-name="bottom-section">
+    <div class="sr-safe" data-node-id="84:1103" data-name="safe-area-bottom"><div class="sr-home" data-node-id="84:1104" data-name="home-indicator"></div></div>
+  </div>
+</section>
+
+{% endblock %}

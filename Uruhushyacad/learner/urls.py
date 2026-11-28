@@ -19,4 +19,5 @@ urlpatterns = [
     path("password-recovery/", views.password_recovery, name="password_recovery"),
     path("quiz-results/", views.quiz_results, name="quiz_results"),
     path("payment/", views.payment, name="payment"),
+    path("review/", views.spaced_repetition, name="spaced_repetition"),
 ]

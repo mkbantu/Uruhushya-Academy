@@ -222,3 +222,8 @@ def payment(request):
     })
 
 
+def spaced_repetition(request):
+    """Figma frame 84:1013 (spaced repetition review, mobile)."""
+    return render(request, "learner/spaced_repetition.html", {
+        "active": "spaced_repetition",
+    })
