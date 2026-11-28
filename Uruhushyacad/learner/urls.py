@@ -16,4 +16,5 @@ urlpatterns = [
     path("admin/", views.admin_panel, name="admin_panel"),
     path("liveness/", views.liveness_check, name="liveness_check"),
     path("sms-verification/", views.sms_verification, name="sms_verification"),
+    path("password-recovery/", views.password_recovery, name="password_recovery"),
 ]

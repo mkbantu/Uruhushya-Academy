@@ -201,3 +201,10 @@ def sms_verification(request):
     })
 
 
+def password_recovery(request):
+    """Figma frame 84:751 (password recovery, mobile)."""
+    return render(request, "learner/password_recovery.html", {
+        "active": "password_recovery",
+    })
+
+

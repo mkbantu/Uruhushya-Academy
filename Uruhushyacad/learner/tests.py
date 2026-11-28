@@ -436,3 +436,34 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/sms_verification.css")
 
+    def test_password_recovery_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:password_recovery"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/password_recovery.html")
+        html = response.content.decode()
+
+        self.assertContains(response, 'data-node-id="84:751"')
+        self.assertContains(response, "9:41")
+        for node_id in range(766, 801):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+        self.assertContains(response, "Uruhushya Academy")
+        self.assertContains(response, "Reset Password")
+        self.assertContains(response, "Follow the instructions to safely recover your account credentials.")
+
+        self.assertContains(response, "1. Request Recovery Link")
+        self.assertContains(response, "PHONE NUMBER OR EMAIL")
+        self.assertContains(response, "+250 788 123 456")
+        self.assertContains(response, "Send Recovery Code")
+        self.assertContains(response, "2. Enter Code &amp; New Password")
+        self.assertContains(response, "ACTIVE")
+        self.assertContains(response, "6-DIGIT RECOVERY CODE")
+        self.assertContains(response, "5 9 1 2 0 4")
+        self.assertContains(response, "NEW PASSWORD")
+        self.assertContains(response, "Update Password")
+        self.assertContains(response, "Back to Login")
+
+        for asset in ("b447b.svg", "83d49.svg", "89e45.svg", "f013c.svg",
+                      "13b26.svg", "a6268.svg", "59747.svg", "d0e43.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/password_recovery.css")
+
