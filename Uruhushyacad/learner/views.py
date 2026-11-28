@@ -215,3 +215,10 @@ def quiz_results(request):
     })
 
 
+def payment(request):
+    """Figma frame 84:922 (payment screen, mobile)."""
+    return render(request, "learner/payment.html", {
+        "active": "payment",
+    })
+
+

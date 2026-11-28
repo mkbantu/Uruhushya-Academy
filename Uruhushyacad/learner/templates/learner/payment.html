@@ -1,0 +1,100 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Unlock Full Access — Uruhushya Academy{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'payment.css' %}">
+{% endblock %}
+
+{% block contact %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+
+{# ── Payment screen — frame 84:922 ─────────────────────────────── #}
+<section class="py-screen" data-node-id="84:922" data-name="payment-screen" aria-label="Unlock Full Access">
+  <div class="py-top" data-node-id="84:923" data-name="top-section">
+    <div class="py-status" data-node-id="84:924" data-name="status-bar">
+      <p data-node-id="84:925">9:41</p>
+      <div class="py-status-icons" data-node-id="84:926" data-name="status-icons">
+        <div class="py-signal" data-node-id="84:1163" data-name="ios-signal"><img src="{% static 'figma/13b26.svg' %}" alt=""></div>
+        <div class="py-wifi" data-node-id="84:1166" data-name="ios-wifi-signal"><img src="{% static 'figma/a6268.svg' %}" alt=""></div>
+        <div class="py-battery" data-node-id="84:1169" data-name="ios-battery-full"><img src="{% static 'figma/59747.svg' %}" alt=""></div>
+      </div>
+    </div>
+
+    <div class="py-header" data-node-id="84:930" data-name="header-container">
+      <div class="py-header-row" data-node-id="84:931" data-name="header-row">
+        <div class="py-back" data-node-id="84:932" data-name="back-btn">
+          <div class="py-icon-16" data-node-id="84:1172" data-name="arrow-left"><img src="{% static 'figma/ae400.svg' %}" alt="" width="16" height="16"></div>
+        </div>
+        <p class="py-brand" data-node-id="84:934">Uruhushya Academy</p>
+        <div class="py-spacer" data-node-id="84:935" data-name="Rectangle"></div>
+      </div>
+      <div class="py-checkered" data-node-id="84:936" data-name="checkered-band" aria-hidden="true">
+        {% for node_id in "12345678901234567890123456789012345" %}<span data-node-id="84:{{ forloop.counter|add:936 }}"></span>{% endfor %}
+      </div>
+      <div class="py-subtitle" data-node-id="84:972" data-name="subtitle-row">
+        <p class="py-title" data-node-id="84:973">Unlock Full Access</p>
+        <p class="py-copy" data-node-id="84:974">Get unlimited testing, exams, and verified certificates.</p>
+      </div>
+    </div>
+
+    <div class="py-content" data-node-id="84:975" data-name="content">
+      <div class="py-course" data-node-id="84:976" data-name="course-card">
+        <div class="py-course-info" data-node-id="84:977">
+          <p class="py-course-title" data-node-id="84:978">Rwanda Traffic Laws</p>
+          <p class="py-course-sub" data-node-id="84:979">Complete Interactive Course</p>
+        </div>
+        <div class="py-course-price" data-node-id="84:980">
+          <p class="py-price" data-node-id="84:981">15,000 RWF</p>
+          <p class="py-onetime" data-node-id="84:982">One-time payment</p>
+        </div>
+      </div>
+
+      <div class="py-methods" data-node-id="84:983" data-name="method-selection">
+        <p class="py-label" data-node-id="84:984">SELECT PAYMENT METHOD</p>
+        <div class="py-method py-method-selected" data-node-id="84:985" data-name="method-momo">
+          <div class="py-method-copy" data-node-id="84:986">
+            <div class="py-momo-mark" data-node-id="84:987"></div>
+            <p data-node-id="84:988">MTN Mobile Money</p>
+          </div>
+          <div class="py-icon-16" data-node-id="84:989" data-name="Ellipse"><img src="{% static 'figma/b4672.svg' %}" alt="" width="16" height="16"></div>
+        </div>
+        <div class="py-method" data-node-id="84:991" data-name="method-airtel">
+          <div class="py-method-copy" data-node-id="84:992">
+            <div class="py-airtel-mark" data-node-id="84:993"></div>
+            <p data-node-id="84:994">Airtel Money</p>
+          </div>
+          <div class="py-icon-16" data-node-id="84:995" data-name="Ellipse"><img src="{% static 'figma/4f10c.svg' %}" alt="" width="16" height="16"></div>
+        </div>
+      </div>
+
+      <div class="py-group" data-node-id="84:996" data-name="momo-input">
+        <p class="py-label" data-node-id="84:997">MTN MOMO PHONE NUMBER</p>
+        <div class="py-input" data-node-id="84:998">
+          <p class="py-prefix" data-node-id="84:999">+250</p>
+          <div class="py-divider" data-node-id="84:1000" data-name="Rectangle"></div>
+          <p data-node-id="84:1001">788 123 456</p>
+        </div>
+      </div>
+
+      <div class="py-security" data-node-id="84:1002" data-name="security-badge">
+        <div class="py-icon-14" data-node-id="84:1175" data-name="lock"><img src="{% static 'figma/817fe.svg' %}" alt="" width="14" height="14"></div>
+        <p data-node-id="84:1004">Secured with industry-standard 256-bit encryption</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-bottom" data-node-id="84:1005" data-name="bottom-section">
+    <div class="py-terms" data-node-id="84:1006" data-name="terms-box">
+      <p data-node-id="84:1007">By clicking Pay Now, you agree to Uruhushya Academy's Terms of Use &amp; Refund Policies.</p>
+    </div>
+    <div class="py-primary" data-node-id="84:1008" data-name="primary-btn"><p data-node-id="84:1009">Pay Now</p></div>
+    <div class="py-safe" data-node-id="84:1010" data-name="safe-area-bottom"><div class="py-home" data-node-id="84:1011" data-name="home-indicator"></div></div>
+  </div>
+</section>
+
+{% endblock %}

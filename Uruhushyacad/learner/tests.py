@@ -497,3 +497,36 @@ class DashboardTests(TestCase):
             self.assertIn(f"/static/figma/{asset}", html)
         self.assertContains(response, "/static/quiz_results.css")
 
+    def test_payment_uses_figma_frame(self):
+        response = self.client.get(reverse("learner:payment"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/payment.html")
+        html = response.content.decode()
+
+        self.assertContains(response, 'data-node-id="84:922"')
+        self.assertContains(response, "9:41")
+        for node_id in range(937, 972):
+            self.assertContains(response, f'data-node-id="84:{node_id}"')
+        self.assertContains(response, "Uruhushya Academy")
+        self.assertContains(response, "Unlock Full Access")
+        self.assertContains(response, "Get unlimited testing, exams, and verified certificates.")
+
+        self.assertContains(response, "Rwanda Traffic Laws")
+        self.assertContains(response, "Complete Interactive Course")
+        self.assertContains(response, "15,000 RWF")
+        self.assertContains(response, "One-time payment")
+        self.assertContains(response, "SELECT PAYMENT METHOD")
+        self.assertContains(response, "MTN Mobile Money")
+        self.assertContains(response, "Airtel Money")
+        self.assertContains(response, "MTN MOMO PHONE NUMBER")
+        self.assertContains(response, "+250")
+        self.assertContains(response, "788 123 456")
+        self.assertContains(response, "Secured with industry-standard 256-bit encryption")
+        self.assertContains(response, "Pay Now")
+        self.assertContains(response, "Terms of Use &amp; Refund Policies")
+
+        for asset in ("ae400.svg", "b4672.svg", "4f10c.svg", "817fe.svg",
+                      "13b26.svg", "a6268.svg", "59747.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+        self.assertContains(response, "/static/payment.css")
+
