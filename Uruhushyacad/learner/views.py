@@ -9,3 +9,10 @@ def dashboard(request):
 def lesson(request):
     """Figma frames 1:1127 (mobile) and 1:1362 (desktop)."""
     return render(request, "learner/lesson.html", {"active": "lesson"})
+
+
+def quiz(request):
+    """Figma frames 1:1160 (mobile) and 1:1393 (desktop)."""
+    return render(request, "learner/quiz.html", {"active": "quiz"})
+
+

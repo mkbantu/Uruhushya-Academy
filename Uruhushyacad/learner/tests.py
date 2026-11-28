@@ -77,3 +77,41 @@ class DashboardTests(TestCase):
                       "0db8f.svg", "4942e.svg"):
             self.assertIn(f"/static/figma/{asset}", html)
 
+    def test_quiz_uses_figma_frames(self):
+        response = self.client.get(reverse("learner:quiz"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "learner/quiz.html")
+        html = response.content.decode()
+
+        # Mobile frame 1:1160
+        self.assertContains(response, 'data-node-id="1:1160"')
+        self.assertContains(response, "Lesson 9 quiz")
+        self.assertContains(response, "3 / 10")
+        self.assertContains(response, "08:42")
+        self.assertContains(response, "80% pass")
+        self.assertContains(response, "2 attempts left")
+        self.assertContains(response, "Integrity reminder")
+        self.assertContains(response, "Randomized")
+        self.assertContains(response, "Autosave on")
+        self.assertContains(response, "Which sign tells you that entry is forbidden?")
+        self.assertContains(response, "A red circle with a horizontal white bar")
+        self.assertContains(response, "Submit answer")
+
+        # Desktop frame 1:1393
+        self.assertContains(response, 'data-node-id="1:1393"')
+        self.assertContains(response, "Assessment integrity controls")
+        self.assertContains(response, "Secure session")
+        self.assertContains(response, "12:48")
+        self.assertContains(response, "Passing score")
+        self.assertContains(response, "Question 3 of 10")
+        self.assertContains(response, "Multiple choice")
+        self.assertContains(response, "A yellow triangle with a black border")
+        self.assertContains(response, "Integrity reminder: do not share answers")
+
+        self.assertContains(response, "/static/quiz.css")
+        for asset in ("e8e12.svg", "ae27d.svg", "e91c5.svg", "f0065.svg", "07062.svg",
+                      "a366a.svg", "d08e1.svg", "18e77.svg", "a5ea1.svg", "3579e.svg",
+                      "497e9.svg", "63b33.svg", "688c0.svg", "d5a48.svg", "f2ec9.svg",
+                      "f6f5a.svg"):
+            self.assertIn(f"/static/figma/{asset}", html)
+
