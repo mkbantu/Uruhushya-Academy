@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Certificate | Uruhushya Academy{% endblock %}
+{% block meta_description %}Your Uruhushya Academy training certificate.{% endblock %}
+
+{% block body %}
+  <div style="background:#f5f7fa; min-height:100vh;">
+    <div class="page-shell-mobile" style="max-width:760px;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back to dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="header-title mb-0">Your Certificate</p>
+      </header>
+
+      <main class="content-pad">
+        <div class="cert-preview">
+          <p class="eyebrow mb-2" style="margin-top:10px;">Uruhushya Academy</p>
+          <h1 class="page-title-sm mb-1">Certificate of Completion</h1>
+          <p class="page-subtitle mb-3">Road Law Training Course</p>
+
+          <div class="cert-seal" aria-hidden="true">UA</div>
+
+          <p style="font-size:12px; color:var(--ua-muted); margin:0 0 4px;">Awarded to</p>
+          <p style="font-size:22px; font-weight:700; color:var(--ua-text); margin:0 0 16px;">Mukundabantu Mohammed</p>
+
+          <div style="max-width:320px; margin:0 auto; text-align:left;">
+            <div class="result-row"><span class="k">Certificate No.</span><span class="v">UA-2026-00142</span></div>
+            <div class="result-row"><span class="k">National ID</span><span class="v">1•••• •••• ••04</span></div>
+            <div class="result-row"><span class="k">Issue date</span><span class="v">21 Mar 2026</span></div>
+            <div class="result-row"><span class="k">Status</span><span class="v" style="color:#0e7347;">Valid</span></div>
+          </div>
+
+          <div style="margin:20px auto 0; width:120px; height:120px; border:1px solid #d8e3dd; border-radius:12px; background:#fafcfb; display:flex; align-items:center; justify-content:center; color:var(--ua-muted); font-size:12px; font-weight:600;">
+            QR Code
+          </div>
+          <p class="mt-2 mb-0" style="font-size:11px; color:var(--ua-muted);">Scan to verify authenticity</p>
+        </div>
+
+        <div class="d-flex gap-3 flex-column">
+          <button type="button" class="btn-ua btn-ua-primary" onclick="window.print()">Download / Print certificate</button>
+          <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'core:verify' %}">Verify certificate</a>
+        </div>
+
+        <p class="footer-note">Present this certificate at the RNP theory-test desk. The serial number and QR code can be verified online.</p>
+      </main>
+    </div>
+  </div>
+{% endblock %}

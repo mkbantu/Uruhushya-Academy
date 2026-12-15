@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Quiz Results | Uruhushya Academy{% endblock %}
+{% block meta_description %}Quiz results - Uruhushya Academy.{% endblock %}
+
+{% block body %}
+  <div style="background:#f5f7fa; min-height:100vh;">
+    <div class="page-shell-mobile" style="max-width:760px;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back to dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="header-title mb-0">Quiz Summary</p>
+      </header>
+
+      <main class="content-pad">
+        <section class="card-ua text-center" style="padding:28px 20px;">
+          <div style="width:110px;height:110px;border-radius:55px;border:8px solid #d9efe5;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#f4fbf8;">
+            <span style="font-size:30px;font-weight:700;color:#0e7347;line-height:1;">80%</span>
+            <span style="font-size:11px;font-weight:700;color:#0e7347;letter-spacing:0.4px;margin-top:4px;">PASSED</span>
+          </div>
+          <h1 class="page-title-sm mb-2">Quiz Passed!</h1>
+          <p class="page-subtitle mb-0">Score: 8 / 10 correct answers</p>
+        </section>
+
+        <div class="callout" style="border-left-color:#f0b429; background:#fffaf0; color:#6a560f;">
+          <strong>Review:</strong> 3 questions were added to your review queue.
+        </div>
+
+        <section class="card-ua">
+          <h2 class="card-title mb-3" style="font-size:16px;">Topic accuracy</h2>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1" style="font-size:13px;"><span class="fw-semibold">Road Signs</span><span style="color:var(--ua-muted);">90%</span></div>
+            <div class="progress-track" style="height:8px;"><div class="progress-fill green" style="width:90%;"></div></div>
+          </div>
+          <div>
+            <div class="d-flex justify-content-between mb-1" style="font-size:13px;"><span class="fw-semibold">Penalties &amp; Fees</span><span style="color:var(--ua-muted);">70%</span></div>
+            <div class="progress-track" style="height:8px;"><div class="progress-fill" style="width:70%; background:#f0b429;"></div></div>
+          </div>
+        </section>
+
+        <div class="d-flex gap-3 flex-column">
+          <a class="btn-ua btn-ua-primary" href="{% url 'core:lesson' %}">Next lesson <span aria-hidden="true" class="ms-1">&rarr;</span></a>
+          <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'core:review' %}">Review mistakes</a>
+        </div>
+      </main>
+    </div>
+  </div>
+{% endblock %}

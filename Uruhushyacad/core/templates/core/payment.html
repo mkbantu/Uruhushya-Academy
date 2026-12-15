@@ -1,0 +1,80 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Payment | Uruhushya Academy{% endblock %}
+{% block meta_description %}Unlock full access to Uruhushya Academy.{% endblock %}
+
+{% block extra_css %}
+  <style>
+    .method-option { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #d8e3dd; border-radius:10px; background:#fff; cursor:pointer; }
+    .method-option:hover { border-color:#a8c3e6; }
+    .method-option input { accent-color: var(--ua-navy); }
+    .provider-pill { display:inline-flex; align-items:center; justify-content:center; min-width:32px; height:20px; border-radius:4px; font-size:10px; font-weight:700; padding:0 6px; }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <div style="background:#f5f7fa; min-height:100vh;">
+    <div class="page-shell-mobile" style="max-width:760px;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="header-title mb-0">Unlock Full Access</p>
+      </header>
+
+      <main class="content-pad">
+        <div>
+          <h1 class="page-title">Complete your payment</h1>
+          <p class="page-subtitle mt-2">Get unlimited testing, exams, and verified certificates.</p>
+        </div>
+
+        <section class="card-ua d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <p class="step-title" style="font-size:16px;">Rwanda Traffic Laws</p>
+            <p class="step-desc mt-1">Complete Interactive Course</p>
+          </div>
+          <div class="text-end">
+            <p class="mb-0" style="font-size:20px; font-weight:700; color:var(--ua-text);">15,000 RWF</p>
+            <p class="mb-0" style="font-size:11px; color:var(--ua-muted);">One-time payment</p>
+          </div>
+        </section>
+
+        <section class="card-ua" style="display:flex; flex-direction:column; gap:14px;">
+          <p class="eyebrow">Select payment method</p>
+          <label class="method-option">
+            <span class="d-flex align-items-center gap-3">
+              <span class="provider-pill" style="background:#ffcb05;color:#1a1a1a;">MTN</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ua-text);">MTN Mobile Money</span>
+            </span>
+            <input type="radio" name="paymentMethod" value="mtn" checked>
+          </label>
+          <label class="method-option">
+            <span class="d-flex align-items-center gap-3">
+              <span class="provider-pill" style="background:#e60000;color:#fff;">Airtel</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ua-text);">Airtel Money</span>
+            </span>
+            <input type="radio" name="paymentMethod" value="airtel">
+          </label>
+
+          <div class="field-card mt-2">
+            <label class="field-label" for="momoNumber">MTN MoMo phone number</label>
+            <div class="d-flex align-items-center gap-2">
+              <span style="font-size:15px; font-weight:600; color:var(--ua-text);">+250</span>
+              <span style="width:1px;height:18px;background:#d8e3dd;"></span>
+              <input class="field-input" id="momoNumber" type="tel" placeholder="788 123 456">
+            </div>
+          </div>
+
+          <p class="field-hint mb-0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+            Secured with industry-standard 256-bit encryption
+          </p>
+        </section>
+
+        <p class="footer-note">By clicking Pay Now, you agree to Uruhushya Academy's Terms of Use &amp; Refund Policies.</p>
+        <button type="button" class="btn-ua btn-ua-primary" style="min-height:52px;">Pay Now</button>
+      </main>
+    </div>
+  </div>
+{% endblock %}

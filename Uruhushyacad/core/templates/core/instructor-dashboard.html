@@ -1,0 +1,141 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Instructor Dashboard | Uruhushya Academy{% endblock %}
+{% block meta_description %}Instructor workspace - Uruhushya Academy.{% endblock %}
+
+{% block extra_css %}
+  <style>
+    .app-layout { display:flex; min-height:100vh; }
+    .sidebar { width:260px; background:#fff; border-right:1px solid var(--ua-border); padding:24px 16px; flex-shrink:0; }
+    .sidebar-brand { padding:0 8px 20px; border-bottom:1px solid #eef1f4; margin-bottom:16px; }
+    .sidebar-brand .name { margin:0; font-size:20px; font-weight:700; color:var(--ua-text); }
+    .sidebar-brand .sub { margin:4px 0 0; font-size:12px; color:var(--ua-muted); }
+    .side-nav { display:flex; flex-direction:column; gap:4px; }
+    .side-nav a { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; color:#4f5d6a; text-decoration:none; font-size:14px; font-weight:600; }
+    .side-nav a:hover { background:#f5f7fa; color:var(--ua-text); }
+    .side-nav a.active { background:#eef3fb; color:var(--ua-navy); }
+    .main-area { flex:1; min-width:0; background:#f5f7fa; }
+    .main-inner { padding:32px; max-width:1280px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
+    .kpi-card { background:#fff; border:1px solid var(--ua-border); border-radius:14px; padding:20px; }
+    .kpi-label { font-size:13px; color:var(--ua-muted); margin:0 0 10px; font-weight:500; }
+    .kpi-value { font-size:32px; font-weight:700; color:var(--ua-text); margin:0; line-height:1; }
+    .kpi-note { font-size:12px; color:var(--ua-muted); margin:10px 0 0; }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 900px) { .app-layout { display:block; } .sidebar { width:100%; border-right:none; border-bottom:1px solid var(--ua-border); } .main-inner { padding:20px 16px; } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns:1fr; } }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <p class="name">Uruhushya</p>
+        <p class="sub">Academy Platform</p>
+      </div>
+      <nav class="side-nav" aria-label="Instructor navigation">
+        <a class="active" href="{% url 'core:instructor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'core:lesson' %}">Lessons</a>
+        <a href="{% url 'core:quiz' %}">Question Bank</a>
+        <a href="{% url 'core:checkin' %}">Check-ins</a>
+        <a href="{% url 'core:school_officer_dashboard' %}">Learners</a>
+        <a href="#">My Qualifications</a>
+      </nav>
+      <div style="margin-top:32px; padding:16px 12px; border-top:1px solid #eef1f4;">
+        <p style="margin:0; font-size:14px; font-weight:700; color:var(--ua-text);">Jean-Paul Nkurunziza</p>
+        <p style="margin:4px 0 0; font-size:12px; color:var(--ua-muted);">Senior Road Law Instructor</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="main-inner">
+        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+          <div>
+            <h1 style="margin:0; font-size:28px; font-weight:700; color:var(--ua-text);">Instructor Workspace</h1>
+            <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Manage learner verification, class progress, and question authoring.</p>
+          </div>
+          <div style="background:#fff; border:1px solid var(--ua-border); border-radius:10px; padding:8px 14px; font-size:13px; font-weight:600; color:var(--ua-text);">Today, 09/21/2026</div>
+        </div>
+
+        <div class="kpi-grid mb-4">
+          <div class="kpi-card"><p class="kpi-label">Active Learners</p><p class="kpi-value">43</p><p class="kpi-note">+4 new this week</p></div>
+          <div class="kpi-card"><p class="kpi-label">Pending Check-ins</p><p class="kpi-value">5</p><p class="kpi-note">Requires photo/call verification</p></div>
+          <div class="kpi-card"><p class="kpi-label">Questions Created</p><p class="kpi-value">128</p><p class="kpi-note">Across 3 languages</p></div>
+          <div class="kpi-card"><p class="kpi-label">Pass Rate</p><p class="kpi-value">74%</p><p class="kpi-note">Avg. final exam success</p></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-xl-8">
+            <div class="panel mb-4">
+              <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-3">
+                <div>
+                  <h2 class="card-title" style="font-size:18px;">Pending Verification Check-ins</h2>
+                  <p class="card-desc mt-1 mb-0">Schedule of identity checks before final practice examinations.</p>
+                </div>
+                <span class="badge-status pending">5 Remaining</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table-clean">
+                  <thead><tr><th>Learner Name</th><th>Scheduled Time</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td class="fw-semibold">Alain Mugisha</td><td>Today, 10:15 AM</td><td>Photo</td><td><span class="badge-status pending">Pending</span></td><td><a class="text-link" href="{% url 'core:checkin' %}">Start Check-in</a></td></tr>
+                    <tr><td class="fw-semibold">Divine Umutoni</td><td>Today, 11:30 AM</td><td>Call</td><td><span class="badge-status pending">Pending</span></td><td><a class="text-link" href="{% url 'core:checkin' %}">Start Check-in</a></td></tr>
+                    <tr><td class="fw-semibold">Olivier Kwizera</td><td>Yesterday, 03:00 PM</td><td>Photo</td><td><span class="badge-status done">Completed</span></td><td><span style="color:var(--ua-muted); font-size:12px;">No action required</span></td></tr>
+                    <tr><td class="fw-semibold">Chantal Ineza</td><td>Yesterday, 09:15 AM</td><td>Call</td><td><span class="badge-status missed">Missed</span></td><td><span style="color:var(--ua-muted); font-size:12px;">No action required</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-3">
+                <div>
+                  <h2 class="card-title" style="font-size:18px;">Question Bank Preview</h2>
+                  <p class="card-desc mt-1 mb-0">Recent questions contributed to the official traffic theory practice system.</p>
+                </div>
+                <button type="button" class="btn-ua btn-ua-primary" style="width:auto; min-height:40px; padding:8px 16px; font-size:13px;">+ Add Question</button>
+              </div>
+              <div class="d-flex flex-column gap-3">
+                <div style="padding:16px; border:1px solid var(--ua-border); border-radius:12px;">
+                  <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:var(--ua-text); line-height:1.5;">Ndege cyangwa ibinyabiziga bifite icyerekezo kimwe bibujijwe guhindukira mu muhanda ufunganye?</p>
+                  <div class="d-flex gap-2 flex-wrap"><span class="badge-status pending">Umuvuduko n'Ibyapa</span><span class="badge-status locked">Kinyarwanda</span><span class="badge-status missed">Hard</span></div>
+                </div>
+                <div style="padding:16px; border:1px solid var(--ua-border); border-radius:12px;">
+                  <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:var(--ua-text); line-height:1.5;">Is a driver permitted to pass another vehicle near a high-pedestrian railway crossing?</p>
+                  <div class="d-flex gap-2 flex-wrap"><span class="badge-status pending">Overtaking Law</span><span class="badge-status locked">English</span><span class="badge-status done">Medium</span></div>
+                </div>
+                <div style="padding:16px; border:1px solid var(--ua-border); border-radius:12px;">
+                  <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:var(--ua-text); line-height:1.5;">Quelles sont les sanctions en cas de conduite sans permis au Rwanda?</p>
+                  <div class="d-flex gap-2 flex-wrap"><span class="badge-status pending">Permit Regulations</span><span class="badge-status locked">French</span><span class="badge-status done">Medium</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-4">
+            <div class="panel">
+              <h2 class="card-title mb-3" style="font-size:18px;">My Qualifications</h2>
+              <div style="background:#f4faf7; border:1px solid #d9efe5; border-radius:12px; padding:16px; display:flex; gap:12px; align-items:flex-start; margin-bottom:20px;">
+                <div style="width:36px;height:36px;border-radius:18px;background:#e6f5ee;color:#0e7347;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;">✓</div>
+                <div>
+                  <p style="margin:0; font-size:14px; font-weight:700; color:var(--ua-text);">Certified &amp; Active</p>
+                  <p style="margin:4px 0 0; font-size:12px; color:var(--ua-muted);">RNP &amp; ANPAER Approved</p>
+                </div>
+              </div>
+              <div class="d-flex flex-column gap-3 mb-4">
+                <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--ua-text);">Road Law Teaching Diploma</p><p style="margin:4px 0 0; font-size:12px; color:var(--ua-muted);">Class A Law Instructors Association (ANPAER)</p></div>
+                <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--ua-text);">Teaching Certificate</p><p style="margin:4px 0 0; font-size:12px; color:var(--ua-muted);">National Traffic Board (REB &amp; RNP)</p></div>
+                <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--ua-text);">ANPAER/RNP Registration</p><p style="margin:4px 0 0; font-size:12px; color:var(--ua-muted);">Ref: REG-2024-RNP-9402</p></div>
+              </div>
+              <div class="callout" style="margin:0;">
+                Your National Traffic School credentials are synchronized directly with Rwanda National Police (RNP) database. Next renewal date: Nov 20, 2025.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

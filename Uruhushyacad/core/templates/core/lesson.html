@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Lesson | Uruhushya Academy{% endblock %}
+{% block meta_description %}Lesson - Uruhushya Academy road-law training.{% endblock %}
+
+{% block body %}
+  <div style="background:#f5f7fa; min-height:100vh;">
+    <div class="page-shell-mobile" style="max-width:860px;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back to dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div style="min-width:0;">
+          <p class="eyebrow mb-0">Lesson 3 of 13</p>
+          <p class="header-title mb-0" style="font-size:16px;">Right of Way Rules</p>
+        </div>
+      </header>
+
+      <main class="content-pad">
+        <div>
+          <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
+            <span style="font-size:12px; font-weight:600; color:var(--ua-muted);">Lesson progress</span>
+            <span style="font-size:12px; font-weight:700; color:var(--ua-navy);">40%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width:40%;"></div>
+          </div>
+        </div>
+
+        <article class="lesson-content">
+          <p class="eyebrow mb-2">Road law basics</p>
+          <h2 class="page-title-sm mb-3">Understanding Right of Way</h2>
+          <p>Right of way rules determine who should proceed first in traffic situations. Knowing these rules prevents collisions and keeps roads safe for drivers, cyclists, and pedestrians.</p>
+          <p>At an uncontrolled intersection, give way to vehicles coming from your right. When turning, you must yield to oncoming traffic going straight unless signs indicate otherwise.</p>
+
+          <div class="callout my-3">
+            <strong>Key rule:</strong> Pedestrians at marked crossings have priority. Slow down and stop when a pedestrian is crossing or about to cross.
+          </div>
+
+          <h3>Common situations</h3>
+          <p><strong>Roundabouts:</strong> Vehicles already in the roundabout generally have priority. Enter only when there is a safe gap.</p>
+          <p><strong>Emergency vehicles:</strong> When you hear a siren or see flashing lights, safely move aside and allow the emergency vehicle to pass.</p>
+          <p><strong>Narrow roads:</strong> When two vehicles cannot pass, the driver facing an obstacle should give way unless signs indicate otherwise.</p>
+        </article>
+
+        <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">
+          <h2 class="card-title" style="font-size:16px;">Quick check</h2>
+          <p class="card-desc mb-0">You must pass a short quiz before moving to the next lesson.</p>
+          <div class="d-flex gap-3 flex-column flex-sm-row">
+            <a class="btn-ua btn-ua-primary" href="{% url 'core:quiz' %}">Take lesson quiz</a>
+            <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'core:dashboard' %}">Save &amp; exit</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+{% endblock %}

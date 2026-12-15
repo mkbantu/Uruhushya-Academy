@@ -1,0 +1,67 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Daily Review | Uruhushya Academy{% endblock %}
+{% block meta_description %}Daily spaced repetition review - Uruhushya Academy.{% endblock %}
+
+{% block extra_css %}
+  <style>
+    .review-stat { background:#fff; border:1px solid var(--ua-border); border-radius:12px; padding:12px; text-align:center; }
+    .review-stat .k { font-size:10px; font-weight:700; color:var(--ua-muted); letter-spacing:0.4px; margin:0 0 4px; text-transform:uppercase; }
+    .review-stat .v { font-size:18px; font-weight:700; color:var(--ua-text); margin:0; }
+    .conf-btn { flex:1; border:1px solid #d8e3dd; background:#fff; border-radius:12px; padding:10px 6px; font-family:inherit; cursor:pointer; }
+    .conf-btn:hover { border-color:#a8c3e6; background:#fbfdff; }
+    .conf-btn .t { display:block; font-size:14px; font-weight:700; color:var(--ua-text); }
+    .conf-btn .s { display:block; font-size:11px; color:var(--ua-muted); margin-top:2px; }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <div style="background:#f5f7fa; min-height:100vh;">
+    <div class="page-shell-mobile" style="max-width:760px;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back to dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div>
+          <p class="header-title mb-0">Daily Review</p>
+          <p class="mb-0" style="font-size:12px; color:var(--ua-muted);">Spaced repetition</p>
+        </div>
+      </header>
+
+      <main class="content-pad">
+        <div class="row g-2">
+          <div class="col-4"><div class="review-stat"><p class="k">Streak</p><p class="v">12 Days</p></div></div>
+          <div class="col-4"><div class="review-stat"><p class="k">Reviewed</p><p class="v">234</p></div></div>
+          <div class="col-4"><div class="review-stat"><p class="k">Mastery</p><p class="v">78%</p></div></div>
+        </div>
+
+        <section class="card-ua" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <span class="eyebrow">Question 1 of 5</span>
+            <span class="badge-status pending">Due today</span>
+          </div>
+
+          <h1 class="page-title-sm">What is the absolute maximum speed limit allowed on urban public roads in Rwanda if there are no signs?</h1>
+
+          <hr class="my-0" style="border-color:#edf0f3; opacity:1;">
+
+          <div>
+            <p class="eyebrow mb-2">Answer</p>
+            <p class="mb-0" style="font-size:14px; line-height:1.7; color:#3f4b57;">The speed limit is 40 km/h in urban/built-up areas unless indicated otherwise.</p>
+          </div>
+        </section>
+
+        <section>
+          <p class="text-center mb-3" style="font-size:13px; font-weight:600; color:var(--ua-muted);">How easily did you recall this?</p>
+          <div class="d-flex gap-2">
+            <button type="button" class="conf-btn"><span class="t" style="color:#b33a3a;">Again</span><span class="s">&lt;1m</span></button>
+            <button type="button" class="conf-btn"><span class="t" style="color:#c07a12;">Hard</span><span class="s">12h</span></button>
+            <button type="button" class="conf-btn"><span class="t" style="color:#2f7a57;">Good</span><span class="s">2d</span></button>
+            <button type="button" class="conf-btn"><span class="t" style="color:var(--ua-navy);">Easy</span><span class="s">4d</span></button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+{% endblock %}

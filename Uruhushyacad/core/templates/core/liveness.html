@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Liveness Check | Uruhushya Academy{% endblock %}
+{% block meta_description %}Liveness photo capture for Uruhushya Academy registration.{% endblock %}
+
+{% block extra_css %}
+  <style>
+    .camera-frame { width:100%; height:280px; background:#1f2a37; border-radius:20px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .camera-frame::before { content:""; position:absolute; inset:24px; border:2px solid rgba(255,255,255,0.55); border-radius:18px; }
+    .camera-frame .face-guide { width:140px; height:180px; border:2px dashed rgba(255,255,255,0.7); border-radius:70px; }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <div class="page-bg">
+    <div class="page-shell-mobile" style="background: transparent;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:register' %}" aria-label="Back to registration">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="header-title mb-0">Liveness Check</p>
+      </header>
+
+      <main class="content-pad">
+        <div class="card-ua" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="d-flex align-items-start gap-3">
+            <div style="width:36px;height:36px;border-radius:10px;background:#eef3fb;color:var(--ua-navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <div>
+              <h1 class="card-title" style="font-size:18px;">NIDA ID Comparison</h1>
+              <p class="card-desc mt-2 mb-0">Your capture will be securely compared against your official NIDA registration photo.</p>
+            </div>
+          </div>
+
+          <div class="camera-frame" aria-label="Camera preview placeholder">
+            <div class="face-guide" aria-hidden="true"></div>
+          </div>
+
+          <p class="text-center mb-0" style="font-size:13px; color:var(--ua-muted);">Position your face in the frame and take a photo</p>
+        </div>
+
+        <a class="btn-ua btn-ua-primary" href="{% url 'core:sms_verification' %}" style="min-height:52px;">
+          <span class="me-2" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="vertical-align:-4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          Take Photo
+        </a>
+      </main>
+    </div>
+  </div>
+{% endblock %}

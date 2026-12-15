@@ -1,0 +1,60 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Register | Uruhushya Academy{% endblock %}
+{% block meta_description %}Create your Uruhushya Academy account to start your road-law training.{% endblock %}
+
+{% block body %}
+  <div class="page-bg">
+    <div class="page-shell-mobile" style="background: transparent;">
+      <header class="app-header">
+        <a class="back-link" href="{% url 'core:home' %}" aria-label="Back to home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <img src="{% static 'core/images/logo-mark.svg' %}" alt="" width="24" height="24" aria-hidden="true">
+        <p class="header-title">Register</p>
+      </header>
+
+      <main class="content-pad">
+        <div>
+          <h1 class="page-title">Create your account</h1>
+          <p class="page-subtitle mt-2">Your national ID links your certificate to you, so it can never be transferred.</p>
+        </div>
+
+        <form class="form-stack" action="{% url 'core:sms_verification' %}" method="get" novalidate>
+          <div class="field-card">
+            <label class="field-label" for="nationalId">National ID number</label>
+            <input class="field-input" id="nationalId" name="nationalId" type="text" placeholder="1 2005 8 0123456 7 89" autocomplete="off">
+          </div>
+
+          <div class="field-card">
+            <label class="field-label" for="fullName">Full name</label>
+            <input class="field-input" id="fullName" name="fullName" type="text" placeholder="Your full name" autocomplete="name">
+          </div>
+
+          <div class="field-card">
+            <label class="field-label" for="phone">Phone number</label>
+            <input class="field-input" id="phone" name="phone" type="tel" placeholder="07X XXX XXXX" autocomplete="tel">
+          </div>
+
+          <div class="live-card">
+            <h2 class="card-title">Liveness photo</h2>
+            <div class="live-box">
+              <div class="live-avatar" aria-hidden="true">U</div>
+            </div>
+            <p class="verify-desc text-center w-100 mb-0">Look at your camera. This proves you are the real applicant.</p>
+            <a class="btn-ua btn-ua-green" href="{% url 'core:liveness' %}">Take photo</a>
+          </div>
+
+          <button type="submit" class="btn-ua btn-ua-green" style="min-height:52px; font-size:16px;">Continue</button>
+
+          <p class="footer-note">By continuing you agree to our privacy policy (Law No. 058/2021).</p>
+        </form>
+
+        <p class="text-center mb-0" style="font-size:13px; color:var(--ua-muted);">
+          Already have an account? <a class="text-link" href="{% url 'core:login' %}">Sign in</a>
+        </p>
+      </main>
+    </div>
+  </div>
+{% endblock %}
