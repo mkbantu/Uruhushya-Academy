@@ -1,112 +1,98 @@
 {% extends "core/base.html" %}
-{% load static %}
 
-{% block title %}Uruhushya Academy — Required road-law training in Rwanda{% endblock %}
+{% block title %}Uruhushya Academy | Learn Road Law{% endblock %}
+{% block meta_description %}Uruhushya Academy - certified road-law training with verifiable certificates. Study the approved road-code course and earn a certificate for your RNP theory test.{% endblock %}
 
-{% block extra_head %}
-<link rel="stylesheet" href="{% static 'landing.css' %}">
-{% endblock %}
-
-{# The Figma landing frame has its own header strip, so the shared one is suppressed here. #}
-{% block contact %}{% endblock %}
-
-{% block header %}
-<header class="ld-top" data-node-id="10:67">
-  <div class="ld-top-inner">
-    <a class="ld-brand" href="{% url 'core:home' %}">
-      <span class="ld-logo" data-node-id="10:68">UA</span>
-      <span class="ld-brand-name" data-node-id="1:1003">Uruhushya Academy</span>
-    </a>
-    <nav class="ld-nav" data-node-id="25:20">
-      <a class="ld-login" href="#">Log in</a>
-      <a class="ld-register" href="#">Register</a>
-      <span class="ld-flag" aria-label="Rwanda">
-        <img src="{% static 'figma/aca1f.png' %}" alt="Rwanda flag" width="24" height="16">
-      </span>
-    </nav>
-  </div>
-</header>
-{% endblock %}
+{% block page_wrapper_class %}page-bg{% endblock %}
+{% block main_class %}landing-shell{% endblock %}
 
 {% block content %}
-<main class="ld" data-node-id="1:1001">
-  <div class="ld-body">
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">
+      <span>UA</span>
+    </div>
+    <p class="brand-name">Uruhushya Academy</p>
+  </header>
 
-    {# ── Hero ─────────────────────────────────────────── #}
-    <section class="ld-hero" data-node-id="25:27">
-      <div class="ld-hero-copy" data-node-id="10:69">
-        <span class="ld-eyebrow">Online road-law training for Rwanda</span>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading" class="hero-title">
+      <span class="line">Learn road law.</span>
+      <span class="line">Earn a verified</span>
+      <span class="line">certificate.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Road-law training aligned to the licensed partner school&rsquo;s approved curriculum. Self-paced, any hour, from your phone.
+    </p>
+  </section>
 
-        <h1 class="ld-hero-title ld-desktop-only" data-node-id="25:31">
-          Required road-law training, designed for people with busy lives.
-        </h1>
-        <h1 class="ld-hero-title ld-mobile-only" data-node-id="1:1006">
-          Learn road law.<br>Earn a verified<br>certificate.
-        </h1>
+  <!-- Primary CTA card -->
+  <section class="card-ua cta-card" aria-labelledby="cta-heading">
+    <div class="cta-accent" aria-hidden="true"></div>
+    <div class="cta-copy">
+      <h2 id="cta-heading" class="card-title">Get Training Certificate</h2>
+      <p class="card-desc">
+        Study the approved road-code course and obtain the certificate RNP requires on theory-test day.
+      </p>
+    </div>
+    <a class="btn-ua btn-ua-primary" href="{% url 'core:register' %}" id="startLearningBtn">
+      Start learning <span aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
 
-        <p class="ld-hero-lead ld-desktop-only" data-node-id="25:32">
-          Uruhushya Academy helps learners in Rwanda complete the required road-law training from any device, at any hour, without replacing the official RNP theory test. Identity verification, approved lessons, and a verifiable certificate make learning and certification trustworthy.
-        </p>
-        <p class="ld-hero-lead ld-mobile-only" data-node-id="1:1007">
-          Road-law training aligned to the licensed partner school’s approved curriculum. Self-paced, any hour, from your phone.
-        </p>
+  <!-- Verify certificate card -->
+  <section class="verify-card" aria-labelledby="verify-heading">
+    <h2 id="verify-heading" class="verify-title">Verify a certificate</h2>
+    <p class="verify-desc">
+      RNP officers, school staff, and visitors can verify a serial number or QR code online.
+    </p>
+    <a class="btn-ua btn-ua-secondary" href="{% url 'core:verify' %}" id="verifyBtn">
+      Verify certificate
+    </a>
+  </section>
 
-        <div class="ld-hero-actions ld-desktop-only" data-node-id="25:33">
-          <a class="ld-btn ld-btn-primary" href="#">Start learning →</a>
-          <a class="ld-btn ld-btn-outline" href="#">Verify a certificate</a>
-        </div>
+  <!-- How it works -->
+  <section class="how-section" aria-labelledby="how-heading">
+    <h2 id="how-heading" class="section-title">How it works</h2>
 
-        <div class="ld-hero-badges ld-desktop-only" data-node-id="25:38">
-          <span class="ld-pill">Self-paced</span>
-          <span class="ld-pill">Identity verified</span>
-          <span class="ld-pill">Verifiable certificate</span>
-        </div>
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">1</div>
+      <div class="step-copy">
+        <p class="step-title">Register</p>
+        <p class="step-desc">National ID + liveness photo.</p>
       </div>
+    </div>
 
-      {# Mobile-only call-to-action and verification cards (Figma mobile frame) #}
-      <div class="ld-mobile-cards ld-mobile-only">
-        <div class="ld-cta-card" data-node-id="10:70">
-          <span class="ld-cta-acc" data-node-id="10:71"></span>
-          <div class="ld-cta-copy" data-node-id="10:72">
-            <h2 data-node-id="1:1010">Get Training Certificate</h2>
-            <p data-node-id="1:1011">Study the approved road-code course and obtain the certificate RNP requires on theory-test day.</p>
-          </div>
-          <a class="ld-btn ld-btn-primary" href="#" data-node-id="10:73">Start learning →</a>
-        </div>
-
-        <div class="ld-verify-card" data-node-id="10:74">
-          <h2 data-node-id="1:1015">Verify a certificate</h2>
-          <p data-node-id="1:1016">RNP officers, school staff, and visitors can verify a serial number or QR code online.</p>
-          <a class="ld-btn ld-btn-verify" href="#" data-node-id="10:75">Verify certificate</a>
-        </div>
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">2</div>
+      <div class="step-copy">
+        <p class="step-title">Study &amp; pass</p>
+        <p class="step-desc">Quizzes with blocking checkpoints.</p>
       </div>
+    </div>
 
-      {# How it works — hero panel on desktop, separate section on mobile #}
-      <aside class="ld-how" data-node-id="25:45">
-        <h2 data-node-id="25:46">How it works</h2>
-        <div class="ld-step">
-          <span class="ld-step-num">1</span>
-          <div class="ld-step-copy">
-            <strong>Register</strong>
-            <span>Identity-verified sign-up with national ID and liveness photo.</span>
-          </div>
-        </div>
-        <div class="ld-step">
-          <span class="ld-step-num">2</span>
-          <div class="ld-step-copy">
-            <strong>Study &amp; pass</strong>
-            <span>Approved lessons, randomized quizzes, and spaced repetition.</span>
-          </div>
-        </div>
-        <div class="ld-step">
-          <span class="ld-step-num">3</span>
-          <div class="ld-step-copy">
-            <strong>Get certificate</strong>
-            <span>A verifiable certificate with unique serial number and QR code.</span>
-          </div>
-        </div>
-      </aside>
-    </section>
-  </div>
-</main>
+    <div class="step-card">
+      <div class="step-num" aria-hidden="true">3</div>
+      <div class="step-copy">
+        <p class="step-title">Get certificate</p>
+        <p class="step-desc">Verifiable serial + QR.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accreditation banner -->
+  <aside class="acc-banner" aria-label="Accreditation information">
+    <p>
+      Delivered with an ANPAER-accredited partner school &middot; Licence: [insert number]. Teachers are certified road-law instructors.
+    </p>
+  </aside>
+{% endblock %}
+
+{% block footer %}
+  <footer>
+    <p class="footer-note">
+      Uruhushya Academy - certified road-law training, verifiable certificates.
+    </p>
+  </footer>
 {% endblock %}
