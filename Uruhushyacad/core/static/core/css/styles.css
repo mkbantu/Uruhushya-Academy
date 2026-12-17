@@ -38,22 +38,28 @@ body {
 .landing-shell {
   max-width: 430px;
   margin: 0 auto;
-  padding: 20px 20px 24px;
+  padding: 88px 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Top bar */
+/* Top bar — fixed to the viewport on every screen */
 .topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
   background-color: var(--ua-navy);
-  border-radius: var(--ua-radius-card);
-  height: 56px;
-  padding: 0 16px;
+  border-radius: 0;
+  height: 64px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
+  box-shadow: 0 4px 18px rgba(15, 27, 45, 0.18);
 }
 
 .brand-mark {
@@ -249,6 +255,18 @@ body {
   gap: 12px;
 }
 
+.landing-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.steps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .section-title {
   margin: 0;
   font-weight: 700;
@@ -329,6 +347,71 @@ body {
   color: var(--ua-muted);
   text-align: center;
   padding: 0 4px;
+}
+
+/* Desktop landing */
+@media (min-width: 900px) {
+  .landing-shell {
+    max-width: min(1360px, calc(100vw - 64px));
+    width: 100%;
+    min-height: 100vh;
+    padding: 104px 48px 56px;
+    gap: 36px;
+  }
+
+  .topbar {
+    height: 72px;
+    padding: 0 clamp(24px, 4vw, 64px);
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .hero-title {
+    font-size: 52px;
+    max-width: 760px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    max-width: 640px;
+  }
+
+  .landing-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .cta-card,
+  .verify-card {
+    height: 100%;
+  }
+
+  .cta-card .btn-ua,
+  .verify-card .btn-ua {
+    width: auto;
+    min-width: 220px;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .step-card {
+    min-height: 100%;
+    align-items: flex-start;
+  }
+
+  .acc-banner {
+    padding: 20px 24px;
+  }
 }
 
 /* Small screens fine-tuning */
