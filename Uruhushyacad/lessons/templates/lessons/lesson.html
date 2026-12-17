@@ -4,61 +4,204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Lesson - Uruhushya Academy road-law training.">
-  <title>Lesson | Uruhushya Academy</title>
+  <meta name="description" content="Lesson 9 - Traffic signs | Uruhushya Academy road-law training.">
+  <title>Lesson 9 - Traffic signs | Uruhushya Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'lesson.css' %}">
 </head>
-<body style="background:#f5f7fa;">
-  <div class="page-shell-mobile" style="max-width:860px;">
-    <header class="app-header">
-      <a class="back-link" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<body class="ls-body">
+  <div class="ls-page" data-ls-page>
+    <header class="ls-header">
+      <a class="ls-brand" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
+        <img class="ls-logo" src="{% static 'figma/lesson-logo.svg' %}" alt="">
+        <p class="ls-header-title">Lesson 9 - Traffic signs</p>
       </a>
-      <div style="min-width:0;">
-        <p class="eyebrow mb-0">Lesson 3 of 13</p>
-        <p class="header-title mb-0" style="font-size:16px;">Right of Way Rules</p>
-      </div>
     </header>
 
-    <main class="content-pad">
-      <div>
-        <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
-          <span style="font-size:12px; font-weight:600; color:var(--ua-muted);">Lesson progress</span>
-          <span style="font-size:12px; font-weight:700; color:var(--ua-navy);">40%</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="width:40%;"></div>
-        </div>
+    <main class="ls-content">
+      <div class="ls-lesson-column">
+        <section class="ls-card ls-intro-card">
+          <p class="ls-intro-text">Traffic signs in Rwanda follow the Geneva Convention: shapes and colours tell you the rule before you read the text.</p>
+        </section>
+
+        <section class="ls-card">
+          <div class="ls-row-between">
+            <div class="ls-copy ls-copy-wide">
+              <h2 class="ls-title">Stay on track</h2>
+              <p class="ls-desc">Finish the reading, complete the checkpoint, and keep your study session active to unlock the next lesson.</p>
+            </div>
+            <div class="ls-pill">
+              <span class="ls-pill-icon"><img src="{% static 'figma/lesson-clock.svg' %}" alt=""></span>
+              <span>12:45</span>
+            </div>
+          </div>
+
+          <div class="ls-progression">
+            <div class="ls-progression-header">
+              <p class="ls-progression-title">Lesson progression</p>
+              <p class="ls-progression-count" data-ls-count>2 of 4 complete</p>
+            </div>
+            <div class="ls-steps">
+              <div class="ls-step">
+                <span class="ls-step-icon"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+                <div class="ls-step-copy">
+                  <p class="ls-step-title">Read the introduction</p>
+                  <p class="ls-step-status">Completed</p>
+                </div>
+              </div>
+              <div class="ls-step">
+                <span class="ls-step-icon"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+                <div class="ls-step-copy">
+                  <p class="ls-step-title">Review the three sign families</p>
+                  <p class="ls-step-status">Completed</p>
+                </div>
+              </div>
+              <div class="ls-step">
+                <span class="ls-step-icon ls-step-icon-pending"><img src="{% static 'figma/lesson-step3.svg' %}" alt=""></span>
+                <span class="ls-step-icon ls-step-icon-done"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+                <div class="ls-step-copy">
+                  <p class="ls-step-title">Complete the knowledge checkpoint</p>
+                  <p class="ls-step-status" data-ls-status>Required before Next</p>
+                </div>
+              </div>
+              <div class="ls-step">
+                <span class="ls-step-icon ls-step-icon-locked">4</span>
+                <div class="ls-step-copy">
+                  <p class="ls-step-title">Unlock Next lesson</p>
+                  <p class="ls-step-status">Locked until checkpoint is complete</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ls-card">
+          <div class="ls-row-between">
+            <div class="ls-copy ls-copy-wide">
+              <h2 class="ls-title">Knowledge checkpoint</h2>
+              <p class="ls-desc">Choose the sign family that tells you what to do instead of warning you about a hazard.</p>
+            </div>
+            <div class="ls-pill">
+              <span class="ls-pill-icon ls-pill-icon-lock"><img src="{% static 'figma/lesson-lock.svg' %}" alt=""></span>
+              <span class="ls-pill-icon ls-pill-icon-check"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+              <span data-ls-pill>Locked</span>
+            </div>
+          </div>
+
+          <div class="ls-options">
+            <label class="ls-option">
+              <input type="radio" name="ls-checkpoint" value="regulatory">
+              <span class="ls-option-icon"><img src="{% static 'figma/lesson-option-regulatory.svg' %}" alt=""></span>
+              <span class="ls-option-copy">
+                <span class="ls-option-title">Regulatory</span>
+                <span class="ls-option-desc">Red circle with an order or rule.</span>
+              </span>
+            </label>
+            <label class="ls-option">
+              <input type="radio" name="ls-checkpoint" value="warning">
+              <span class="ls-option-icon ls-option-icon-warning"><img src="{% static 'figma/lesson-triangle.svg' %}" alt=""></span>
+              <span class="ls-option-copy">
+                <span class="ls-option-title">Warning</span>
+                <span class="ls-option-desc">Triangle that warns you about a hazard ahead.</span>
+              </span>
+            </label>
+            <label class="ls-option">
+              <input type="radio" name="ls-checkpoint" value="informative">
+              <span class="ls-option-icon ls-option-icon-info"><img src="{% static 'figma/lesson-info-option.svg' %}" alt=""></span>
+              <span class="ls-option-copy">
+                <span class="ls-option-title">Informative</span>
+                <span class="ls-option-desc">Blue sign that gives directions, parking, or service information.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="ls-note">
+            <span class="ls-note-icon"><img src="{% static 'figma/lesson-info-note.svg' %}" alt=""></span>
+            <p class="ls-note-text" data-ls-note>Choose the sign family that tells you what to do instead of warning you about a hazard.</p>
+          </div>
+        </section>
+
+        <section class="ls-card">
+          <div class="ls-row-between">
+            <div class="ls-copy ls-video-copy">
+              <h2 class="ls-title">Video: Understanding Mandatory Traffic Signs</h2>
+              <p class="ls-desc">Watch this explainer video to reinforce your understanding of mandatory sign recognition.</p>
+            </div>
+            <div class="ls-pill"><span>6:15</span></div>
+          </div>
+          <div class="ls-video-thumbnail">
+            <span class="ls-play-button"><img class="ls-play-icon" src="{% static 'figma/lesson-play.svg' %}" alt="Play video"></span>
+          </div>
+        </section>
+
+        <section class="ls-sign-families">
+          <h2 class="ls-title">Three sign families</h2>
+          <div class="ls-sign-card">
+            <span class="ls-sign-icon"><img src="{% static 'figma/lesson-regulatory.svg' %}" alt=""></span>
+            <div class="ls-sign-copy">
+              <p class="ls-sign-title">Regulatory</p>
+              <p class="ls-sign-desc">Red circle - order. e.g. Stop, no entry.</p>
+            </div>
+          </div>
+          <div class="ls-sign-card">
+            <span class="ls-sign-icon ls-sign-icon-warning"><img src="{% static 'figma/lesson-triangle-large.svg' %}" alt=""></span>
+            <div class="ls-sign-copy">
+              <p class="ls-sign-title">Warning</p>
+              <p class="ls-sign-desc">Triangle - hazard ahead.</p>
+            </div>
+          </div>
+          <div class="ls-sign-card">
+            <span class="ls-sign-icon ls-sign-icon-info"><img src="{% static 'figma/lesson-info-large.svg' %}" alt=""></span>
+            <div class="ls-sign-copy">
+              <p class="ls-sign-title">Informative</p>
+              <p class="ls-sign-desc">Blue - direction, parking, service.</p>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <article class="lesson-content">
-        <p class="eyebrow mb-2">Road law basics</p>
-        <h2 class="page-title-sm mb-3">Understanding Right of Way</h2>
-        <p>Right of way rules determine who should proceed first in traffic situations. Knowing these rules prevents collisions and keeps roads safe for drivers, cyclists, and pedestrians.</p>
-        <p>At an uncontrolled intersection, give way to vehicles coming from your right. When turning, you must yield to oncoming traffic going straight unless signs indicate otherwise.</p>
+      <aside class="ls-sidebar-column">
+        <section class="ls-card">
+          <h2 class="ls-title">Speed limits</h2>
+          <div class="ls-speed-signs">
+            <span class="ls-speed-circle ls-speed-circle-red">60</span>
+            <span class="ls-speed-circle ls-speed-circle-gray">100</span>
+          </div>
+          <p class="ls-desc">Inside built-up areas: 40-60 km/h. Outside: up to 100 km/h on selected highways.</p>
+        </section>
 
-        <div class="callout my-3">
-          <strong>Key rule:</strong> Pedestrians at marked crossings have priority. Slow down and stop when a pedestrian is crossing or about to cross.
-        </div>
+        <section class="ls-memory-tip">
+          <p class="ls-memory-title">Memory tip</p>
+          <p class="ls-memory-text">RED = obey. YELLOW = warn. BLUE = inform (legally advise).</p>
+        </section>
 
-        <h3>Common situations</h3>
-        <p><strong>Roundabouts:</strong> Vehicles already in the roundabout generally have priority. Enter only when there is a safe gap.</p>
-        <p><strong>Emergency vehicles:</strong> When you hear a siren or see flashing lights, safely move aside and allow the emergency vehicle to pass.</p>
-        <p><strong>Narrow roads:</strong> When two vehicles cannot pass, the driver facing an obstacle should give way unless signs indicate otherwise.</p>
-      </article>
+        <section class="ls-card">
+          <h2 class="ls-title">Completion requirements</h2>
+          <div class="ls-requirements">
+            <div class="ls-requirement">
+              <span class="ls-requirement-icon"><img src="{% static 'figma/lesson-check-small.svg' %}" alt=""></span>
+              <p class="ls-requirement-text">Read the introduction and sign families</p>
+            </div>
+            <div class="ls-requirement">
+              <span class="ls-requirement-icon ls-requirement-icon-empty"><img src="{% static 'figma/lesson-unchecked.svg' %}" alt=""></span>
+              <p class="ls-requirement-text">Complete the knowledge checkpoint</p>
+            </div>
+            <div class="ls-requirement">
+              <span class="ls-requirement-icon ls-requirement-icon-empty"><img src="{% static 'figma/lesson-unchecked.svg' %}" alt=""></span>
+              <p class="ls-requirement-text">Keep your study timer active</p>
+            </div>
+          </div>
+        </section>
 
-      <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">
-        <h2 class="card-title" style="font-size:16px;">Quick check</h2>
-        <p class="card-desc mb-0">You must pass a short quiz before moving to the next lesson.</p>
-        <div class="d-flex gap-3 flex-column flex-sm-row">
-          <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz' %}">Take lesson quiz</a>
-          <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:dashboard' %}">Save &amp; exit</a>
-        </div>
-      </section>
+        <section class="ls-card ls-complete-card">
+          <a class="ls-next-button" data-ls-next data-ls-next-url="{% url 'assessment:quiz' %}" aria-disabled="true">Next lesson locked</a>
+          <p class="ls-next-note" data-ls-next-note>Finish the reading and complete the checkpoint to unlock the next lesson.</p>
+        </section>
+      </aside>
     </main>
   </div>
+  <script src="{% static 'js/lesson.js' %}"></script>
 </body>
 </html>
