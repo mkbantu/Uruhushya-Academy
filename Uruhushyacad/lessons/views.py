@@ -2,7 +2,10 @@ from django.shortcuts import render
 
 
 def dashboard(request):
-    return render(request, "lessons/dashboard.html")
+    account = None
+    if request.user.is_authenticated:
+        account = getattr(request.user, "account", None)
+    return render(request, "lessons/dashboard.html", {"account": account})
 
 
 def lesson(request):
