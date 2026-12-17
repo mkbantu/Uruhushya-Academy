@@ -1,61 +1,67 @@
-{% extends "core/base.html" %}
+<!DOCTYPE html>
 {% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="School officer dashboard - Uruhushya Academy.">
+  <title>School Officer Dashboard | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body style="background:#f5f7fa;">
+  <header class="desktop-topbar">
+    <div class="desktop-brand">
+      <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
+      <p class="brand-name mb-0">Uruhushya Academy</p>
+    </div>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a class="active" href="{% url 'core:school_officer_dashboard' %}">Dashboard</a>
+      <a href="#">Learners</a>
+      <a href="{% url 'core:verify' %}">Verify Certificate</a>
+      <a href="{% url 'core:home' %}">Sign out</a>
+    </nav>
+  </header>
 
-{% block title %}School Officer Dashboard | Uruhushya Academy{% endblock %}
-{% block meta_description %}School officer dashboard - Uruhushya Academy.{% endblock %}
-
-{% block body %}
-  <div style="background:#f5f7fa; min-height:100vh;">
-    <header class="desktop-topbar">
-      <div class="desktop-brand">
-        <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
-        <p class="brand-name mb-0">Uruhushya Academy</p>
+  <main class="desktop-main">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+      <div>
+        <h1 style="margin:0; font-size:30px; font-weight:700; color:var(--ua-text);">School Officer Dashboard</h1>
+        <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Monitor learner progress and confirm certificate readiness for your partner school.</p>
       </div>
-      <nav class="desktop-nav" aria-label="Primary">
-        <a class="active" href="{% url 'core:school_officer_dashboard' %}">Dashboard</a>
-        <a href="{% url 'core:dashboard' %}">Learners</a>
-        <a href="{% url 'core:verify' %}">Verify Certificate</a>
-        <a href="{% url 'core:home' %}">Sign out</a>
-      </nav>
-    </header>
+      <div style="background:#fff; border:1px solid var(--ua-border); border-radius:10px; padding:10px 14px; font-size:13px; font-weight:600; color:var(--ua-text);">Partner school: Kigali Driving School</div>
+    </div>
 
-    <main class="desktop-main">
-      <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Registered learners</p><p class="stat-value">124</p><p class="stat-note" style="color:var(--ua-muted);">This term</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Ready for RNP test</p><p class="stat-value">38</p><p class="stat-note">Certificates issued</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">In progress</p><p class="stat-value">71</p><p class="stat-note" style="color:#8a6508;">Still learning</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Needs attention</p><p class="stat-value">15</p><p class="stat-note" style="color:#b33a3a;">Inactive / failed</p></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
         <div>
-          <h1 style="margin:0; font-size:30px; font-weight:700; color:var(--ua-text);">School Officer Dashboard</h1>
-          <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Monitor learner progress and confirm certificate readiness for your partner school.</p>
+          <h2 class="card-title" style="font-size:18px;">Recent learners</h2>
+          <p class="card-desc mt-1 mb-0">Track completion and certificate status.</p>
         </div>
-        <div style="background:#fff; border:1px solid var(--ua-border); border-radius:10px; padding:10px 14px; font-size:13px; font-weight:600; color:var(--ua-text);">Partner school: Kigali Driving School</div>
+        <a class="btn-ua btn-ua-primary" href="{% url 'core:verify' %}" style="width:auto; min-height:42px; padding:10px 16px; font-size:14px;">Verify a certificate</a>
       </div>
-
-      <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Registered learners</p><p class="stat-value">124</p><p class="stat-note" style="color:var(--ua-muted);">This term</p></div></div>
-        <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Ready for RNP test</p><p class="stat-value">38</p><p class="stat-note">Certificates issued</p></div></div>
-        <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">In progress</p><p class="stat-value">71</p><p class="stat-note" style="color:#8a6508;">Still learning</p></div></div>
-        <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Needs attention</p><p class="stat-value">15</p><p class="stat-note" style="color:#b33a3a;">Inactive / failed</p></div></div>
+      <div class="table-responsive">
+        <table class="table-clean">
+          <thead><tr><th>Learner</th><th>National ID</th><th>Progress</th><th>Quiz Avg.</th><th>Certificate</th></tr></thead>
+          <tbody>
+            <tr><td class="fw-semibold">Mukundabantu Mohammed</td><td>1200••••1004</td><td>100%</td><td>84%</td><td><span class="badge-status done">Issued</span></td></tr>
+            <tr><td class="fw-semibold">Alain Mugisha</td><td>1199••••4421</td><td>62%</td><td>78%</td><td><span class="badge-status pending">In progress</span></td></tr>
+            <tr><td class="fw-semibold">Divine Umutoni</td><td>1200••••7782</td><td>45%</td><td>71%</td><td><span class="badge-status pending">In progress</span></td></tr>
+            <tr><td class="fw-semibold">Olivier Kwizera</td><td>1198••••3309</td><td>100%</td><td>66%</td><td><span class="badge-status missed">Retake needed</span></td></tr>
+            <tr><td class="fw-semibold">Chantal Ineza</td><td>1201••••5510</td><td>12%</td><td>—</td><td><span class="badge-status locked">Not started</span></td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="panel">
-        <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
-          <div>
-            <h2 class="card-title" style="font-size:18px;">Recent learners</h2>
-            <p class="card-desc mt-1 mb-0">Track completion and certificate status.</p>
-          </div>
-          <a class="btn-ua btn-ua-primary" href="{% url 'core:verify' %}" style="width:auto; min-height:42px; padding:10px 16px; font-size:14px;">Verify a certificate</a>
-        </div>
-        <div class="table-responsive">
-          <table class="table-clean">
-            <thead><tr><th>Learner</th><th>National ID</th><th>Progress</th><th>Quiz Avg.</th><th>Certificate</th></tr></thead>
-            <tbody>
-              <tr><td class="fw-semibold">Mukundabantu Mohammed</td><td>1200••••1004</td><td>100%</td><td>84%</td><td><span class="badge-status done">Issued</span></td></tr>
-              <tr><td class="fw-semibold">Alain Mugisha</td><td>1199••••4421</td><td>62%</td><td>78%</td><td><span class="badge-status pending">In progress</span></td></tr>
-              <tr><td class="fw-semibold">Divine Umutoni</td><td>1200••••7782</td><td>45%</td><td>71%</td><td><span class="badge-status pending">In progress</span></td></tr>
-              <tr><td class="fw-semibold">Olivier Kwizera</td><td>1198••••3309</td><td>100%</td><td>66%</td><td><span class="badge-status missed">Retake needed</span></td></tr>
-              <tr><td class="fw-semibold">Chantal Ineza</td><td>1201••••5510</td><td>12%</td><td>—</td><td><span class="badge-status locked">Not started</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </main>
-  </div>
-{% endblock %}
+    </div>
+  </main>
+</body>
+</html>

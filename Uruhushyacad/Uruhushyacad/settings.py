@@ -109,8 +109,12 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 
-# Reuse the existing stylesheet from the static prototype in ../site/assets
-STATICFILES_DIRS = [BASE_DIR.parent / "site" / "assets"]
+# Serve the standalone site assets (site/assets, site/css, site/js)
+STATICFILES_DIRS = [
+    BASE_DIR.parent / "site" / "assets",
+    ("css", BASE_DIR.parent / "site" / "css"),
+    ("js", BASE_DIR.parent / "site" / "js"),
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

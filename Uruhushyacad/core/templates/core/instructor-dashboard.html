@@ -1,10 +1,15 @@
-{% extends "core/base.html" %}
+<!DOCTYPE html>
 {% load static %}
-
-{% block title %}Instructor Dashboard | Uruhushya Academy{% endblock %}
-{% block meta_description %}Instructor workspace - Uruhushya Academy.{% endblock %}
-
-{% block extra_css %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Instructor workspace - Uruhushya Academy.">
+  <title>Instructor Dashboard | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
     .app-layout { display:flex; min-height:100vh; }
     .sidebar { width:260px; background:#fff; border-right:1px solid var(--ua-border); padding:24px 16px; flex-shrink:0; }
@@ -26,9 +31,8 @@
     @media (max-width: 900px) { .app-layout { display:block; } .sidebar { width:100%; border-right:none; border-bottom:1px solid var(--ua-border); } .main-inner { padding:20px 16px; } }
     @media (max-width: 600px) { .kpi-grid { grid-template-columns:1fr; } }
   </style>
-{% endblock %}
-
-{% block body %}
+</head>
+<body>
   <div class="app-layout">
     <aside class="sidebar">
       <div class="sidebar-brand">
@@ -37,10 +41,10 @@
       </div>
       <nav class="side-nav" aria-label="Instructor navigation">
         <a class="active" href="{% url 'core:instructor_dashboard' %}">Dashboard</a>
-        <a href="{% url 'core:lesson' %}">Lessons</a>
-        <a href="{% url 'core:quiz' %}">Question Bank</a>
+        <a href="#">Lessons</a>
+        <a href="#">Question Bank</a>
         <a href="{% url 'core:checkin' %}">Check-ins</a>
-        <a href="{% url 'core:school_officer_dashboard' %}">Learners</a>
+        <a href="#">Learners</a>
         <a href="#">My Qualifications</a>
       </nav>
       <div style="margin-top:32px; padding:16px 12px; border-top:1px solid #eef1f4;">
@@ -138,4 +142,5 @@
       </div>
     </div>
   </div>
-{% endblock %}
+</body>
+</html>

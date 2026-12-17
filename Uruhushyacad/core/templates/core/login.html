@@ -1,10 +1,17 @@
-{% extends "core/base.html" %}
+<!DOCTYPE html>
 {% load static %}
-
-{% block title %}Sign In | Uruhushya Academy{% endblock %}
-{% block meta_description %}Sign in to Uruhushya Academy to continue your road-law training.{% endblock %}
-
-{% block body %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to Uruhushya Academy to continue your road-law training.">
+  <title>Sign In | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
   <div class="page-bg">
     <div class="page-shell-mobile" style="background: transparent;">
       <header class="app-header" style="background:#fff;">
@@ -30,7 +37,7 @@
             <p class="auth-subtitle mt-2">Enter your details to resume learning.</p>
           </div>
 
-          <form class="form-stack" action="{% url 'core:dashboard' %}" method="get">
+          <form class="form-stack" action="dashboard.html" method="get">
             <div class="field-card">
               <label class="field-label" for="email">Email Address</label>
               <input class="field-input" id="email" name="email" type="email" placeholder="name@domain.com" autocomplete="email">
@@ -64,9 +71,7 @@
       </main>
     </div>
   </div>
-{% endblock %}
 
-{% block extra_js %}
   <script>
     (function () {
       var btn = document.getElementById('togglePassword');
@@ -79,4 +84,5 @@
       });
     })();
   </script>
-{% endblock %}
+</body>
+</html>

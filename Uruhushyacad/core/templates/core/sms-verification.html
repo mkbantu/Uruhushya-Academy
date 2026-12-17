@@ -1,10 +1,15 @@
-{% extends "core/base.html" %}
+<!DOCTYPE html>
 {% load static %}
-
-{% block title %}SMS Verification | Uruhushya Academy{% endblock %}
-{% block meta_description %}Verify your phone number for Uruhushya Academy.{% endblock %}
-
-{% block extra_css %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify your phone number for Uruhushya Academy.">
+  <title>SMS Verification | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
     .otp-row { display:flex; gap:8px; justify-content:center; }
     .otp-box { width:46px; height:56px; border:1px solid #d8e3dd; border-radius:10px; background:#fff; text-align:center; font-size:22px; font-weight:700; color:var(--ua-text); font-family:inherit; }
@@ -12,9 +17,8 @@
     .step-pill { background:#eef3fb; color:var(--ua-navy); font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; }
     .checkered-band { height:4px; width:100%; background: repeating-linear-gradient(90deg, #283a64 0 12px, #ffffff 12px 24px); }
   </style>
-{% endblock %}
-
-{% block body %}
+</head>
+<body>
   <div class="page-bg">
     <div class="page-shell-mobile" style="background: transparent;">
       <header class="app-header" style="height:auto; padding:0; flex-direction:column; align-items:stretch; gap:0;">
@@ -45,7 +49,7 @@
           <p class="mb-0" style="font-size:16px; font-weight:700; color:var(--ua-text);">+250 788 456 123</p>
         </div>
 
-        <form action="{% url 'core:dashboard' %}" method="get">
+        <form action="dashboard.html" method="get">
           <div class="otp-row mb-4" aria-label="Verification code">
             <input class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 1" value="4">
             <input class="otp-box" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="8">
@@ -65,4 +69,5 @@
       </main>
     </div>
   </div>
-{% endblock %}
+</body>
+</html>

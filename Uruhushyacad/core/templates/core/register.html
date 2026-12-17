@@ -1,17 +1,24 @@
-{% extends "core/base.html" %}
+<!DOCTYPE html>
 {% load static %}
-
-{% block title %}Register | Uruhushya Academy{% endblock %}
-{% block meta_description %}Create your Uruhushya Academy account to start your road-law training.{% endblock %}
-
-{% block body %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your Uruhushya Academy account to start your road-law training.">
+  <title>Register | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
   <div class="page-bg">
     <div class="page-shell-mobile" style="background: transparent;">
       <header class="app-header">
         <a class="back-link" href="{% url 'core:home' %}" aria-label="Back to home">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <img src="{% static 'core/images/logo-mark.svg' %}" alt="" width="24" height="24" aria-hidden="true">
+        <img src=\"{% static 'images/logo-mark.svg' %}\" alt="" width="24" height="24" aria-hidden="true">
         <p class="header-title">Register</p>
       </header>
 
@@ -21,7 +28,7 @@
           <p class="page-subtitle mt-2">Your national ID links your certificate to you, so it can never be transferred.</p>
         </div>
 
-        <form class="form-stack" action="{% url 'core:sms_verification' %}" method="get" novalidate>
+        <form class="form-stack" action="sms-verification.html" method="get" novalidate>
           <div class="field-card">
             <label class="field-label" for="nationalId">National ID number</label>
             <input class="field-input" id="nationalId" name="nationalId" type="text" placeholder="1 2005 8 0123456 7 89" autocomplete="off">
@@ -57,4 +64,7 @@
       </main>
     </div>
   </div>
-{% endblock %}
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

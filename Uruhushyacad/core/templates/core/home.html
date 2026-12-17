@@ -1,568 +1,329 @@
-{% extends "core/base.html" %}
+<!DOCTYPE html>
 {% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uruhushya Academy helps learners in Rwanda complete required road-law training from any device, with verified identity, approved lessons and a verifiable certificate.">
+  <title>Uruhushya Academy — Required road-law training in Rwanda</title>
 
-{% comment %}
-================================================================================
- Uruhushya Academy — landing page
---------------------------------------------------------------------------------
- Figma source : APt502z5iYyGzXLgIXOHOV · canvas 4:12 · frame 1:1252
-                "D1 | Landing (desktop)"
- Structure    : extends core/base.html
-                - header   → fixed top navigation (node 25:15)
-                - content  → ten landing sections in document order
-                - footer   → intentionally empty (not in the Figma frame)
- Styling      : Bootstrap 5.3.3 from base.html + assets/landing.css (.ld-* only)
- Assets       : images/rwanda-flag.png, figma/*.svg, images/hero-bg.png
---------------------------------------------------------------------------------
- Sections
-   01  Fixed navigation          25:15
-   02  Hero + "How it works"     25:27
-   03  The problem               25:65
-   04  The solution              25:80
-   05  Key features              25:95
-   06  Who it helps              25:138
-   07  Legitimacy & trust        25:153
-   08  Benefits                  25:177
-   09  Trusted partners          100:4
-   10  Closing CTA               25:192
-================================================================================
-{% endcomment %}
-
-{# ── Page metadata ─────────────────────────────────────────────────────── #}
-{% block title %}Uruhushya Academy — Required road-law training in Rwanda{% endblock %}
-{% block meta_description %}Uruhushya Academy helps learners in Rwanda complete required road-law training from any device, with verified identity, approved lessons and a verifiable certificate.{% endblock %}
-
-{# ── Shell classes passed to core/base.html ────────────────────────────── #}
-{% block body_class %}ld-landing{% endblock %}
-{% block page_wrapper_class %}ld-page{% endblock %}
-{% block main_class %}ld-body{% endblock %}
-
-{# ── Figma-scoped stylesheet (Bootstrap is already loaded by base.html) ── #}
-{% block extra_css %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <link rel="stylesheet" href="{% static 'landing.css' %}">
-{% endblock %}
+</head>
+<body class="ld-landing">
+  <div class="ld-page">
 
-{# ── 01 · Fixed navigation ─────────────────────────────────────────────── #}
-{% block header %}
-  <header class="ld-top fixed-top" data-node-id="25:15">
-    <div class="ld-top-inner ld-frame">
+    <!-- Fixed top navigation -->
+    <header class="ld-top fixed-top" data-node-id="25:15">
+      <div class="ld-top-inner ld-frame">
+        <a class="ld-brand" href="{% url 'core:home' %}" aria-label="Uruhushya Academy home">
+          <span class="ld-logo" aria-hidden="true">UA</span>
+          <span class="ld-brand-name">Uruhushya Academy</span>
+        </a>
 
-      <a class="ld-brand" href="{% url 'core:home' %}" aria-label="Uruhushya Academy home">
-        <span class="ld-logo" aria-hidden="true">UA</span>
-        <span class="ld-brand-name">Uruhushya Academy</span>
-      </a>
+        <nav class="ld-nav" aria-label="Primary navigation">
+          <a class="ld-login" href="{% url 'core:login' %}">Log in</a>
+          <a class="ld-register" href="{% url 'core:register' %}">Register</a>
+          <span class="ld-lang-button" aria-label="Rwanda">
+            <img class="ld-flag" src=\"{% static 'images/rwanda-flag.png' %}\" alt="" width="24" height="16">
+          </span>
+        </nav>
 
-      <nav class="ld-nav" aria-label="Primary navigation">
-        <a class="ld-login" href="{% url 'core:login' %}">Log in</a>
-        <a class="ld-register" href="{% url 'core:register' %}">Register</a>
-        <span class="ld-lang-button" aria-label="Rwanda">
-          <img class="ld-flag"
-               src="{% static 'images/rwanda-flag.png' %}"
-               alt="" width="24" height="16">
-        </span>
-      </nav>
+        <div class="ld-checkered" aria-hidden="true"></div>
+      </div>
+    </header>
 
-      {# Decorative 35-cell strip from the Figma canvas. #}
-      <div class="ld-checkered" aria-hidden="true"></div>
+    <main class="ld-body">
+      <div class="ld-frame">
+        <div class="ld-content">
 
-    </div>
-  </header>
-{% endblock %}
-
-{# ── 02–10 · Landing content ───────────────────────────────────────────── #}
-{% block content %}
-  <div class="ld-frame">
-    <div class="ld-content">
-
-      {# ── 02 · Hero + "How it works" panel ────────────────────────────── #}
-      <section class="ld-hero" aria-labelledby="ld-hero-title" data-node-id="25:27">
-        <div class="ld-hero-copy">
-          <span class="ld-hero-eyebrow">Online road-law training for Rwanda</span>
-
-          <h1 class="ld-hero-title" id="ld-hero-title">
-            Required road-law training, designed for people with busy lives.
-          </h1>
-
-          <p class="ld-hero-copy-text">
-            Uruhushya Academy helps learners in Rwanda complete the required
-            road-law training from any device, at any hour, without replacing
-            the official RNP theory test. Identity verification, approved
-            lessons, and a verifiable certificate make learning and
-            certification trustworthy.
-          </p>
-
-          <div class="ld-hero-actions">
-            <a class="ld-btn ld-btn-primary"
-               href="{% url 'core:register' %}" id="startLearningBtn">
-              Start learning &rarr;
-            </a>
-            <a class="ld-btn ld-btn-outline"
-               href="{% url 'core:verify' %}" id="verifyBtn">
-              Verify a certificate
-            </a>
-          </div>
-
-          <div class="ld-badges" aria-label="Course highlights">
-            <span class="ld-badge">Self-paced</span>
-            <span class="ld-badge">Identity verified</span>
-            <span class="ld-badge">Verifiable certificate</span>
-          </div>
-        </div>
-
-        <aside class="ld-hero-panel" aria-labelledby="ld-how-title">
-          <h2 class="ld-hero-panel-title" id="ld-how-title">How it works</h2>
-
-          <div class="ld-step-card">
-            <span class="ld-step-num" aria-hidden="true">1</span>
-            <div class="ld-step-copy">
-              <p class="ld-step-title">Register</p>
-              <p class="ld-step-desc">
-                Identity-verified sign-up with national ID and liveness photo.
-              </p>
+          <!-- Hero -->
+          <section class="ld-hero" aria-labelledby="ld-hero-title" data-node-id="25:27">
+            <div class="ld-hero-copy">
+              <span class="ld-hero-eyebrow">Online road-law training for Rwanda</span>
+              <h1 class="ld-hero-title" id="ld-hero-title">Required road-law training, designed for people with busy lives.</h1>
+              <p class="ld-hero-copy-text">Uruhushya Academy helps learners in Rwanda complete the required road-law training from any device, at any hour, without replacing the official RNP theory test. Identity verification, approved lessons, and a verifiable certificate make learning and certification trustworthy.</p>
+              <div class="ld-hero-actions">
+                <a class="ld-btn ld-btn-primary" href="{% url 'core:register' %}" id="startLearningBtn">Start learning &rarr;</a>
+                <a class="ld-btn ld-btn-outline" href="{% url 'core:verify' %}" id="verifyBtn">Verify a certificate</a>
+              </div>
+              <div class="ld-badges" aria-label="Course highlights">
+                <span class="ld-badge">Self-paced</span>
+                <span class="ld-badge">Identity verified</span>
+                <span class="ld-badge">Verifiable certificate</span>
+              </div>
             </div>
-          </div>
 
-          <div class="ld-step-card">
-            <span class="ld-step-num" aria-hidden="true">2</span>
-            <div class="ld-step-copy">
-              <p class="ld-step-title">Study &amp; pass</p>
-              <p class="ld-step-desc">
-                Approved lessons, randomized quizzes, and spaced repetition.
-              </p>
+            <aside class="ld-hero-panel" aria-labelledby="ld-how-title">
+              <h2 class="ld-hero-panel-title" id="ld-how-title">How it works</h2>
+              <div class="ld-step-card">
+                <span class="ld-step-num" aria-hidden="true">1</span>
+                <div class="ld-step-copy">
+                  <p class="ld-step-title">Register</p>
+                  <p class="ld-step-desc">Identity-verified sign-up with national ID and liveness photo.</p>
+                </div>
+              </div>
+              <div class="ld-step-card">
+                <span class="ld-step-num" aria-hidden="true">2</span>
+                <div class="ld-step-copy">
+                  <p class="ld-step-title">Study &amp; pass</p>
+                  <p class="ld-step-desc">Approved lessons, randomized quizzes, and spaced repetition.</p>
+                </div>
+              </div>
+              <div class="ld-step-card">
+                <span class="ld-step-num" aria-hidden="true">3</span>
+                <div class="ld-step-copy">
+                  <p class="ld-step-title">Get certificate</p>
+                  <p class="ld-step-desc">A verifiable certificate with unique serial number and QR code.</p>
+                </div>
+              </div>
+            </aside>
+          </section>
+
+          <!-- The problem -->
+          <section class="ld-section" aria-labelledby="ld-problem-title" data-node-id="25:65">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">The problem</span>
+              <h2 class="ld-section-title" id="ld-problem-title">Fixed classroom schedules can leave many learners behind.</h2>
+              <p class="ld-section-copy">Work, distance, and family obligations make it difficult for some people to attend required road-law training at a fixed time and place. That creates a gap between the need for training and the ability to access it.</p>
             </div>
-          </div>
-
-          <div class="ld-step-card">
-            <span class="ld-step-num" aria-hidden="true">3</span>
-            <div class="ld-step-copy">
-              <p class="ld-step-title">Get certificate</p>
-              <p class="ld-step-desc">
-                A verifiable certificate with unique serial number and QR code.
-              </p>
+            <div class="ld-card-row">
+              <article class="ld-info-card">
+                <p class="ld-card-label">Work</p>
+                <p class="ld-card-copy">Shifts, travel, and unpredictable schedules make fixed classroom hours hard to keep.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Distance</p>
+                <p class="ld-card-copy">Traveling to a classroom can be costly and time-consuming, especially for people outside Kigali.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Family</p>
+                <p class="ld-card-copy">Family care and other responsibilities often leave little room for a rigid classroom schedule.</p>
+              </article>
             </div>
-          </div>
-        </aside>
-      </section>
+          </section>
 
-      {# ── 03 · The problem ────────────────────────────────────────────── #}
-      <section class="ld-section" aria-labelledby="ld-problem-title" data-node-id="25:65">
-        <div class="ld-section-header">
-          <span class="ld-eyebrow">The problem</span>
-          <h2 class="ld-section-title" id="ld-problem-title">
-            Fixed classroom schedules can leave many learners behind.
-          </h2>
-          <p class="ld-section-copy">
-            Work, distance, and family obligations make it difficult for some
-            people to attend required road-law training at a fixed time and
-            place. That creates a gap between the need for training and the
-            ability to access it.
-          </p>
-        </div>
-
-        <div class="ld-card-row">
-          <article class="ld-info-card">
-            <p class="ld-card-label">Work</p>
-            <p class="ld-card-copy">
-              Shifts, travel, and unpredictable schedules make fixed classroom
-              hours hard to keep.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Distance</p>
-            <p class="ld-card-copy">
-              Traveling to a classroom can be costly and time-consuming,
-              especially for people outside Kigali.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Family</p>
-            <p class="ld-card-copy">
-              Family care and other responsibilities often leave little room
-              for a rigid classroom schedule.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {# ── 04 · The solution ───────────────────────────────────────────── #}
-      <section class="ld-section" aria-labelledby="ld-solution-title" data-node-id="25:80">
-        <div class="ld-section-header">
-          <span class="ld-eyebrow">The solution</span>
-          <h2 class="ld-section-title" id="ld-solution-title">
-            Flexible training that keeps learning and certification trustworthy.
-          </h2>
-          <p class="ld-section-copy ld-section-copy-lg">
-            Uruhushya Academy delivers approved road-law lessons in a
-            self-paced format that fits around work, distance, and family
-            obligations. The platform supports identity verification,
-            randomized quizzes, and a verifiable certificate so learners can
-            prepare for the official RNP theory test with confidence.
-          </p>
-        </div>
-
-        <div class="ld-card-row">
-          <article class="ld-info-card">
-            <p class="ld-card-label">Self-paced</p>
-            <p class="ld-card-copy">
-              Learn from any device, at any hour, without a fixed classroom
-              schedule.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Approved lessons</p>
-            <p class="ld-card-copy">
-              Training is built from approved road-law content and guided by
-              certified instructors.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Verifiable certificate</p>
-            <p class="ld-card-copy">
-              Finish with a certificate that includes a unique serial number
-              and QR code.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {# ── 05 · Key features (two rows of three) ───────────────────────── #}
-      <section class="ld-section" aria-labelledby="ld-features-title" data-node-id="25:95">
-        <div class="ld-section-header">
-          <span class="ld-eyebrow">Key learning &amp; verification features</span>
-          <h2 class="ld-section-title" id="ld-features-title">
-            A structured learning path with built-in trust checks.
-          </h2>
-          <p class="ld-section-copy">
-            The platform combines learning features with verification steps so
-            learners can move through the course with confidence.
-          </p>
-        </div>
-
-        {# Row 1 — features 01–03 #}
-        <div class="ld-card-row">
-          <article class="ld-feature-card">
-            <div class="ld-feature-head">
-              <span class="ld-feature-num" aria-hidden="true">01</span>
-              <p class="ld-feature-title">Identity-verified registration</p>
+          <!-- The solution -->
+          <section class="ld-section" aria-labelledby="ld-solution-title" data-node-id="25:80">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">The solution</span>
+              <h2 class="ld-section-title" id="ld-solution-title">Flexible training that keeps learning and certification trustworthy.</h2>
+              <p class="ld-section-copy ld-section-copy-lg">Uruhushya Academy delivers approved road-law lessons in a self-paced format that fits around work, distance, and family obligations. The platform supports identity verification, randomized quizzes, and a verifiable certificate so learners can prepare for the official RNP theory test with confidence.</p>
             </div>
-            <p class="ld-feature-desc">
-              National ID and liveness photo help confirm the learner is the
-              same person completing the course.
-            </p>
-          </article>
-
-          <article class="ld-feature-card">
-            <div class="ld-feature-head">
-              <span class="ld-feature-num" aria-hidden="true">02</span>
-              <p class="ld-feature-title">Approved road-law lessons</p>
+            <div class="ld-card-row">
+              <article class="ld-info-card">
+                <p class="ld-card-label">Self-paced</p>
+                <p class="ld-card-copy">Learn from any device, at any hour, without a fixed classroom schedule.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Approved lessons</p>
+                <p class="ld-card-copy">Training is built from approved road-law content and guided by certified instructors.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Verifiable certificate</p>
+                <p class="ld-card-copy">Finish with a certificate that includes a unique serial number and QR code.</p>
+              </article>
             </div>
-            <p class="ld-feature-desc">
-              Training is built from approved road-law content and guided by
-              certified road-law instructors.
-            </p>
-          </article>
+          </section>
 
-          <article class="ld-feature-card">
-            <div class="ld-feature-head">
-              <span class="ld-feature-num" aria-hidden="true">03</span>
-              <p class="ld-feature-title">Randomized quizzes</p>
+          <!-- Key features -->
+          <section class="ld-section" aria-labelledby="ld-features-title" data-node-id="25:95">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">Key learning &amp; verification features</span>
+              <h2 class="ld-section-title" id="ld-features-title">A structured learning path with built-in trust checks.</h2>
+              <p class="ld-section-copy">The platform combines learning features with verification steps so learners can move through the course with confidence.</p>
             </div>
-            <p class="ld-feature-desc">
-              Quizzes are randomized to help learners demonstrate understanding
-              rather than memorizing fixed answers.
-            </p>
-          </article>
+            <div class="ld-card-row">
+              <article class="ld-feature-card">
+                <div class="ld-feature-head">
+                  <span class="ld-feature-num" aria-hidden="true">01</span>
+                  <p class="ld-feature-title">Identity-verified registration</p>
+                </div>
+                <p class="ld-feature-desc">National ID and liveness photo help confirm the learner is the same person completing the course.</p>
+              </article>
+              <article class="ld-feature-card">
+                <div class="ld-feature-head">
+                  <span class="ld-feature-num" aria-hidden="true">02</span>
+                  <p class="ld-feature-title">Approved road-law lessons</p>
+                </div>
+                <p class="ld-feature-desc">Training is built from approved road-law content and guided by certified road-law instructors.</p>
+              </article>
+              <article class="ld-feature-card">
+                <div class="ld-feature-head">
+                  <span class="ld-feature-num" aria-hidden="true">03</span>
+                  <p class="ld-feature-title">Randomized quizzes</p>
+                </div>
+                <p class="ld-feature-desc">Quizzes are randomized to help learners demonstrate understanding rather than memorizing fixed answers.</p>
+              </article>
+            </div>
+            <div class="ld-card-row">
+              <article class="ld-feature-card">
+                <div class="ld-feature-head">
+                  <span class="ld-feature-num" aria-hidden="true">04</span>
+                  <p class="ld-feature-title">Spaced repetition</p>
+                </div>
+                <p class="ld-feature-desc">Key concepts are reviewed over time to help reinforce long-term retention.</p>
+              </article>
+              <article class="ld-feature-card">
+                <div class="ld-feature-head">
+                  <span class="ld-feature-num" aria-hidden="true">05</span>
+                  <p class="ld-feature-title">Random verification check-ins</p>
+                </div>
+                <p class="ld-feature-desc">Learners may be asked to verify their identity at unexpected moments during the course.</p>
+              </article>
+              <article class="ld-feature-card">
+                <div class="ld-feature-head">
+                  <span class="ld-feature-num" aria-hidden="true">06</span>
+                  <p class="ld-feature-title">Digitally verifiable certificate</p>
+                </div>
+                <p class="ld-feature-desc">The certificate includes a unique serial number and QR code for easy verification.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Who it helps -->
+          <section class="ld-section" aria-labelledby="ld-audience-title" data-node-id="25:138">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">Who it helps</span>
+              <h2 class="ld-section-title" id="ld-audience-title">Designed for learners who need flexibility.</h2>
+              <p class="ld-section-copy">The platform is especially useful for people who cannot easily attend a fixed classroom session.</p>
+            </div>
+            <div class="ld-card-row">
+              <article class="ld-info-card">
+                <p class="ld-card-label">Working professionals</p>
+                <p class="ld-card-copy">Complete required training around shifts, travel, and other work commitments.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">People outside Kigali</p>
+                <p class="ld-card-copy">Access approved road-law training without the cost and time of traveling to a classroom.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Parents &amp; caregivers</p>
+                <p class="ld-card-copy">Learn at times that fit around family care, school runs, and other responsibilities.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Trust band -->
+          <section class="ld-trust" aria-labelledby="ld-trust-title" data-node-id="25:153">
+            <div class="ld-trust-copy">
+              <span class="ld-trust-eyebrow">Legitimacy &amp; trust</span>
+              <h2 class="ld-trust-title" id="ld-trust-title">Training remains trustworthy and accountable.</h2>
+              <p class="ld-trust-text">Uruhushya Academy partners with a licensed ANPAER-accredited driving school and keeps training under certified road-law instructors. Identity verification, randomized quizzes, and verifiable certificates help maintain trust throughout the learner journey.</p>
+            </div>
+            <div class="ld-trust-items">
+              <article class="ld-trust-item">
+                <span class="ld-trust-num" aria-hidden="true">01</span>
+                <div class="ld-trust-item-copy">
+                  <p class="ld-trust-item-title">ANPAER-accredited partner school</p>
+                  <p class="ld-trust-item-desc">Training is delivered with a licensed partner school · ANPAER licence: [insert number].</p>
+                </div>
+              </article>
+              <article class="ld-trust-item">
+                <span class="ld-trust-num" aria-hidden="true">02</span>
+                <div class="ld-trust-item-copy">
+                  <p class="ld-trust-item-title">Certified road-law instructors</p>
+                  <p class="ld-trust-item-desc">Training remains under instructors qualified to teach road law.</p>
+                </div>
+              </article>
+              <article class="ld-trust-item">
+                <span class="ld-trust-num" aria-hidden="true">03</span>
+                <div class="ld-trust-item-copy">
+                  <p class="ld-trust-item-title">Digitally verifiable certificate</p>
+                  <p class="ld-trust-item-desc">Each certificate includes a unique serial number and QR code.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Benefits -->
+          <section class="ld-section" aria-labelledby="ld-benefits-title" data-node-id="25:177">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">Benefits</span>
+              <h2 class="ld-section-title" id="ld-benefits-title">A clearer path to the required training certificate.</h2>
+              <p class="ld-section-copy">The platform supports learners from registration through verification, making it easier to prepare for the official RNP theory test.</p>
+            </div>
+            <div class="ld-card-row">
+              <article class="ld-info-card">
+                <p class="ld-card-label">Flexible access</p>
+                <p class="ld-card-copy">Learn from any device, at any hour, without a fixed classroom schedule.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Structured learning</p>
+                <p class="ld-card-copy">Approved lessons, quizzes, and spaced repetition help learners stay on track.</p>
+              </article>
+              <article class="ld-info-card">
+                <p class="ld-card-label">Verifiable certificate</p>
+                <p class="ld-card-copy">Finish with a certificate that includes a unique serial number and QR code.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Partners -->
+          <section class="ld-partners" aria-labelledby="ld-partners-title" data-node-id="100:4">
+            <div class="ld-partners-header">
+              <h2 class="ld-partners-title" id="ld-partners-title">Trusted Partners &amp; Affiliations</h2>
+              <p class="ld-partners-text">Uruhushya Academy works with key institutional partners to keep training legitimate, accountable, and aligned with national standards.</p>
+            </div>
+            <div class="ld-partner-row">
+              <article class="ld-partner-card">
+                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/shield.svg' %}\" alt="" width="24" height="24"></span>
+                <div class="ld-partner-copy">
+                  <p class="ld-partner-title">RNP (Rwanda National Police)</p>
+                  <p class="ld-partner-text">Official theory test authority. Certificates issued through our platform are accepted at all RNP test centres.</p>
+                </div>
+              </article>
+              <article class="ld-partner-card">
+                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/award.svg' %}\" alt="" width="24" height="24"></span>
+                <div class="ld-partner-copy">
+                  <p class="ld-partner-title">ANPAER</p>
+                  <p class="ld-partner-text">National driving school licensing body. Our partner school holds full ANPAER accreditation.</p>
+                </div>
+              </article>
+              <article class="ld-partner-card">
+                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/database.svg' %}\" alt="" width="24" height="24"></span>
+                <div class="ld-partner-copy">
+                  <p class="ld-partner-title">Irembo</p>
+                  <p class="ld-partner-text">Rwanda&rsquo;s e-government platform. Identity verification and digital services integration.</p>
+                </div>
+              </article>
+              <article class="ld-partner-card">
+                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/graduation-cap.svg' %}\" alt="" width="24" height="24"></span>
+                <div class="ld-partner-copy">
+                  <p class="ld-partner-title">Partner Driving School</p>
+                  <p class="ld-partner-text">Licensed ANPAER-accredited school. All certificates are issued under their official licence.</p>
+                </div>
+              </article>
+              <article class="ld-partner-card">
+                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/book-open.svg' %}\" alt="" width="24" height="24"></span>
+                <div class="ld-partner-copy">
+                  <p class="ld-partner-title">University of Rwanda</p>
+                  <p class="ld-partner-text">Academic partner. Platform developed in collaboration with the College of Science and Technology.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Closing CTA -->
+          <section class="ld-cta-band" aria-labelledby="ld-cta-title" data-node-id="25:192">
+            <div class="ld-cta-copy">
+              <h2 class="ld-cta-title" id="ld-cta-title">Start your road-law training with confidence.</h2>
+              <p class="ld-cta-text">Register now and begin the required training in a self-paced format that fits your schedule.</p>
+            </div>
+            <div class="ld-cta-actions">
+              <a class="ld-btn ld-btn-white" href="{% url 'core:register' %}">Start learning &rarr;</a>
+              <a class="ld-btn ld-btn-navy-outline" href="{% url 'core:verify' %}">Verify a certificate</a>
+            </div>
+          </section>
+
         </div>
-
-        {# Row 2 — features 04–06 #}
-        <div class="ld-card-row">
-          <article class="ld-feature-card">
-            <div class="ld-feature-head">
-              <span class="ld-feature-num" aria-hidden="true">04</span>
-              <p class="ld-feature-title">Spaced repetition</p>
-            </div>
-            <p class="ld-feature-desc">
-              Key concepts are reviewed over time to help reinforce long-term
-              retention.
-            </p>
-          </article>
-
-          <article class="ld-feature-card">
-            <div class="ld-feature-head">
-              <span class="ld-feature-num" aria-hidden="true">05</span>
-              <p class="ld-feature-title">Random verification check-ins</p>
-            </div>
-            <p class="ld-feature-desc">
-              Learners may be asked to verify their identity at unexpected
-              moments during the course.
-            </p>
-          </article>
-
-          <article class="ld-feature-card">
-            <div class="ld-feature-head">
-              <span class="ld-feature-num" aria-hidden="true">06</span>
-              <p class="ld-feature-title">Digitally verifiable certificate</p>
-            </div>
-            <p class="ld-feature-desc">
-              The certificate includes a unique serial number and QR code for
-              easy verification.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {# ── 06 · Who it helps ───────────────────────────────────────────── #}
-      <section class="ld-section" aria-labelledby="ld-audience-title" data-node-id="25:138">
-        <div class="ld-section-header">
-          <span class="ld-eyebrow">Who it helps</span>
-          <h2 class="ld-section-title" id="ld-audience-title">
-            Designed for learners who need flexibility.
-          </h2>
-          <p class="ld-section-copy">
-            The platform is especially useful for people who cannot easily
-            attend a fixed classroom session.
-          </p>
-        </div>
-
-        <div class="ld-card-row">
-          <article class="ld-info-card">
-            <p class="ld-card-label">Working professionals</p>
-            <p class="ld-card-copy">
-              Complete required training around shifts, travel, and other work
-              commitments.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">People outside Kigali</p>
-            <p class="ld-card-copy">
-              Access approved road-law training without the cost and time of
-              traveling to a classroom.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Parents &amp; caregivers</p>
-            <p class="ld-card-copy">
-              Learn at times that fit around family care, school runs, and
-              other responsibilities.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {# ── 07 · Legitimacy & trust band ────────────────────────────────── #}
-      <section class="ld-trust" aria-labelledby="ld-trust-title" data-node-id="25:153">
-        <div class="ld-trust-copy">
-          <span class="ld-trust-eyebrow">Legitimacy &amp; trust</span>
-          <h2 class="ld-trust-title" id="ld-trust-title">
-            Training remains trustworthy and accountable.
-          </h2>
-          <p class="ld-trust-text">
-            Uruhushya Academy partners with a licensed ANPAER-accredited
-            driving school and keeps training under certified road-law
-            instructors. Identity verification, randomized quizzes, and
-            verifiable certificates help maintain trust throughout the learner
-            journey.
-          </p>
-        </div>
-
-        <div class="ld-trust-items">
-          <article class="ld-trust-item">
-            <span class="ld-trust-num" aria-hidden="true">01</span>
-            <div class="ld-trust-item-copy">
-              <p class="ld-trust-item-title">ANPAER-accredited partner school</p>
-              <p class="ld-trust-item-desc">
-                Training is delivered with a licensed partner school · ANPAER
-                licence: [insert number].
-              </p>
-            </div>
-          </article>
-
-          <article class="ld-trust-item">
-            <span class="ld-trust-num" aria-hidden="true">02</span>
-            <div class="ld-trust-item-copy">
-              <p class="ld-trust-item-title">Certified road-law instructors</p>
-              <p class="ld-trust-item-desc">
-                Training remains under instructors qualified to teach road law.
-              </p>
-            </div>
-          </article>
-
-          <article class="ld-trust-item">
-            <span class="ld-trust-num" aria-hidden="true">03</span>
-            <div class="ld-trust-item-copy">
-              <p class="ld-trust-item-title">Digitally verifiable certificate</p>
-              <p class="ld-trust-item-desc">
-                Each certificate includes a unique serial number and QR code.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {# ── 08 · Benefits ───────────────────────────────────────────────── #}
-      <section class="ld-section" aria-labelledby="ld-benefits-title" data-node-id="25:177">
-        <div class="ld-section-header">
-          <span class="ld-eyebrow">Benefits</span>
-          <h2 class="ld-section-title" id="ld-benefits-title">
-            A clearer path to the required training certificate.
-          </h2>
-          <p class="ld-section-copy">
-            The platform supports learners from registration through
-            verification, making it easier to prepare for the official RNP
-            theory test.
-          </p>
-        </div>
-
-        <div class="ld-card-row">
-          <article class="ld-info-card">
-            <p class="ld-card-label">Flexible access</p>
-            <p class="ld-card-copy">
-              Learn from any device, at any hour, without a fixed classroom
-              schedule.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Structured learning</p>
-            <p class="ld-card-copy">
-              Approved lessons, quizzes, and spaced repetition help learners
-              stay on track.
-            </p>
-          </article>
-
-          <article class="ld-info-card">
-            <p class="ld-card-label">Verifiable certificate</p>
-            <p class="ld-card-copy">
-              Finish with a certificate that includes a unique serial number
-              and QR code.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {# ── 09 · Trusted partners & affiliations ───────────────────────── #}
-      <section class="ld-partners" aria-labelledby="ld-partners-title" data-node-id="100:4">
-        <div class="ld-partners-header">
-          <h2 class="ld-partners-title" id="ld-partners-title">
-            Trusted Partners &amp; Affiliations
-          </h2>
-          <p class="ld-partners-text">
-            Uruhushya Academy works with key institutional partners to keep
-            training legitimate, accountable, and aligned with national
-            standards.
-          </p>
-        </div>
-
-        {# Partner badges are the exact SVGs exported from the Figma frame. #}
-        <div class="ld-partner-row">
-          <article class="ld-partner-card">
-            <span class="ld-partner-badge">
-              <img class="ld-partner-icon"
-                   src="{% static 'figma/shield.svg' %}"
-                   alt="" width="24" height="24">
-            </span>
-            <div class="ld-partner-copy">
-              <p class="ld-partner-title">RNP (Rwanda National Police)</p>
-              <p class="ld-partner-text">
-                Official theory test authority. Certificates issued through our
-                platform are accepted at all RNP test centres.
-              </p>
-            </div>
-          </article>
-
-          <article class="ld-partner-card">
-            <span class="ld-partner-badge">
-              <img class="ld-partner-icon"
-                   src="{% static 'figma/award.svg' %}"
-                   alt="" width="24" height="24">
-            </span>
-            <div class="ld-partner-copy">
-              <p class="ld-partner-title">ANPAER</p>
-              <p class="ld-partner-text">
-                National driving school licensing body. Our partner school holds
-                full ANPAER accreditation.
-              </p>
-            </div>
-          </article>
-
-          <article class="ld-partner-card">
-            <span class="ld-partner-badge">
-              <img class="ld-partner-icon"
-                   src="{% static 'figma/database.svg' %}"
-                   alt="" width="24" height="24">
-            </span>
-            <div class="ld-partner-copy">
-              <p class="ld-partner-title">Irembo</p>
-              <p class="ld-partner-text">
-                Rwanda&rsquo;s e-government platform. Identity verification and
-                digital services integration.
-              </p>
-            </div>
-          </article>
-
-          <article class="ld-partner-card">
-            <span class="ld-partner-badge">
-              <img class="ld-partner-icon"
-                   src="{% static 'figma/graduation-cap.svg' %}"
-                   alt="" width="24" height="24">
-            </span>
-            <div class="ld-partner-copy">
-              <p class="ld-partner-title">Partner Driving School</p>
-              <p class="ld-partner-text">
-                Licensed ANPAER-accredited school. All certificates are issued
-                under their official licence.
-              </p>
-            </div>
-          </article>
-
-          <article class="ld-partner-card">
-            <span class="ld-partner-badge">
-              <img class="ld-partner-icon"
-                   src="{% static 'figma/book-open.svg' %}"
-                   alt="" width="24" height="24">
-            </span>
-            <div class="ld-partner-copy">
-              <p class="ld-partner-title">University of Rwanda</p>
-              <p class="ld-partner-text">
-                Academic partner. Platform developed in collaboration with the
-                College of Science and Technology.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {# ── 10 · Closing call to action ─────────────────────────────────── #}
-      <section class="ld-cta-band" aria-labelledby="ld-cta-title" data-node-id="25:192">
-        <div class="ld-cta-copy">
-          <h2 class="ld-cta-title" id="ld-cta-title">
-            Start your road-law training with confidence.
-          </h2>
-          <p class="ld-cta-text">
-            Register now and begin the required training in a self-paced format
-            that fits your schedule.
-          </p>
-        </div>
-
-        <div class="ld-cta-actions">
-          <a class="ld-btn ld-btn-white" href="{% url 'core:register' %}">
-            Start learning &rarr;
-          </a>
-          <a class="ld-btn ld-btn-navy-outline" href="{% url 'core:verify' %}">
-            Verify a certificate
-          </a>
-        </div>
-      </section>
-
-    </div>
+      </div>
+    </main>
   </div>
-{% endblock %}
 
-{# No footer in the Figma frame. #}
-{% block footer %}{% endblock %}
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -218,7 +218,7 @@
 
 .ld-card-row {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 16px;
   width: 100%;
 }
@@ -253,7 +253,7 @@
 /* ── Hero ──────────────────────────────────────────────────────── */
 .ld-hero {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 32px;
   width: 100%;
 }
@@ -263,6 +263,7 @@
   flex: 0 0 520px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
   gap: 20px;
 }
@@ -299,6 +300,7 @@
 .ld-cta-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -351,11 +353,12 @@
 }
 
 .ld-hero-panel {
-  width: 400px;
-  flex: 0 0 400px;
+  flex: 1 1 0;
+  min-width: 0;
   padding: 20px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
   gap: 16px;
   border-radius: 16px;
@@ -372,7 +375,7 @@
 
 .ld-step-card {
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   padding: 16px;
   display: flex;
   align-items: center;
@@ -605,7 +608,7 @@
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 16px;
 }
 
