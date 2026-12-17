@@ -30,6 +30,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "core",
+    "accounts",
+    "lessons",
+    "assessment",
+    "checkins",
+    "certificates",
+    "payments",
+    "audit",
 ]
 
 MIDDLEWARE = [
@@ -115,6 +122,10 @@ STATICFILES_DIRS = [
     ("css", BASE_DIR.parent / "site" / "css"),
     ("js", BASE_DIR.parent / "site" / "js"),
 ]
+
+# Media uploads (partner icons, etc.)
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

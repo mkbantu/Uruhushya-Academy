@@ -20,7 +20,7 @@
   <div class="page-bg">
     <div class="page-shell-mobile" style="background: transparent;">
       <header class="app-header">
-        <a class="back-link" href="{% url 'core:register' %}" aria-label="Back to registration">
+        <a class="back-link" href="{% url 'accounts:register' %}" aria-label="Back to registration">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <p class="header-title mb-0">Liveness Check</p>
@@ -45,7 +45,7 @@
           <p class="text-center mb-0" style="font-size:13px; color:var(--ua-muted);">Position your face in the frame and take a photo</p>
         </div>
 
-        <a class="btn-ua btn-ua-primary" href="{% url 'core:sms_verification' %}" style="min-height:52px;">
+        <a class="btn-ua btn-ua-primary" href="{% url 'accounts:sms_verification' %}" style="min-height:52px;">
           <span class="me-2" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="vertical-align:-4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
           </span>

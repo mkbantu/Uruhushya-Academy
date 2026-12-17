@@ -18,9 +18,9 @@
       <p class="brand-name mb-0">Uruhushya Academy</p>
     </div>
     <nav class="desktop-nav" aria-label="Primary">
-      <a class="active" href="{% url 'core:school_officer_dashboard' %}">Dashboard</a>
+      <a class="active" href="{% url 'accounts:school_officer_dashboard' %}">Dashboard</a>
       <a href="#">Learners</a>
-      <a href="{% url 'core:verify' %}">Verify Certificate</a>
+      <a href="{% url 'certificates:verify' %}">Verify Certificate</a>
       <a href="{% url 'core:home' %}">Sign out</a>
     </nav>
   </header>
@@ -47,7 +47,7 @@
           <h2 class="card-title" style="font-size:18px;">Recent learners</h2>
           <p class="card-desc mt-1 mb-0">Track completion and certificate status.</p>
         </div>
-        <a class="btn-ua btn-ua-primary" href="{% url 'core:verify' %}" style="width:auto; min-height:42px; padding:10px 16px; font-size:14px;">Verify a certificate</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'certificates:verify' %}" style="width:auto; min-height:42px; padding:10px 16px; font-size:14px;">Verify a certificate</a>
       </div>
       <div class="table-responsive">
         <table class="table-clean">

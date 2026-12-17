@@ -18,10 +18,10 @@
       <p class="brand-name mb-0">Uruhushya Academy <span style="font-size:13px; color:var(--ua-muted); font-weight:600;">Admin</span></p>
     </div>
     <nav class="desktop-nav" aria-label="Admin navigation">
-      <a class="active" href="{% url 'core:admin_panel' %}">Overview</a>
-      <a href="{% url 'core:school_officer_dashboard' %}">Schools</a>
-      <a href="{% url 'core:instructor_dashboard' %}">Instructors</a>
-      <a href="{% url 'core:verify' %}">Verification</a>
+      <a class="active" href="{% url 'accounts:admin_panel' %}">Overview</a>
+      <a href="{% url 'accounts:school_officer_dashboard' %}">Schools</a>
+      <a href="{% url 'accounts:instructor_dashboard' %}">Instructors</a>
+      <a href="{% url 'certificates:verify' %}">Verification</a>
       <a href="{% url 'core:home' %}">Sign out</a>
     </nav>
   </header>

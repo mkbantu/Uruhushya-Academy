@@ -14,7 +14,7 @@
 <body style="background:#f5f7fa;">
   <div class="page-shell-mobile" style="max-width:760px;">
     <header class="app-header">
-      <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back to dashboard">
+      <a class="back-link" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <p class="header-title mb-0">Identity Check-in</p>
@@ -39,7 +39,7 @@
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M20 21a8 8 0 0 0-16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
           </div>
         </div>
-        <a class="btn-ua btn-ua-primary" href="{% url 'core:liveness' %}">Start photo check</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'accounts:liveness' %}">Start photo check</a>
       </section>
 
       <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">

@@ -25,8 +25,8 @@
         </a>
 
         <nav class="ld-nav" aria-label="Primary navigation">
-          <a class="ld-login" href="{% url 'core:login' %}">Log in</a>
-          <a class="ld-register" href="{% url 'core:register' %}">Register</a>
+          <a class="ld-login" href="{% url 'accounts:login' %}">Log in</a>
+          <a class="ld-register" href="{% url 'accounts:register' %}">Register</a>
           <span class="ld-lang-button" aria-label="Rwanda">
             <img class="ld-flag" src=\"{% static 'images/rwanda-flag.png' %}\" alt="" width="24" height="16">
           </span>
@@ -47,8 +47,8 @@
               <h1 class="ld-hero-title" id="ld-hero-title">Required road-law training, designed for people with busy lives.</h1>
               <p class="ld-hero-copy-text">Uruhushya Academy helps learners in Rwanda complete the required road-law training from any device, at any hour, without replacing the official RNP theory test. Identity verification, approved lessons, and a verifiable certificate make learning and certification trustworthy.</p>
               <div class="ld-hero-actions">
-                <a class="ld-btn ld-btn-primary" href="{% url 'core:register' %}" id="startLearningBtn">Start learning &rarr;</a>
-                <a class="ld-btn ld-btn-outline" href="{% url 'core:verify' %}" id="verifyBtn">Verify a certificate</a>
+                <a class="ld-btn ld-btn-primary" href="{% url 'accounts:register' %}" id="startLearningBtn">Start learning &rarr;</a>
+                <a class="ld-btn ld-btn-outline" href="{% url 'certificates:verify' %}" id="verifyBtn">Verify a certificate</a>
               </div>
               <div class="ld-badges" aria-label="Course highlights">
                 <span class="ld-badge">Self-paced</span>
@@ -269,42 +269,22 @@
               <p class="ld-partners-text">Uruhushya Academy works with key institutional partners to keep training legitimate, accountable, and aligned with national standards.</p>
             </div>
             <div class="ld-partner-row">
+              {% for partner in partners %}
               <article class="ld-partner-card">
-                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/shield.svg' %}\" alt="" width="24" height="24"></span>
+                <span class="ld-partner-badge">
+                  {% if partner.icon %}
+                  <img class="ld-partner-icon" src="{{ partner.icon.url }}" alt="" width="24" height="24">
+                  {% endif %}
+                </span>
                 <div class="ld-partner-copy">
-                  <p class="ld-partner-title">RNP (Rwanda National Police)</p>
-                  <p class="ld-partner-text">Official theory test authority. Certificates issued through our platform are accepted at all RNP test centres.</p>
+                  <p class="ld-partner-title">{{ partner.name }}</p>
+                  <p class="ld-partner-text">{{ partner.description }}</p>
                 </div>
               </article>
-              <article class="ld-partner-card">
-                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/award.svg' %}\" alt="" width="24" height="24"></span>
-                <div class="ld-partner-copy">
-                  <p class="ld-partner-title">ANPAER</p>
-                  <p class="ld-partner-text">National driving school licensing body. Our partner school holds full ANPAER accreditation.</p>
-                </div>
-              </article>
-              <article class="ld-partner-card">
-                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/database.svg' %}\" alt="" width="24" height="24"></span>
-                <div class="ld-partner-copy">
-                  <p class="ld-partner-title">Irembo</p>
-                  <p class="ld-partner-text">Rwanda&rsquo;s e-government platform. Identity verification and digital services integration.</p>
-                </div>
-              </article>
-              <article class="ld-partner-card">
-                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/graduation-cap.svg' %}\" alt="" width="24" height="24"></span>
-                <div class="ld-partner-copy">
-                  <p class="ld-partner-title">Partner Driving School</p>
-                  <p class="ld-partner-text">Licensed ANPAER-accredited school. All certificates are issued under their official licence.</p>
-                </div>
-              </article>
-              <article class="ld-partner-card">
-                <span class="ld-partner-badge"><img class="ld-partner-icon" src=\"{% static 'figma/book-open.svg' %}\" alt="" width="24" height="24"></span>
-                <div class="ld-partner-copy">
-                  <p class="ld-partner-title">University of Rwanda</p>
-                  <p class="ld-partner-text">Academic partner. Platform developed in collaboration with the College of Science and Technology.</p>
-                </div>
-              </article>
-            </div>
+              {% empty %}
+              <p class="ld-partners-text">No partners have been added yet.</p>
+              {% endfor %}
+            </div>            </div>
           </section>
 
           <!-- Closing CTA -->
@@ -314,8 +294,8 @@
               <p class="ld-cta-text">Register now and begin the required training in a self-paced format that fits your schedule.</p>
             </div>
             <div class="ld-cta-actions">
-              <a class="ld-btn ld-btn-white" href="{% url 'core:register' %}">Start learning &rarr;</a>
-              <a class="ld-btn ld-btn-navy-outline" href="{% url 'core:verify' %}">Verify a certificate</a>
+              <a class="ld-btn ld-btn-white" href="{% url 'accounts:register' %}">Start learning &rarr;</a>
+              <a class="ld-btn ld-btn-navy-outline" href="{% url 'certificates:verify' %}">Verify a certificate</a>
             </div>
           </section>
 

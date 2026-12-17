@@ -14,7 +14,7 @@
 <body style="background:#f5f7fa;">
   <div class="page-shell-mobile" style="max-width:760px;">
     <header class="app-header">
-      <a class="back-link" href="{% url 'core:dashboard' %}" aria-label="Back to dashboard">
+      <a class="back-link" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <p class="header-title mb-0">Quiz Summary</p>
@@ -47,8 +47,8 @@
       </section>
 
       <div class="d-flex gap-3 flex-column">
-        <a class="btn-ua btn-ua-primary" href="{% url 'core:lesson' %}">Next lesson <span aria-hidden="true" class="ms-1">&rarr;</span></a>
-        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'core:review' %}">Review mistakes</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">Next lesson <span aria-hidden="true" class="ms-1">&rarr;</span></a>
+        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:review' %}">Review mistakes</a>
       </div>
     </main>
   </div>

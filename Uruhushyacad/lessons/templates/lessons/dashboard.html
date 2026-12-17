@@ -64,10 +64,10 @@
       <section>
         <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
           <h2 class="section-title">Your lessons</h2>
-          <a class="link-muted" href="{% url 'core:review' %}">Daily review</a>
+          <a class="link-muted" href="{% url 'lessons:review' %}">Daily review</a>
         </div>
         <div class="lesson-list">
-          <a class="lesson-item" href="{% url 'core:lesson' %}">
+          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
             <div class="lesson-num done" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -78,7 +78,7 @@
             <span class="badge-status done">Done</span>
           </a>
 
-          <a class="lesson-item" href="{% url 'core:lesson' %}">
+          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
             <div class="lesson-num done" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -89,7 +89,7 @@
             <span class="badge-status done">Done</span>
           </a>
 
-          <a class="lesson-item" href="{% url 'core:lesson' %}">
+          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
             <div class="lesson-num">3</div>
             <div class="lesson-meta">
               <p class="lesson-title">3. Right of Way Rules</p>
@@ -98,7 +98,7 @@
             <span class="badge-status pending">Continue</span>
           </a>
 
-          <a class="lesson-item" href="{% url 'core:lesson' %}">
+          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
             <div class="lesson-num">4</div>
             <div class="lesson-meta">
               <p class="lesson-title">4. Speed Limits &amp; Penalties</p>
@@ -107,7 +107,7 @@
             <span class="badge-status locked">Locked</span>
           </a>
 
-          <a class="lesson-item" href="{% url 'core:lesson' %}">
+          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
             <div class="lesson-num">5</div>
             <div class="lesson-meta">
               <p class="lesson-title">5. Safe Driving Practices</p>
@@ -121,7 +121,7 @@
       <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">
         <h2 class="card-title" style="font-size:18px;">Next step</h2>
         <p class="card-desc mb-0">Finish "Right of Way Rules" and pass its quiz to unlock the next lesson.</p>
-        <a class="btn-ua btn-ua-primary" href="{% url 'core:lesson' %}">Continue lesson</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">Continue lesson</a>
       </section>
     </main>
   </div>

@@ -14,7 +14,7 @@
 <body style="background:#f5f7fa;">
   <div class="page-shell-mobile" style="max-width:760px;">
     <header class="app-header">
-      <a class="back-link" href="{% url 'core:lesson' %}" aria-label="Back to lesson">
+      <a class="back-link" href="{% url 'lessons:lesson' %}" aria-label="Back to lesson">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div style="min-width:0; flex:1;">
@@ -60,8 +60,8 @@
       </section>
 
       <div class="d-flex gap-3 flex-column flex-sm-row">
-        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'core:lesson' %}">Back</a>
-        <a class="btn-ua btn-ua-primary" href="{% url 'core:quiz_results' %}">Next question</a>
+        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:lesson' %}">Back</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz_results' %}">Next question</a>
       </div>
 
       <p class="footer-note">You need 70% or higher to pass this lesson quiz.</p>

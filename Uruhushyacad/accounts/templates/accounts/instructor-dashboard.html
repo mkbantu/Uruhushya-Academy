@@ -40,10 +40,10 @@
         <p class="sub">Academy Platform</p>
       </div>
       <nav class="side-nav" aria-label="Instructor navigation">
-        <a class="active" href="{% url 'core:instructor_dashboard' %}">Dashboard</a>
+        <a class="active" href="{% url 'accounts:instructor_dashboard' %}">Dashboard</a>
         <a href="#">Lessons</a>
         <a href="#">Question Bank</a>
-        <a href="{% url 'core:checkin' %}">Check-ins</a>
+        <a href="{% url 'checkins:checkin' %}">Check-ins</a>
         <a href="#">Learners</a>
         <a href="#">My Qualifications</a>
       </nav>
@@ -84,8 +84,8 @@
                 <table class="table-clean">
                   <thead><tr><th>Learner Name</th><th>Scheduled Time</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
                   <tbody>
-                    <tr><td class="fw-semibold">Alain Mugisha</td><td>Today, 10:15 AM</td><td>Photo</td><td><span class="badge-status pending">Pending</span></td><td><a class="text-link" href="{% url 'core:checkin' %}">Start Check-in</a></td></tr>
-                    <tr><td class="fw-semibold">Divine Umutoni</td><td>Today, 11:30 AM</td><td>Call</td><td><span class="badge-status pending">Pending</span></td><td><a class="text-link" href="{% url 'core:checkin' %}">Start Check-in</a></td></tr>
+                    <tr><td class="fw-semibold">Alain Mugisha</td><td>Today, 10:15 AM</td><td>Photo</td><td><span class="badge-status pending">Pending</span></td><td><a class="text-link" href="{% url 'checkins:checkin' %}">Start Check-in</a></td></tr>
+                    <tr><td class="fw-semibold">Divine Umutoni</td><td>Today, 11:30 AM</td><td>Call</td><td><span class="badge-status pending">Pending</span></td><td><a class="text-link" href="{% url 'checkins:checkin' %}">Start Check-in</a></td></tr>
                     <tr><td class="fw-semibold">Olivier Kwizera</td><td>Yesterday, 03:00 PM</td><td>Photo</td><td><span class="badge-status done">Completed</span></td><td><span style="color:var(--ua-muted); font-size:12px;">No action required</span></td></tr>
                     <tr><td class="fw-semibold">Chantal Ineza</td><td>Yesterday, 09:15 AM</td><td>Call</td><td><span class="badge-status missed">Missed</span></td><td><span style="color:var(--ua-muted); font-size:12px;">No action required</span></td></tr>
                   </tbody>
