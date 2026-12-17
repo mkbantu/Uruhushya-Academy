@@ -1,0 +1,296 @@
+/* Uruhushya Academy registration page — translated from Figma
+   "D2 - Registration (desktop)" (node 75:240 on canvas 4:13).
+   Scoped to the .rg-* classes so the other prototype pages keep their styles. */
+
+:root {
+  --rg-navy: #1a2b6d;
+  --rg-ink: #0f1b2d;
+  --rg-muted: #6b7a85;
+  --rg-line: #c8ddd5;
+  --rg-green: #0e7347;
+  --rg-green-dark: #0b5f3b;
+  --rg-gold: #f2c200;
+  --rg-mint: #a8d9bf;
+  --rg-red: #d14343;
+}
+
+.rg-body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--rg-ink);
+}
+
+.rg-page {
+  min-height: 100vh;
+  background-color: #eef2f8;
+  background-image: url("figma/registration-bg.png");
+  background-size: 45.5px 222.5px;
+  background-position: top left;
+  background-repeat: repeat;
+}
+
+.rg-header {
+  background: var(--rg-navy);
+}
+
+.rg-header-main {
+  height: 64px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.rg-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.rg-brand {
+  margin: 0;
+  color: var(--rg-mint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rg-title-header {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rg-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.rg-nav-link {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rg-nav-link:hover,
+.rg-nav-link:focus-visible {
+  color: var(--rg-mint);
+  text-decoration: underline;
+}
+
+.rg-nav-link-active {
+  color: var(--rg-mint);
+}
+
+.rg-checkered {
+  height: 16px;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rg-gold) 0 32px,
+    var(--rg-navy) 32px 64px
+  );
+}
+
+.rg-content {
+  min-height: calc(100vh - 80px);
+  padding: 64px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rg-card {
+  width: 500px;
+  max-width: 100%;
+  padding: 32px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--rg-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rg-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-intro h1 {
+  margin: 0;
+  color: var(--rg-ink);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.rg-intro p {
+  margin: 0;
+  color: var(--rg-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.rg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rg-label-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.rg-label {
+  color: var(--rg-ink);
+  font-weight: 700;
+}
+
+.rg-required {
+  color: var(--rg-red);
+  font-weight: 400;
+}
+
+.rg-input-wrap {
+  height: 48px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--rg-line);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.rg-input-wrap:focus-within {
+  border-color: var(--rg-green);
+  box-shadow: 0 0 0 3px rgba(14, 115, 71, 0.1);
+}
+
+.rg-input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rg-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.rg-input::placeholder {
+  color: var(--rg-muted);
+  opacity: 1;
+}
+
+.rg-error {
+  margin: 0;
+  color: var(--rg-red);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.rg-terms-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rg-ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rg-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 2px solid var(--rg-green);
+  border-radius: 4px;
+  accent-color: var(--rg-green);
+}
+
+.rg-submit {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--rg-green);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rg-submit:hover,
+.rg-submit:focus-visible {
+  background: var(--rg-green-dark);
+}
+
+.rg-login-row {
+  margin: 0;
+  text-align: center;
+  color: var(--rg-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rg-login-link {
+  color: var(--rg-green);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rg-login-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .rg-header-main {
+    padding: 0 20px;
+  }
+
+  .rg-nav {
+    gap: 14px;
+  }
+
+  .rg-nav-link {
+    font-size: 12px;
+  }
+
+  .rg-content {
+    padding: 32px 16px;
+  }
+
+  .rg-card {
+    padding: 24px;
+  }
+}

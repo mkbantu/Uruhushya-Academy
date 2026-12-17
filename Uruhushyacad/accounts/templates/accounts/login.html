@@ -37,10 +37,14 @@
             <p class="auth-subtitle mt-2">Enter your details to resume learning.</p>
           </div>
 
-          <form class="form-stack" action="dashboard.html" method="get">
+          <form class="form-stack" action="{% url 'accounts:login' %}" method="post">
+            {% csrf_token %}
+            {% if error %}
+            <p class="field-hint" style="color:#b3261e;">{{ error }}</p>
+            {% endif %}
             <div class="field-card">
-              <label class="field-label" for="email">Email Address</label>
-              <input class="field-input" id="email" name="email" type="email" placeholder="name@domain.com" autocomplete="email">
+              <label class="field-label" for="identifier">Phone number or email</label>
+              <input class="field-input" id="identifier" name="identifier" type="text" placeholder="07X XXX XXXX or name@domain.com" autocomplete="username" value="{{ identifier|default:'' }}">
             </div>
 
             <div class="field-card">

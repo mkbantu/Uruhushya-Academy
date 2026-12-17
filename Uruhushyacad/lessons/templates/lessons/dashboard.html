@@ -27,6 +27,31 @@
     </header>
 
     <main class="content-pad">
+      {% if account and not account.is_phone_verified or account and not account.is_identity_verified %}
+      <section class="progress-card" style="border:1px solid #f0d9a8; background:#fffaf0;">
+        <h2 class="card-title" style="font-size:18px;">Verify your account</h2>
+        <p class="page-subtitle mb-3">Complete these steps to activate your account before continuing.</p>
+        <div class="lesson-list">
+          <a class="lesson-item" href="{% url 'accounts:sms_verification' %}">
+            <div class="lesson-num {% if account.is_phone_verified %}done{% endif %}" aria-hidden="true">{% if account.is_phone_verified %}✓{% else %}1{% endif %}</div>
+            <div class="lesson-meta">
+              <p class="lesson-title">SMS verification</p>
+              <p class="lesson-sub">{% if account.is_phone_verified %}Verified{% else %}Confirm your phone number{% endif %}</p>
+            </div>
+            <span class="badge-status {% if account.is_phone_verified %}done{% else %}pending{% endif %}">{% if account.is_phone_verified %}Done{% else %}Verify{% endif %}</span>
+          </a>
+          <a class="lesson-item" href="{% url 'accounts:liveness' %}">
+            <div class="lesson-num {% if account.is_identity_verified %}done{% endif %}" aria-hidden="true">{% if account.is_identity_verified %}✓{% else %}2{% endif %}</div>
+            <div class="lesson-meta">
+              <p class="lesson-title">Liveness check</p>
+              <p class="lesson-sub">{% if account.is_identity_verified %}Verified{% else %}Take a live photo to confirm your identity{% endif %}</p>
+            </div>
+            <span class="badge-status {% if account.is_identity_verified %}done{% else %}pending{% endif %}">{% if account.is_identity_verified %}Done{% else %}Start{% endif %}</span>
+          </a>
+        </div>
+      </section>
+      {% endif %}
+
       <section class="stat-grid">
         <div class="stat-card">
           <p class="stat-label">Course progress</p>
