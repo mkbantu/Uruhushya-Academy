@@ -4,204 +4,200 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Lesson 9 - Traffic signs | Uruhushya Academy road-law training.">
-  <title>Lesson 9 - Traffic signs | Uruhushya Academy</title>
+  <meta name="description" content="Lesson - Uruhushya Academy road-law training.">
+  <title>{% if content %}{{ content.title }}{% else %}Lesson{% endif %} | Uruhushya Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'lesson.css' %}">
 </head>
 <body class="ls-body">
-  <div class="ls-page" data-ls-page>
+{% if content %}
+  <div class="ls-page" data-ls-page
+       data-ls-success-note="{{ content.checkpoint_success_note }}"
+       data-ls-error-note="{{ content.checkpoint_error_note }}"
+       data-ls-locked-label="{{ content.locked_label }}"
+       data-ls-unlocked-label="{{ content.unlocked_label }}"
+       data-ls-completed-status="{{ content.checkpoint_completed_status }}"
+       data-ls-progress-done="{{ progress_done }}"
+       data-ls-progress-total="{{ progress_total }}"
+       data-ls-next-locked-label="{{ content.next_locked_label }}"
+       data-ls-next-locked-note="{{ content.next_locked_note }}"
+       data-ls-next-unlocked-label="{{ content.next_unlocked_label }}"
+       data-ls-next-unlocked-note="{{ content.next_unlocked_note }}">
     <header class="ls-header">
       <a class="ls-brand" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
         <img class="ls-logo" src="{% static 'figma/lesson-logo.svg' %}" alt="">
-        <p class="ls-header-title">Lesson 9 - Traffic signs</p>
+        <p class="ls-header-title">{{ content.title }}</p>
       </a>
     </header>
 
     <main class="ls-content">
       <div class="ls-lesson-column">
         <section class="ls-card ls-intro-card">
-          <p class="ls-intro-text">Traffic signs in Rwanda follow the Geneva Convention: shapes and colours tell you the rule before you read the text.</p>
+          {% for section in sections.intro %}
+          <p class="ls-intro-text">{{ section.body }}</p>
+          {% endfor %}
         </section>
 
         <section class="ls-card">
+          {% for section in sections.track %}
           <div class="ls-row-between">
             <div class="ls-copy ls-copy-wide">
-              <h2 class="ls-title">Stay on track</h2>
-              <p class="ls-desc">Finish the reading, complete the checkpoint, and keep your study session active to unlock the next lesson.</p>
+              <h2 class="ls-title">{{ section.label }}</h2>
+              <p class="ls-desc">{{ section.body }}</p>
             </div>
             <div class="ls-pill">
               <span class="ls-pill-icon"><img src="{% static 'figma/lesson-clock.svg' %}" alt=""></span>
-              <span>12:45</span>
+              <span>{{ content.study_timer }}</span>
             </div>
           </div>
+          {% endfor %}
 
           <div class="ls-progression">
             <div class="ls-progression-header">
-              <p class="ls-progression-title">Lesson progression</p>
-              <p class="ls-progression-count" data-ls-count>2 of 4 complete</p>
+              <p class="ls-progression-title">
+                {% for section in sections.progression %}{{ section.label }}{% endfor %}
+              </p>
+              <p class="ls-progression-count" data-ls-count>{{ progress_done }} of {{ progress_total }} complete</p>
             </div>
             <div class="ls-steps">
+              {% for step in progress_steps %}
               <div class="ls-step">
-                <span class="ls-step-icon"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+                {% if step.is_complete %}
+                <span class="ls-step-icon"><img src="{% static step.icon %}" alt=""></span>
+                {% elif step.variant == "locked" %}
+                <span class="ls-step-icon ls-step-icon-locked">{{ step.marker }}</span>
+                {% else %}
+                <span class="ls-step-icon ls-step-icon-pending" data-ls-step-pending><img src="{% static step.icon %}" alt=""></span>
+                <span class="ls-step-icon ls-step-icon-done" data-ls-step-done><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+                {% endif %}
                 <div class="ls-step-copy">
-                  <p class="ls-step-title">Read the introduction</p>
-                  <p class="ls-step-status">Completed</p>
+                  <p class="ls-step-title">{{ step.label }}</p>
+                  <p class="ls-step-status"{% if not step.is_complete and not step.variant %} data-ls-status{% endif %}>{{ step.status }}</p>
                 </div>
               </div>
-              <div class="ls-step">
-                <span class="ls-step-icon"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
-                <div class="ls-step-copy">
-                  <p class="ls-step-title">Review the three sign families</p>
-                  <p class="ls-step-status">Completed</p>
-                </div>
-              </div>
-              <div class="ls-step">
-                <span class="ls-step-icon ls-step-icon-pending"><img src="{% static 'figma/lesson-step3.svg' %}" alt=""></span>
-                <span class="ls-step-icon ls-step-icon-done"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
-                <div class="ls-step-copy">
-                  <p class="ls-step-title">Complete the knowledge checkpoint</p>
-                  <p class="ls-step-status" data-ls-status>Required before Next</p>
-                </div>
-              </div>
-              <div class="ls-step">
-                <span class="ls-step-icon ls-step-icon-locked">4</span>
-                <div class="ls-step-copy">
-                  <p class="ls-step-title">Unlock Next lesson</p>
-                  <p class="ls-step-status">Locked until checkpoint is complete</p>
-                </div>
-              </div>
+              {% endfor %}
             </div>
           </div>
         </section>
 
         <section class="ls-card">
+          {% for section in sections.checkpoint %}
           <div class="ls-row-between">
             <div class="ls-copy ls-copy-wide">
-              <h2 class="ls-title">Knowledge checkpoint</h2>
-              <p class="ls-desc">Choose the sign family that tells you what to do instead of warning you about a hazard.</p>
+              <h2 class="ls-title">{{ section.label }}</h2>
+              <p class="ls-desc">{{ section.body }}</p>
             </div>
             <div class="ls-pill">
               <span class="ls-pill-icon ls-pill-icon-lock"><img src="{% static 'figma/lesson-lock.svg' %}" alt=""></span>
               <span class="ls-pill-icon ls-pill-icon-check"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
-              <span data-ls-pill>Locked</span>
+              <span data-ls-pill>{{ content.locked_label }}</span>
             </div>
           </div>
+          {% endfor %}
 
           <div class="ls-options">
+            {% for option in checkpoint_options %}
             <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="regulatory">
-              <span class="ls-option-icon"><img src="{% static 'figma/lesson-option-regulatory.svg' %}" alt=""></span>
+              <input type="radio" name="ls-checkpoint" value="{{ option.id }}"
+                     data-is-correct="{{ option.is_correct|yesno:'true,false' }}">
+              <span class="ls-option-icon{% if option.variant %} ls-option-icon-{{ option.variant }}{% endif %}">
+                {% if option.icon %}<img src="{% static option.icon %}" alt="">{% endif %}
+              </span>
               <span class="ls-option-copy">
-                <span class="ls-option-title">Regulatory</span>
-                <span class="ls-option-desc">Red circle with an order or rule.</span>
+                <span class="ls-option-title">{{ option.label }}</span>
+                <span class="ls-option-desc">{{ option.description }}</span>
               </span>
             </label>
-            <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="warning">
-              <span class="ls-option-icon ls-option-icon-warning"><img src="{% static 'figma/lesson-triangle.svg' %}" alt=""></span>
-              <span class="ls-option-copy">
-                <span class="ls-option-title">Warning</span>
-                <span class="ls-option-desc">Triangle that warns you about a hazard ahead.</span>
-              </span>
-            </label>
-            <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="informative">
-              <span class="ls-option-icon ls-option-icon-info"><img src="{% static 'figma/lesson-info-option.svg' %}" alt=""></span>
-              <span class="ls-option-copy">
-                <span class="ls-option-title">Informative</span>
-                <span class="ls-option-desc">Blue sign that gives directions, parking, or service information.</span>
-              </span>
-            </label>
+            {% endfor %}
           </div>
 
           <div class="ls-note">
             <span class="ls-note-icon"><img src="{% static 'figma/lesson-info-note.svg' %}" alt=""></span>
-            <p class="ls-note-text" data-ls-note>Choose the sign family that tells you what to do instead of warning you about a hazard.</p>
+            <p class="ls-note-text" data-ls-note>{{ content.checkpoint_hint }}</p>
           </div>
         </section>
 
         <section class="ls-card">
+          {% for section in sections.video %}
           <div class="ls-row-between">
             <div class="ls-copy ls-video-copy">
-              <h2 class="ls-title">Video: Understanding Mandatory Traffic Signs</h2>
-              <p class="ls-desc">Watch this explainer video to reinforce your understanding of mandatory sign recognition.</p>
+              <h2 class="ls-title">{{ section.label }}</h2>
+              <p class="ls-desc">{{ section.body }}</p>
             </div>
-            <div class="ls-pill"><span>6:15</span></div>
+            <div class="ls-pill"><span>{{ content.video_duration }}</span></div>
           </div>
+          {% endfor %}
           <div class="ls-video-thumbnail">
             <span class="ls-play-button"><img class="ls-play-icon" src="{% static 'figma/lesson-play.svg' %}" alt="Play video"></span>
           </div>
         </section>
 
         <section class="ls-sign-families">
-          <h2 class="ls-title">Three sign families</h2>
+          <h2 class="ls-title">{% for section in sections.sign_families %}{{ section.label }}{% endfor %}</h2>
+          {% for section in sections.sign_family %}
           <div class="ls-sign-card">
-            <span class="ls-sign-icon"><img src="{% static 'figma/lesson-regulatory.svg' %}" alt=""></span>
+            <span class="ls-sign-icon{% if section.variant %} ls-sign-icon-{{ section.variant }}{% endif %}">
+              {% if section.icon %}<img src="{% static section.icon %}" alt="">{% endif %}
+            </span>
             <div class="ls-sign-copy">
-              <p class="ls-sign-title">Regulatory</p>
-              <p class="ls-sign-desc">Red circle - order. e.g. Stop, no entry.</p>
+              <p class="ls-sign-title">{{ section.label }}</p>
+              <p class="ls-sign-desc">{{ section.body }}</p>
             </div>
           </div>
-          <div class="ls-sign-card">
-            <span class="ls-sign-icon ls-sign-icon-warning"><img src="{% static 'figma/lesson-triangle-large.svg' %}" alt=""></span>
-            <div class="ls-sign-copy">
-              <p class="ls-sign-title">Warning</p>
-              <p class="ls-sign-desc">Triangle - hazard ahead.</p>
-            </div>
-          </div>
-          <div class="ls-sign-card">
-            <span class="ls-sign-icon ls-sign-icon-info"><img src="{% static 'figma/lesson-info-large.svg' %}" alt=""></span>
-            <div class="ls-sign-copy">
-              <p class="ls-sign-title">Informative</p>
-              <p class="ls-sign-desc">Blue - direction, parking, service.</p>
-            </div>
-          </div>
+          {% endfor %}
         </section>
       </div>
 
       <aside class="ls-sidebar-column">
         <section class="ls-card">
-          <h2 class="ls-title">Speed limits</h2>
+          {% for section in sections.speed_limits %}
+          <h2 class="ls-title">{{ section.label }}</h2>
           <div class="ls-speed-signs">
-            <span class="ls-speed-circle ls-speed-circle-red">60</span>
-            <span class="ls-speed-circle ls-speed-circle-gray">100</span>
+            {% for speed in sections.speed_limit %}
+            <span class="ls-speed-circle{% if speed.variant %} ls-speed-circle-{{ speed.variant }}{% endif %}">{{ speed.label }}</span>
+            {% endfor %}
           </div>
-          <p class="ls-desc">Inside built-up areas: 40-60 km/h. Outside: up to 100 km/h on selected highways.</p>
+          <p class="ls-desc">{{ section.body }}</p>
+          {% endfor %}
         </section>
 
         <section class="ls-memory-tip">
-          <p class="ls-memory-title">Memory tip</p>
-          <p class="ls-memory-text">RED = obey. YELLOW = warn. BLUE = inform (legally advise).</p>
+          {% for section in sections.memory_tip %}
+          <p class="ls-memory-title">{{ section.label }}</p>
+          <p class="ls-memory-text">{{ section.body }}</p>
+          {% endfor %}
         </section>
 
         <section class="ls-card">
-          <h2 class="ls-title">Completion requirements</h2>
+          {% for section in sections.requirements %}
+          <h2 class="ls-title">{{ section.label }}</h2>
+          {% endfor %}
           <div class="ls-requirements">
+            {% for step in requirements %}
             <div class="ls-requirement">
-              <span class="ls-requirement-icon"><img src="{% static 'figma/lesson-check-small.svg' %}" alt=""></span>
-              <p class="ls-requirement-text">Read the introduction and sign families</p>
+              <span class="ls-requirement-icon{% if not step.is_complete %} ls-requirement-icon-empty{% endif %}">
+                {% if step.icon %}<img src="{% static step.icon %}" alt="">{% endif %}
+              </span>
+              <p class="ls-requirement-text">{{ step.label }}</p>
             </div>
-            <div class="ls-requirement">
-              <span class="ls-requirement-icon ls-requirement-icon-empty"><img src="{% static 'figma/lesson-unchecked.svg' %}" alt=""></span>
-              <p class="ls-requirement-text">Complete the knowledge checkpoint</p>
-            </div>
-            <div class="ls-requirement">
-              <span class="ls-requirement-icon ls-requirement-icon-empty"><img src="{% static 'figma/lesson-unchecked.svg' %}" alt=""></span>
-              <p class="ls-requirement-text">Keep your study timer active</p>
-            </div>
+            {% endfor %}
           </div>
         </section>
 
         <section class="ls-card ls-complete-card">
-          <a class="ls-next-button" data-ls-next data-ls-next-url="{% url 'assessment:quiz' %}" aria-disabled="true">Next lesson locked</a>
-          <p class="ls-next-note" data-ls-next-note>Finish the reading and complete the checkpoint to unlock the next lesson.</p>
+          <a class="ls-next-button" data-ls-next data-ls-next-url="{% url 'assessment:quiz' %}" aria-disabled="true">{{ content.next_locked_label }}</a>
+          <p class="ls-next-note" data-ls-next-note>{{ content.next_locked_note }}</p>
         </section>
       </aside>
     </main>
   </div>
   <script src="{% static 'js/lesson.js' %}"></script>
+{% else %}
+  <main class="ls-content">
+    <section class="ls-card"><p class="ls-intro-text">No lesson content has been published yet.</p></section>
+  </main>
+{% endif %}
 </body>
 </html>

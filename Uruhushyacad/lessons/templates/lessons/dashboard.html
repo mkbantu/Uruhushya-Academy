@@ -18,11 +18,11 @@
         <div class="d-flex align-items-center gap-3">
           <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
           <div>
-            <p class="welcome-name">Welcome back, Mohammed</p>
+            <p class="welcome-name">Welcome back, {% firstof request.user.first_name request.user.username "learner" %}</p>
             <p class="welcome-meta">Continue your road-law training</p>
           </div>
         </div>
-        <a class="avatar-sm text-decoration-none" href="{% url 'core:home' %}" title="Home">M</a>
+        <a class="avatar-sm text-decoration-none" href="{% url 'core:home' %}" title="Home">{% firstof request.user.first_name|slice:":1" request.user.username|slice:":1" "U" %}</a>
       </div>
     </header>
 
@@ -55,34 +55,34 @@
       <section class="stat-grid">
         <div class="stat-card">
           <p class="stat-label">Course progress</p>
-          <p class="stat-value">62%</p>
+          <p class="stat-value">{{ progress_percent }}%</p>
           <p class="stat-note">On track</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label">Lessons completed</p>
-          <p class="stat-value">8/13</p>
-          <p class="stat-note" style="color:var(--ua-muted);">5 remaining</p>
+          <p class="stat-label">Steps complete</p>
+          <p class="stat-value">{{ progress_done }}/{{ progress_total }}</p>
+          <p class="stat-note" style="color:var(--ua-muted);">Lesson progression</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label">Quiz average</p>
-          <p class="stat-value">78%</p>
-          <p class="stat-note">Pass mark: 70%</p>
+          <p class="stat-label">Quiz questions</p>
+          <p class="stat-value">{{ question_count }}</p>
+          <p class="stat-note">Pass mark: {{ content.pass_mark|default:70 }}%</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label">Certificate</p>
-          <p class="stat-value" style="font-size:18px; margin-top:6px;">Not ready</p>
-          <p class="stat-note" style="color:#8a6508;">Finish course</p>
+          <p class="stat-label">Study sections</p>
+          <p class="stat-value">{{ section_count }}</p>
+          <p class="stat-note" style="color:var(--ua-muted);">Across {{ contents|length }} book{{ contents|length|pluralize }}</p>
         </div>
       </section>
 
       <section class="progress-card">
         <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
           <h2 class="card-title" style="font-size:18px;">Overall progress</h2>
-          <span style="font-size:13px; font-weight:700; color:var(--ua-navy);">62%</span>
+          <span style="font-size:13px; font-weight:700; color:var(--ua-navy);">{{ progress_percent }}%</span>
         </div>
-        <p class="page-subtitle mb-3">Complete all lessons and pass the final assessment to receive your certificate.</p>
-        <div class="progress-track" role="progressbar" aria-label="Course progress" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="width:62%;"></div>
+        <p class="page-subtitle mb-3">Complete all lesson steps and pass the assessment to receive your certificate.</p>
+        <div class="progress-track" role="progressbar" aria-label="Course progress" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" style="width:{{ progress_percent }}%;"></div>
         </div>
       </section>
 
@@ -92,62 +92,30 @@
           <a class="link-muted" href="{% url 'lessons:review' %}">Daily review</a>
         </div>
         <div class="lesson-list">
+          {% for item in contents %}
           <a class="lesson-item" href="{% url 'lessons:lesson' %}">
-            <div class="lesson-num done" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="lesson-num{% if progress_done %} done{% endif %}" aria-hidden="true">
+              {% if progress_done %}✓{% else %}{{ item.position }}{% endif %}
             </div>
             <div class="lesson-meta">
-              <p class="lesson-title">1. Introduction to Road Safety</p>
-              <p class="lesson-sub">Completed · 10 min</p>
-            </div>
-            <span class="badge-status done">Done</span>
-          </a>
-
-          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
-            <div class="lesson-num done" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="lesson-meta">
-              <p class="lesson-title">2. Road Signs &amp; Markings</p>
-              <p class="lesson-sub">Completed · 15 min</p>
-            </div>
-            <span class="badge-status done">Done</span>
-          </a>
-
-          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
-            <div class="lesson-num">3</div>
-            <div class="lesson-meta">
-              <p class="lesson-title">3. Right of Way Rules</p>
-              <p class="lesson-sub">In progress · 12 min</p>
+              <p class="lesson-title">{{ forloop.counter }}. {{ item.title }}</p>
+              <p class="lesson-sub">{{ item.summary|truncatechars:70 }}</p>
             </div>
             <span class="badge-status pending">Continue</span>
           </a>
-
-          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
-            <div class="lesson-num">4</div>
-            <div class="lesson-meta">
-              <p class="lesson-title">4. Speed Limits &amp; Penalties</p>
-              <p class="lesson-sub">Locked until lesson 3 quiz</p>
-            </div>
-            <span class="badge-status locked">Locked</span>
-          </a>
-
-          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
-            <div class="lesson-num">5</div>
-            <div class="lesson-meta">
-              <p class="lesson-title">5. Safe Driving Practices</p>
-              <p class="lesson-sub">Locked</p>
-            </div>
-            <span class="badge-status locked">Locked</span>
-          </a>
+          {% empty %}
+          <p class="page-subtitle mb-0">No study content has been published yet.</p>
+          {% endfor %}
         </div>
       </section>
 
+      {% if content %}
       <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">
         <h2 class="card-title" style="font-size:18px;">Next step</h2>
-        <p class="card-desc mb-0">Finish "Right of Way Rules" and pass its quiz to unlock the next lesson.</p>
+        <p class="card-desc mb-0">Finish "{{ content.title }}" and pass its quiz to unlock the next lesson.</p>
         <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">Continue lesson</a>
       </section>
+      {% endif %}
     </main>
   </div>
 </body>

@@ -11,7 +11,18 @@
   <link rel="stylesheet" href="assets/lesson.css">
 </head>
 <body class="ls-body">
-  <div class="ls-page" data-ls-page>
+  <div class="ls-page" data-ls-page
+       data-ls-success-note="Correct - regulatory signs give an order you must obey."
+       data-ls-error-note="Not quite. Hint: red signs give orders you must obey."
+       data-ls-locked-label="Locked"
+       data-ls-unlocked-label="Unlocked"
+       data-ls-completed-status="Completed"
+       data-ls-progress-done="2"
+       data-ls-progress-total="4"
+       data-ls-next-locked-label="Next lesson locked"
+       data-ls-next-locked-note="Finish the reading and complete the checkpoint to unlock the next lesson."
+       data-ls-next-unlocked-label="Continue to lesson quiz"
+       data-ls-next-unlocked-note="Checkpoint complete. Continue to the lesson quiz.">
     <header class="ls-header">
       <a class="ls-brand" href="dashboard.html" aria-label="Back to dashboard">
         <img class="ls-logo" src="assets/figma/lesson-logo.svg" alt="">
@@ -91,7 +102,7 @@
 
           <div class="ls-options">
             <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="regulatory">
+              <input type="radio" name="ls-checkpoint" value="regulatory" data-is-correct="true">
               <span class="ls-option-icon"><img src="assets/figma/lesson-option-regulatory.svg" alt=""></span>
               <span class="ls-option-copy">
                 <span class="ls-option-title">Regulatory</span>
@@ -99,7 +110,7 @@
               </span>
             </label>
             <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="warning">
+              <input type="radio" name="ls-checkpoint" value="warning" data-is-correct="false">
               <span class="ls-option-icon ls-option-icon-warning"><img src="assets/figma/lesson-triangle.svg" alt=""></span>
               <span class="ls-option-copy">
                 <span class="ls-option-title">Warning</span>
@@ -107,7 +118,7 @@
               </span>
             </label>
             <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="informative">
+              <input type="radio" name="ls-checkpoint" value="informative" data-is-correct="false">
               <span class="ls-option-icon ls-option-icon-info"><img src="assets/figma/lesson-info-option.svg" alt=""></span>
               <span class="ls-option-copy">
                 <span class="ls-option-title">Informative</span>

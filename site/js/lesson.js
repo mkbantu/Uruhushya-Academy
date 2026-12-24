@@ -1,5 +1,5 @@
-/* Lesson checkpoint interaction: the correct answer unlocks the next lesson.
-   The default markup matches the Figma design; this only reacts to a choice. */
+/* Lesson checkpoint interaction. All copy comes from the rendered page,
+   which is populated from the database in the Django version. */
 (function () {
   var page = document.querySelector("[data-ls-page]");
   if (!page) {
@@ -14,20 +14,28 @@
   var note = page.querySelector("[data-ls-note]");
   var nextNote = page.querySelector("[data-ls-next-note]");
 
+  var initial = {
+    pill: pill && pill.textContent,
+    count: count && count.textContent,
+    status: status && status.textContent,
+    note: note && note.textContent,
+    nextNote: nextNote && nextNote.textContent,
+    next: next && next.textContent,
+  };
+
+  function value(name, fallback) {
+    return page.getAttribute(name) || fallback;
+  }
+
   function lock(message) {
     page.classList.remove("ls-page-complete");
-    if (pill) pill.textContent = "Locked";
-    if (count) count.textContent = "2 of 4 complete";
-    if (status) status.textContent = "Required before Next";
-    if (note) {
-      note.textContent = message ||
-        "Choose the sign family that tells you what to do instead of warning you about a hazard.";
-    }
-    if (nextNote) {
-      nextNote.textContent = "Finish the reading and complete the checkpoint to unlock the next lesson.";
-    }
+    if (pill) pill.textContent = initial.pill || value("data-ls-locked-label", "Locked");
+    if (count) count.textContent = initial.count || "";
+    if (status) status.textContent = initial.status || "";
+    if (note) note.textContent = message || initial.note || "";
+    if (nextNote) nextNote.textContent = initial.nextNote || "";
     if (next) {
-      next.textContent = "Next lesson locked";
+      next.textContent = initial.next || value("data-ls-next-locked-label", "Next lesson locked");
       next.removeAttribute("href");
       next.setAttribute("aria-disabled", "true");
       next.classList.remove("ls-next-button-enabled");
@@ -35,14 +43,17 @@
   }
 
   function unlock() {
+    var done = parseInt(value("data-ls-progress-done", "0"), 10) + 1;
+    var total = parseInt(value("data-ls-progress-total", "0"), 10);
+
     page.classList.add("ls-page-complete");
-    if (pill) pill.textContent = "Unlocked";
-    if (count) count.textContent = "3 of 4 complete";
-    if (status) status.textContent = "Completed";
-    if (note) note.textContent = "Correct - regulatory signs give an order you must obey.";
-    if (nextNote) nextNote.textContent = "Checkpoint complete. Continue to the lesson quiz.";
+    if (pill) pill.textContent = value("data-ls-unlocked-label", "Unlocked");
+    if (count && total) count.textContent = done + " of " + total + " complete";
+    if (status) status.textContent = value("data-ls-completed-status", "Completed");
+    if (note) note.textContent = value("data-ls-success-note", initial.note || "");
+    if (nextNote) nextNote.textContent = value("data-ls-next-unlocked-note", initial.nextNote || "");
     if (next) {
-      next.textContent = "Continue to lesson quiz";
+      next.textContent = value("data-ls-next-unlocked-label", "Continue to lesson quiz");
       if (nextUrl) next.setAttribute("href", nextUrl);
       next.setAttribute("aria-disabled", "false");
       next.classList.add("ls-next-button-enabled");
@@ -55,10 +66,10 @@
       if (!input.checked) {
         return;
       }
-      if (input.value === "regulatory") {
+      if (input.getAttribute("data-is-correct") === "true") {
         unlock();
       } else {
-        lock("Not quite. Hint: red signs give orders you must obey.");
+        lock(value("data-ls-error-note", "Not quite. Try again."));
       }
     });
   });

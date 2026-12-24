@@ -18,53 +18,51 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div style="min-width:0; flex:1;">
-        <p class="eyebrow mb-0">Lesson 3 Quiz</p>
-        <p class="header-title mb-0" style="font-size:16px;">Right of Way Rules</p>
+        <p class="eyebrow mb-0">Lesson quiz</p>
+        <p class="header-title mb-0" style="font-size:16px;">{% if content %}{{ content.title }}{% else %}Quiz{% endif %}</p>
       </div>
-      <span class="badge-status pending">Question 2/5</span>
+      {% if questions %}<span class="badge-status pending">Question 1/{{ questions|length }}</span>{% endif %}
     </header>
 
     <main class="content-pad">
+      {% if questions %}
       <div>
         <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
           <span style="font-size:12px; font-weight:600; color:var(--ua-muted);">Quiz progress</span>
-          <span style="font-size:12px; font-weight:700; color:var(--ua-navy);">40%</span>
+          <span style="font-size:12px; font-weight:700; color:var(--ua-navy);">{% widthratio 1 questions|length 100 %}%</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="width:40%;"></div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuenow="{% widthratio 1 questions|length 100 %}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" style="width:{% widthratio 1 questions|length 100 %}%;"></div>
         </div>
       </div>
 
+      {% for question in questions %}
       <section class="card-ua" style="display:flex; flex-direction:column; gap:16px;">
         <p class="eyebrow mb-0">Choose one answer</p>
-        <h1 class="page-title-sm">At an uncontrolled intersection, who has the right of way?</h1>
+        <h1 class="page-title-sm">{{ question.prompt }}</h1>
 
         <div class="d-flex flex-column gap-2">
+          {% for option in question.options.all %}
           <label class="quiz-option">
-            <input type="radio" name="q2" value="a">
-            <span class="opt-label">The vehicle approaching from the left.</span>
+            <input type="radio" name="q{{ question.id }}" value="{{ option.id }}" data-is-correct="{{ option.is_correct|yesno:'true,false' }}">
+            <span class="opt-label">{{ option.label }}</span>
           </label>
-          <label class="quiz-option">
-            <input type="radio" name="q2" value="b" checked>
-            <span class="opt-label">The vehicle approaching from the right.</span>
-          </label>
-          <label class="quiz-option">
-            <input type="radio" name="q2" value="c">
-            <span class="opt-label">The larger vehicle.</span>
-          </label>
-          <label class="quiz-option">
-            <input type="radio" name="q2" value="d">
-            <span class="opt-label">The vehicle moving faster.</span>
-          </label>
+          {% endfor %}
         </div>
       </section>
+      {% endfor %}
 
       <div class="d-flex gap-3 flex-column flex-sm-row">
         <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:lesson' %}">Back</a>
-        <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz_results' %}">Next question</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz_results' %}">Submit answers</a>
       </div>
 
-      <p class="footer-note">You need 70% or higher to pass this lesson quiz.</p>
+      <p class="footer-note">You need {{ content.pass_mark }}% or higher to pass this lesson quiz.</p>
+      {% else %}
+      <section class="card-ua">
+        <p class="page-subtitle mb-0">No quiz questions have been published yet.</p>
+      </section>
+      {% endif %}
     </main>
   </div>
 </body>

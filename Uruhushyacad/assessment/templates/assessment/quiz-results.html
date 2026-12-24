@@ -17,7 +17,7 @@
       <a class="back-link" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <p class="header-title mb-0">Quiz Summary</p>
+      <p class="header-title mb-0">{% if content %}{{ content.title }} quiz{% else %}Quiz Summary{% endif %}</p>
     </header>
 
     <main class="content-pad">
@@ -31,7 +31,7 @@
       </section>
 
       <div class="callout" style="border-left-color:#f0b429; background:#fffaf0; color:#6a560f;">
-        <strong>Review:</strong> 3 questions were added to your review queue.
+        <strong>Review:</strong> You need {{ pass_mark }}% or higher to pass. Review your mistakes before continuing.
       </div>
 
       <section class="card-ua">
