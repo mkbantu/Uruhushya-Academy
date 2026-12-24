@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-{% load static %}
-<html lang="en">
+{% load static content_i18n %}
+<html lang="{{ content_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Uruhushya Academy helps learners in Rwanda complete required road-law training from any device, with verified identity, approved lessons and a verifiable certificate.">
-  <title>Uruhushya Academy — Required road-law training in Rwanda</title>
+  <meta name="description" content="{% if content %}{% t content 'summary' content_lang %}{% else %}Uruhushya Academy helps learners in Rwanda complete required road-law training from any device, with verified identity, approved lessons and a verifiable certificate.{% endif %}">
+  <title>Uruhushya Academy{% if content %} — {% t content 'title' content_lang %}{% endif %}</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +27,15 @@
         <nav class="ld-nav" aria-label="Primary navigation">
           <a class="ld-login" href="{% url 'accounts:login' %}">Log in</a>
           <a class="ld-register" href="{% url 'accounts:register' %}">Register</a>
-          <span class="ld-lang-button" aria-label="Rwanda">
-            <img class="ld-flag" src=\"{% static 'images/rwanda-flag.png' %}\" alt="" width="24" height="16">
-          </span>
+          <div class="ld-lang-switcher" role="group" aria-label="Content language">
+            <img class="ld-flag" src="{% static 'images/rwanda-flag.png' %}" alt="" width="24" height="16">
+            {% for code, label in content_languages %}
+            <a href="?lang={{ code }}"
+               class="ld-lang-link{% if content_lang == code %} is-active{% endif %}"
+               {% if content_lang == code %}aria-current="true"{% endif %}
+               title="{{ label }}">{{ code|upper }}</a>
+            {% endfor %}
+          </div>
         </nav>
 
         <div class="ld-checkered" aria-hidden="true"></div>
@@ -284,7 +290,7 @@
               {% empty %}
               <p class="ld-partners-text">No partners have been added yet.</p>
               {% endfor %}
-            </div>            </div>
+            </div>
           </section>
 
           <!-- Closing CTA -->

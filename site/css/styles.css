@@ -29,7 +29,7 @@ body {
 
 .page-bg {
   min-height: 100vh;
-  background-image: url('../assets/images/hero-bg.png');
+  background-image: url('../images/hero-bg.png');
   background-size: 45.5px 222.5px;
   background-position: top left;
   background-repeat: repeat;

@@ -139,24 +139,48 @@
   white-space: nowrap;
 }
 
-.ld-lang-button {
-  width: 40px;
+.ld-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   height: 40px;
-  flex: 0 0 40px;
+  padding: 0 8px;
   border: 1px solid #ffffff66;
   border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
+  background: #ffffff14;
 }
 
 .ld-flag {
   display: block;
   width: 24px;
   height: 16px;
+  margin-right: 4px;
   border-radius: 2px;
   object-fit: cover;
+}
+
+.ld-lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 13px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.ld-lang-link:hover {
+  background: #ffffff26;
+}
+
+.ld-lang-link.is-active {
+  background: var(--ld-white);
+  color: var(--ld-navy);
 }
 
 /* Decorative checkered strip from the Figma canvas (35 × 32px cells). */
@@ -756,11 +780,14 @@
     height: 36px;
   }
 
-  .ld-lang-button {
-    width: 36px;
+  .ld-lang-switcher {
     height: 36px;
-    flex-basis: 36px;
-    border-radius: 18px;
+    padding: 0 6px;
+    gap: 2px;
+  }
+
+  .ld-flag {
+    display: none;
   }
 
   .ld-content {
