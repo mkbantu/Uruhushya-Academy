@@ -195,7 +195,12 @@ def seed(apps, schema_editor):
         slug="traffic-signs", defaults=CONTENT_DEFAULTS
     )
 
-    source = settings.BASE_DIR.parent / "docs" / "official-gazette-road-traffic-law-2015.pdf"
+    source = (
+        settings.BASE_DIR.parent
+        / "docs"
+        / "gazette"
+        / "official-gazette-road-traffic-law-2015.pdf"
+    )
     if source.exists():
         name = "academic-content/" + source.name
         if not default_storage.exists(name):

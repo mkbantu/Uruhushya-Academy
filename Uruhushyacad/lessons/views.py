@@ -6,6 +6,23 @@ from assessment.models import QuizQuestion
 from .models import AcademicContent, CheckpointOption, ContentSection, LessonStep
 
 
+GAZETTE_KINDS = {"order", "toc", "preamble", "article", "closing", "annex"}
+
+
+def gazette_groups(sections):
+    """Group imported gazette blocks by order number for the reading panel."""
+    groups = {}
+    for section in sections:
+        if section.kind not in GAZETTE_KINDS:
+            continue
+        ref = (section.order_ref or "other").split()[0]
+        group = groups.setdefault(ref, {"ref": ref, "heading": None, "sections": []})
+        if section.kind == "order" and group["heading"] is None:
+            group["heading"] = section
+        group["sections"].append(section)
+    return list(groups.values())
+
+
 def published_contents():
     return AcademicContent.objects.filter(is_published=True).prefetch_related(
         Prefetch(
@@ -76,14 +93,24 @@ def lesson(request):
             ),
             "progress_total": len(progress_steps),
             "progress_done": sum(1 for step in progress_steps if step.is_complete),
+            "gazette_groups": (
+                gazette_groups(list(content.sections.all())) if content else []
+            ),
         },
     )
 
 
 def review(request):
     contents = list(published_contents())
+    content = contents[0] if contents else None
+    questions = []
+    if content:
+        questions = list(
+            QuizQuestion.objects.filter(content=content, is_published=True)
+            .prefetch_related("options")
+        )
     return render(
         request,
         "lessons/review.html",
-        {"contents": contents, "content": contents[0] if contents else None},
+        {"contents": contents, "content": content, "questions": questions},
     )

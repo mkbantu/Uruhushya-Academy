@@ -1,16 +1,27 @@
 from django.db import models
 
+LANGUAGES = [
+    ("en", "English"),
+    ("rw", "Kinyarwanda"),
+    ("fr", "Français"),
+]
+
 
 class AcademicContent(models.Model):
     """One book of study material.
 
     The official gazette is stored as a single record: its orders, articles and
-    quizzes are sections/options attached to that one record.
+    quizzes are sections/options attached to that one record. Every text field
+    has a Kinyarwanda (_rw) and French (_fr) version alongside English.
     """
 
     title = models.CharField(max_length=255)
+    title_rw = models.CharField(max_length=255, blank=True)
+    title_fr = models.CharField(max_length=255, blank=True)
     slug = models.SlugField(max_length=255, unique=True)
     summary = models.TextField(blank=True)
+    summary_rw = models.TextField(blank=True)
+    summary_fr = models.TextField(blank=True)
     source_file = models.FileField(upload_to="academic-content/", blank=True)
     source_reference = models.CharField(max_length=255, blank=True)
     published_on = models.DateField(null=True, blank=True)
@@ -24,22 +35,50 @@ class AcademicContent(models.Model):
     study_timer = models.CharField(max_length=20, blank=True, default="12:45")
     video_duration = models.CharField(max_length=20, blank=True, default="6:15")
     pass_mark = models.PositiveIntegerField(default=70)
+    progress_count_of = models.CharField(max_length=20, blank=True, default="of")
+    progress_count_of_rw = models.CharField(max_length=20, blank=True)
+    progress_count_of_fr = models.CharField(max_length=20, blank=True)
+    progress_count_complete = models.CharField(
+        max_length=30, blank=True, default="complete"
+    )
+    progress_count_complete_rw = models.CharField(max_length=30, blank=True)
+    progress_count_complete_fr = models.CharField(max_length=30, blank=True)
     checkpoint_hint = models.TextField(blank=True)
+    checkpoint_hint_rw = models.TextField(blank=True)
+    checkpoint_hint_fr = models.TextField(blank=True)
     checkpoint_success_note = models.TextField(blank=True)
+    checkpoint_success_note_rw = models.TextField(blank=True)
+    checkpoint_success_note_fr = models.TextField(blank=True)
     checkpoint_error_note = models.TextField(blank=True)
+    checkpoint_error_note_rw = models.TextField(blank=True)
+    checkpoint_error_note_fr = models.TextField(blank=True)
     locked_label = models.CharField(max_length=50, blank=True, default="Locked")
+    locked_label_rw = models.CharField(max_length=50, blank=True)
+    locked_label_fr = models.CharField(max_length=50, blank=True)
     unlocked_label = models.CharField(max_length=50, blank=True, default="Unlocked")
+    unlocked_label_rw = models.CharField(max_length=50, blank=True)
+    unlocked_label_fr = models.CharField(max_length=50, blank=True)
     checkpoint_completed_status = models.CharField(
         max_length=80, blank=True, default="Completed"
     )
+    checkpoint_completed_status_rw = models.CharField(max_length=80, blank=True)
+    checkpoint_completed_status_fr = models.CharField(max_length=80, blank=True)
     next_locked_label = models.CharField(
         max_length=100, blank=True, default="Next lesson locked"
     )
+    next_locked_label_rw = models.CharField(max_length=100, blank=True)
+    next_locked_label_fr = models.CharField(max_length=100, blank=True)
     next_locked_note = models.TextField(blank=True)
+    next_locked_note_rw = models.TextField(blank=True)
+    next_locked_note_fr = models.TextField(blank=True)
     next_unlocked_label = models.CharField(
         max_length=100, blank=True, default="Continue to lesson quiz"
     )
+    next_unlocked_label_rw = models.CharField(max_length=100, blank=True)
+    next_unlocked_label_fr = models.CharField(max_length=100, blank=True)
     next_unlocked_note = models.TextField(blank=True)
+    next_unlocked_note_rw = models.TextField(blank=True)
+    next_unlocked_note_fr = models.TextField(blank=True)
 
     class Meta:
         ordering = ["position", "id"]
@@ -63,6 +102,12 @@ class ContentSection(models.Model):
         ("speed_limit", "Speed limit circle"),
         ("memory_tip", "Memory tip"),
         ("requirements", "Completion requirements"),
+        ("toc", "Table of contents"),
+        ("order", "Legal order heading"),
+        ("preamble", "Legal basis / preamble"),
+        ("article", "Article"),
+        ("closing", "Closing and signatures"),
+        ("annex", "Annex"),
         ("generic", "Generic section"),
     ]
 
@@ -70,8 +115,13 @@ class ContentSection(models.Model):
         AcademicContent, on_delete=models.CASCADE, related_name="sections"
     )
     kind = models.CharField(max_length=20, choices=KIND_CHOICES, default="generic")
+    order_ref = models.CharField(max_length=30, blank=True)
     label = models.CharField(max_length=255, blank=True)
+    label_rw = models.CharField(max_length=255, blank=True)
+    label_fr = models.CharField(max_length=255, blank=True)
     body = models.TextField(blank=True)
+    body_rw = models.TextField(blank=True)
+    body_fr = models.TextField(blank=True)
     icon = models.CharField(max_length=100, blank=True)
     variant = models.CharField(max_length=30, blank=True)
     page_number = models.PositiveIntegerField(null=True, blank=True)
@@ -100,7 +150,11 @@ class LessonStep(models.Model):
         max_length=20, choices=GROUP_CHOICES, default="progression"
     )
     label = models.CharField(max_length=255)
+    label_rw = models.CharField(max_length=255, blank=True)
+    label_fr = models.CharField(max_length=255, blank=True)
     status = models.CharField(max_length=255, blank=True)
+    status_rw = models.CharField(max_length=255, blank=True)
+    status_fr = models.CharField(max_length=255, blank=True)
     icon = models.CharField(max_length=100, blank=True)
     variant = models.CharField(max_length=30, blank=True)
     marker = models.CharField(max_length=10, blank=True)
@@ -122,7 +176,11 @@ class CheckpointOption(models.Model):
         AcademicContent, on_delete=models.CASCADE, related_name="checkpoint_options"
     )
     label = models.CharField(max_length=100)
+    label_rw = models.CharField(max_length=100, blank=True)
+    label_fr = models.CharField(max_length=100, blank=True)
     description = models.TextField(blank=True)
+    description_rw = models.TextField(blank=True)
+    description_fr = models.TextField(blank=True)
     icon = models.CharField(max_length=100, blank=True)
     variant = models.CharField(max_length=30, blank=True)
     is_correct = models.BooleanField(default=False)

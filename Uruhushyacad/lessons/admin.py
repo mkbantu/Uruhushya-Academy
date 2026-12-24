@@ -8,8 +8,13 @@ class ContentSectionInline(admin.TabularInline):
     extra = 1
     fields = (
         "kind",
+        "order_ref",
         "label",
+        "label_rw",
+        "label_fr",
         "body",
+        "body_rw",
+        "body_fr",
         "icon",
         "variant",
         "page_number",
@@ -24,7 +29,11 @@ class LessonStepInline(admin.TabularInline):
     fields = (
         "group",
         "label",
+        "label_rw",
+        "label_fr",
         "status",
+        "status_rw",
+        "status_fr",
         "icon",
         "variant",
         "marker",
@@ -39,7 +48,11 @@ class CheckpointOptionInline(admin.TabularInline):
     extra = 1
     fields = (
         "label",
+        "label_rw",
+        "label_fr",
         "description",
+        "description_rw",
+        "description_fr",
         "icon",
         "variant",
         "is_correct",

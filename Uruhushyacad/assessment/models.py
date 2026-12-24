@@ -17,6 +17,8 @@ class QuizQuestion(models.Model):
         related_name="quiz_questions",
     )
     prompt = models.TextField()
+    prompt_rw = models.TextField(blank=True)
+    prompt_fr = models.TextField(blank=True)
     order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True)
 
@@ -34,6 +36,8 @@ class QuizOption(models.Model):
         QuizQuestion, on_delete=models.CASCADE, related_name="options"
     )
     label = models.TextField()
+    label_rw = models.TextField(blank=True)
+    label_fr = models.TextField(blank=True)
     is_correct = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)
 

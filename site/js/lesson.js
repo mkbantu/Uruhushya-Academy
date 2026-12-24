@@ -48,7 +48,11 @@
 
     page.classList.add("ls-page-complete");
     if (pill) pill.textContent = value("data-ls-unlocked-label", "Unlocked");
-    if (count && total) count.textContent = done + " of " + total + " complete";
+    if (count && total) {
+      count.textContent =
+        done + " " + value("data-ls-count-of", "of") + " " + total +
+        " " + value("data-ls-count-complete", "complete");
+    }
     if (status) status.textContent = value("data-ls-completed-status", "Completed");
     if (note) note.textContent = value("data-ls-success-note", initial.note || "");
     if (nextNote) nextNote.textContent = value("data-ls-next-unlocked-note", initial.nextNote || "");

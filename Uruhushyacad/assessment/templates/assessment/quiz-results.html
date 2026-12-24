@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-{% load static %}
-<html lang="en">
+{% load static content_i18n %}
+<html lang="{{ content_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,21 +17,22 @@
       <a class="back-link" href="{% url 'lessons:dashboard' %}" aria-label="Back to dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <p class="header-title mb-0">{% if content %}{{ content.title }} quiz{% else %}Quiz Summary{% endif %}</p>
+      <p class="header-title mb-0">{% if content %}{% t content 'title' content_lang %} {{ ui.lesson_quiz }}{% else %}Quiz Summary{% endif %}</p>
+      {% include 'core/lang-switcher.html' %}
     </header>
 
     <main class="content-pad">
       <section class="card-ua text-center" style="padding:28px 20px;">
         <div style="width:110px;height:110px;border-radius:55px;border:8px solid #d9efe5;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#f4fbf8;">
           <span style="font-size:30px;font-weight:700;color:#0e7347;line-height:1;">80%</span>
-          <span style="font-size:11px;font-weight:700;color:#0e7347;letter-spacing:0.4px;margin-top:4px;">PASSED</span>
+          <span style="font-size:11px;font-weight:700;color:#0e7347;letter-spacing:0.4px;margin-top:4px;">{{ ui.passed }}</span>
         </div>
-        <h1 class="page-title-sm mb-2">Quiz Passed!</h1>
-        <p class="page-subtitle mb-0">Score: 8 / 10 correct answers</p>
+        <h1 class="page-title-sm mb-2">{{ ui.quiz_passed }}</h1>
+        <p class="page-subtitle mb-0">{{ ui.score }} 8 / 10 {{ ui.correct_answers }}</p>
       </section>
 
       <div class="callout" style="border-left-color:#f0b429; background:#fffaf0; color:#6a560f;">
-        <strong>Review:</strong> You need {{ pass_mark }}% or higher to pass. Review your mistakes before continuing.
+        <strong>{{ ui.review_mistakes }}:</strong> {{ ui.review_callout }} {{ pass_mark }}% {{ ui.or_higher }}
       </div>
 
       <section class="card-ua">
@@ -47,8 +48,8 @@
       </section>
 
       <div class="d-flex gap-3 flex-column">
-        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">Next lesson <span aria-hidden="true" class="ms-1">&rarr;</span></a>
-        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:review' %}">Review mistakes</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">{{ ui.next_lesson }} <span aria-hidden="true" class="ms-1">&rarr;</span></a>
+        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:review' %}">{{ ui.review_mistakes }}</a>
       </div>
     </main>
   </div>

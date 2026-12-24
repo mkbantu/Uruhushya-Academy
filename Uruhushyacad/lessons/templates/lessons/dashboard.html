@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-{% load static %}
-<html lang="en">
+{% load static content_i18n %}
+<html lang="{{ content_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,11 +18,14 @@
         <div class="d-flex align-items-center gap-3">
           <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
           <div>
-            <p class="welcome-name">Welcome back, {% firstof request.user.first_name request.user.username "learner" %}</p>
-            <p class="welcome-meta">Continue your road-law training</p>
+            <p class="welcome-name">{{ ui.welcome_back }} {% firstof request.user.first_name request.user.username "learner" %}</p>
+            <p class="welcome-meta">{{ ui.continue_training }}</p>
           </div>
         </div>
-        <a class="avatar-sm text-decoration-none" href="{% url 'core:home' %}" title="Home">{% firstof request.user.first_name|slice:":1" request.user.username|slice:":1" "U" %}</a>
+        <div class="d-flex align-items-center gap-2">
+          {% include 'core/lang-switcher.html' %}
+          <a class="avatar-sm text-decoration-none" href="{% url 'core:home' %}" title="Home">{% firstof request.user.first_name|slice:":1" request.user.username|slice:":1" "U" %}</a>
+        </div>
       </div>
     </header>
 
@@ -54,33 +57,33 @@
 
       <section class="stat-grid">
         <div class="stat-card">
-          <p class="stat-label">Course progress</p>
+          <p class="stat-label">{{ ui.course_progress }}</p>
           <p class="stat-value">{{ progress_percent }}%</p>
-          <p class="stat-note">On track</p>
+          <p class="stat-note">{{ ui.on_track }}</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label">Steps complete</p>
+          <p class="stat-label">{{ ui.steps_complete }}</p>
           <p class="stat-value">{{ progress_done }}/{{ progress_total }}</p>
-          <p class="stat-note" style="color:var(--ua-muted);">Lesson progression</p>
+          <p class="stat-note" style="color:var(--ua-muted);">{{ ui.lesson_progression }}</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label">Quiz questions</p>
+          <p class="stat-label">{{ ui.quiz_questions }}</p>
           <p class="stat-value">{{ question_count }}</p>
-          <p class="stat-note">Pass mark: {{ content.pass_mark|default:70 }}%</p>
+          <p class="stat-note">{{ ui.pass_mark }} {{ content.pass_mark|default:70 }}%</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label">Study sections</p>
+          <p class="stat-label">{{ ui.study_sections }}</p>
           <p class="stat-value">{{ section_count }}</p>
-          <p class="stat-note" style="color:var(--ua-muted);">Across {{ contents|length }} book{{ contents|length|pluralize }}</p>
+          <p class="stat-note" style="color:var(--ua-muted);">{{ ui.across_books }} {{ contents|length }}</p>
         </div>
       </section>
 
       <section class="progress-card">
         <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
-          <h2 class="card-title" style="font-size:18px;">Overall progress</h2>
+          <h2 class="card-title" style="font-size:18px;">{{ ui.overall_progress }}</h2>
           <span style="font-size:13px; font-weight:700; color:var(--ua-navy);">{{ progress_percent }}%</span>
         </div>
-        <p class="page-subtitle mb-3">Complete all lesson steps and pass the assessment to receive your certificate.</p>
+        <p class="page-subtitle mb-3">{{ ui.complete_all }}</p>
         <div class="progress-track" role="progressbar" aria-label="Course progress" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100">
           <div class="progress-fill" style="width:{{ progress_percent }}%;"></div>
         </div>
@@ -88,8 +91,8 @@
 
       <section>
         <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
-          <h2 class="section-title">Your lessons</h2>
-          <a class="link-muted" href="{% url 'lessons:review' %}">Daily review</a>
+          <h2 class="section-title">{{ ui.your_lessons }}</h2>
+          <a class="link-muted" href="{% url 'lessons:review' %}">{{ ui.daily_review }}</a>
         </div>
         <div class="lesson-list">
           {% for item in contents %}
@@ -98,22 +101,23 @@
               {% if progress_done %}✓{% else %}{{ item.position }}{% endif %}
             </div>
             <div class="lesson-meta">
-              <p class="lesson-title">{{ forloop.counter }}. {{ item.title }}</p>
-              <p class="lesson-sub">{{ item.summary|truncatechars:70 }}</p>
+              <p class="lesson-title">{{ forloop.counter }}. {% t item 'title' content_lang %}</p>
+              {% t item 'summary' content_lang as item_summary %}
+              <p class="lesson-sub">{{ item_summary|truncatechars:70 }}</p>
             </div>
-            <span class="badge-status pending">Continue</span>
+            <span class="badge-status pending">{{ ui.continue }}</span>
           </a>
           {% empty %}
-          <p class="page-subtitle mb-0">No study content has been published yet.</p>
+          <p class="page-subtitle mb-0">{{ ui.no_content }}</p>
           {% endfor %}
         </div>
       </section>
 
       {% if content %}
       <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">
-        <h2 class="card-title" style="font-size:18px;">Next step</h2>
-        <p class="card-desc mb-0">Finish "{{ content.title }}" and pass its quiz to unlock the next lesson.</p>
-        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">Continue lesson</a>
+        <h2 class="card-title" style="font-size:18px;">{{ ui.next_step }}</h2>
+        <p class="card-desc mb-0">{{ ui.finish_and_pass }} "{% t content 'title' content_lang %}" {{ ui.and_pass }}</p>
+        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">{{ ui.continue_lesson }}</a>
       </section>
       {% endif %}
     </main>

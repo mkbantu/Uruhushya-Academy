@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-{% load static %}
-<html lang="en">
+{% load static content_i18n %}
+<html lang="{{ content_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,9 +18,10 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div style="min-width:0; flex:1;">
-        <p class="eyebrow mb-0">Lesson quiz</p>
-        <p class="header-title mb-0" style="font-size:16px;">{% if content %}{{ content.title }}{% else %}Quiz{% endif %}</p>
+        <p class="eyebrow mb-0">{{ ui.lesson_quiz }}</p>
+        <p class="header-title mb-0" style="font-size:16px;">{% if content %}{% t content 'title' content_lang %}{% else %}Quiz{% endif %}</p>
       </div>
+      {% include 'core/lang-switcher.html' %}
       {% if questions %}<span class="badge-status pending">Question 1/{{ questions|length }}</span>{% endif %}
     </header>
 
@@ -28,7 +29,7 @@
       {% if questions %}
       <div>
         <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
-          <span style="font-size:12px; font-weight:600; color:var(--ua-muted);">Quiz progress</span>
+          <span style="font-size:12px; font-weight:600; color:var(--ua-muted);">{{ ui.quiz_progress }}</span>
           <span style="font-size:12px; font-weight:700; color:var(--ua-navy);">{% widthratio 1 questions|length 100 %}%</span>
         </div>
         <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuenow="{% widthratio 1 questions|length 100 %}" aria-valuemin="0" aria-valuemax="100">
@@ -38,14 +39,14 @@
 
       {% for question in questions %}
       <section class="card-ua" style="display:flex; flex-direction:column; gap:16px;">
-        <p class="eyebrow mb-0">Choose one answer</p>
-        <h1 class="page-title-sm">{{ question.prompt }}</h1>
+        <p class="eyebrow mb-0">{{ ui.choose_one_answer }}</p>
+        <h1 class="page-title-sm">{% t question 'prompt' content_lang %}</h1>
 
         <div class="d-flex flex-column gap-2">
           {% for option in question.options.all %}
           <label class="quiz-option">
             <input type="radio" name="q{{ question.id }}" value="{{ option.id }}" data-is-correct="{{ option.is_correct|yesno:'true,false' }}">
-            <span class="opt-label">{{ option.label }}</span>
+            <span class="opt-label">{% t option 'label' content_lang %}</span>
           </label>
           {% endfor %}
         </div>
@@ -53,14 +54,14 @@
       {% endfor %}
 
       <div class="d-flex gap-3 flex-column flex-sm-row">
-        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:lesson' %}">Back</a>
-        <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz_results' %}">Submit answers</a>
+        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:lesson' %}">{{ ui.back }}</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz_results' %}">{{ ui.submit_answers }}</a>
       </div>
 
-      <p class="footer-note">You need {{ content.pass_mark }}% or higher to pass this lesson quiz.</p>
+      <p class="footer-note">{{ ui.footer_note }} {{ content.pass_mark }}{{ ui.or_higher }}</p>
       {% else %}
       <section class="card-ua">
-        <p class="page-subtitle mb-0">No quiz questions have been published yet.</p>
+        <p class="page-subtitle mb-0">{{ ui.no_quiz }}</p>
       </section>
       {% endif %}
     </main>
