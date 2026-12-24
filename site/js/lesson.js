@@ -1,6 +1,15 @@
 /* Lesson checkpoint interaction. All copy comes from the rendered page,
    which is populated from the database in the Django version. */
 (function () {
+  var articleSelect = document.querySelector("[data-ls-article-select]");
+  if (articleSelect) {
+    articleSelect.addEventListener("change", function () {
+      if (articleSelect.value) {
+        window.location.href = articleSelect.value;
+      }
+    });
+  }
+
   var page = document.querySelector("[data-ls-page]");
   if (!page) {
     return;

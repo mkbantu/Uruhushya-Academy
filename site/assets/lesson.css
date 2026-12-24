@@ -4,6 +4,8 @@
 
 .ls-body {
   margin: 0;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .ls-page {
@@ -26,10 +28,18 @@
   --ls-disabled: #e6ebf4;
   --ls-disabled-text: #60708b;
 
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ls-ink);
-  background: var(--ls-page-bg);
+  background-color: #eef2f8;
+  background-image: url("images/hero-bg.png");
+  background-size: 45.5px 222.5px;
+  background-position: top left;
+  background-repeat: repeat;
 }
 
 .ls-page *,
@@ -47,13 +57,13 @@
 /* ── Lesson header + decorative checkered strip ─────────────────── */
 .ls-topbar {
   width: 100%;
+  flex: 0 0 auto;
   background: var(--ls-navy);
   position: relative;
 }
 
 .ls-header {
   width: 100%;
-  max-width: 1100px;
   height: 56px;
   margin: 0 auto;
   padding: 0 24px;
@@ -106,6 +116,7 @@
 /* ── Lesson page navigation ─────────────────────────────────────── */
 .ls-page-nav-wrap {
   width: 100%;
+  flex: 0 0 auto;
   background: #fff;
   border-top: 1px solid var(--ls-line);
   border-bottom: 1px solid var(--ls-line);
@@ -113,8 +124,6 @@
 
 .ls-page-nav {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
   padding: 6px 28px;
   display: flex;
   align-items: center;
@@ -161,31 +170,40 @@
   flex: 0 0 auto;
 }
 
-/* ── Workspace layout: 304px sidebar + lesson column ────────────── */
+/* ── Workspace layout: 304px sidebar + lesson column, full viewport ─ */
 .ls-workspace {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 32px 28px 48px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px 24px 20px;
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
+  align-items: stretch;
+  gap: 16px;
+  overflow: hidden;
 }
 
 .ls-sidebar-column {
   width: 304px;
   flex: 0 0 304px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 .ls-lesson-column {
   flex: 1 1 0;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 .ls-card {
@@ -201,7 +219,9 @@
 
 /* ── Roadmap sidebar ────────────────────────────────────────────── */
 .ls-roadmap-card {
-  gap: 14px;
+  padding: 14px;
+  gap: 10px;
+  flex: 0 0 auto;
 }
 
 .ls-roadmap-title {
@@ -268,7 +288,7 @@
 
 .ls-step {
   width: 100%;
-  padding: 8px;
+  padding: 6px 8px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -357,10 +377,11 @@
 }
 
 .ls-study-session {
+  flex: 0 0 auto;
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  padding: 12px;
+  padding: 10px 12px;
 }
 
 .ls-study-label {
@@ -1015,16 +1036,302 @@
   color: var(--ls-navy-dark);
 }
 
+/* ── Article navigation in the page nav ─────────────────────────── */
+.ls-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ls-article-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.ls-article-select {
+  max-width: 320px;
+  height: 36px;
+  padding: 0 30px 0 12px;
+  border: 1px solid var(--ls-line);
+  border-radius: 7px;
+  background: var(--ls-soft-blue);
+  color: var(--ls-navy-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-article-select:hover,
+.ls-article-select:focus-visible {
+  border-color: var(--ls-navy);
+  outline: none;
+}
+
+.ls-nav-arrow {
+  padding: 6px 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* ── Single legal article per page ──────────────────────────────── */
+.ls-article-card {
+  padding: 24px 28px;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ls-article-order {
+  color: var(--ls-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.ls-article-title {
+  margin: 0;
+  color: var(--ls-ink);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  word-break: break-word;
+}
+
+.ls-article-body {
+  margin: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--ls-body-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.ls-article-nav-card {
+  padding: 16px 18px;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.ls-article-nav-title {
+  color: var(--ls-ink);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  word-break: break-word;
+}
+
+.ls-article-nav-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ls-article-nav-actions .ls-next-button {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.ls-prev-button {
+  height: 48px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ls-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ls-navy-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+
+.ls-prev-button:hover {
+  background: var(--ls-soft-blue);
+}
+
+/* ── Roadmap article list ───────────────────────────────────────── */
+.ls-roadmap-list-card {
+  padding: 20px;
+  gap: 14px;
+}
+
+.ls-roadmap-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ls-roadmap-group {
+  margin-top: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ls-line);
+  color: var(--ls-navy);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.ls-roadmap-group:first-child {
+  margin-top: 0;
+}
+
+.ls-roadmap-item {
+  width: 100%;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--ls-body-text);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.ls-roadmap-item:hover {
+  background: var(--ls-page-bg);
+  border-color: var(--ls-line);
+}
+
+.ls-roadmap-item.is-current {
+  background: var(--ls-soft-blue);
+  border-color: #a5b7d5;
+  color: var(--ls-ink);
+  font-weight: 600;
+}
+
+.ls-roadmap-number {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--ls-soft-blue);
+  color: var(--ls-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ls-roadmap-item-label {
+  flex: 1 1 0;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.ls-roadmap-check {
+  color: var(--ls-navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ls-section-title {
+  margin: 0;
+  color: var(--ls-ink);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* ── Sidebar video card (Figma Article 02) ──────────────────────── */
+.ls-sidebar-column .ls-video-card {
+  padding: 20px;
+  gap: 14px;
+}
+
+.ls-sidebar-column .ls-video-card .ls-title {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.ls-sidebar-column .ls-video-card .ls-desc {
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.ls-sidebar-column .ls-video-thumbnail {
+  height: 180px;
+}
+
+.ls-sidebar-column .ls-pill {
+  align-self: flex-start;
+}
+
 /* ── Responsive ─────────────────────────────────────────────────── */
+/* Keep the roadmap + timer visible without scrolling on laptop heights. */
+@media (max-height: 860px) {
+  .ls-sidebar-column .ls-video-card {
+    display: none;
+  }
+}
+
 @media (max-width: 1060px) {
   .ls-workspace {
-    flex-wrap: wrap;
+    padding: 12px 16px 16px;
+    gap: 12px;
+  }
+
+  .ls-sidebar-column {
+    width: 260px;
+    flex-basis: 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ls-workspace {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
   }
 
   .ls-sidebar-column,
   .ls-lesson-column {
     width: 100%;
-    flex: 1 1 100%;
+    flex: 0 0 auto;
+    overflow-y: visible;
+  }
+
+  .ls-article-card {
+    flex: 0 0 auto;
+    min-height: 260px;
+    overflow: visible;
+  }
+
+  .ls-article-body {
+    flex: 0 0 auto;
+    max-height: 55vh;
   }
 }
 
@@ -1042,7 +1349,7 @@
   }
 
   .ls-workspace {
-    padding: 20px 16px 36px;
+    padding: 12px 16px 20px;
   }
 
   .ls-intro-text:first-of-type {
@@ -1052,6 +1359,28 @@
 
   .ls-row-between {
     flex-wrap: wrap;
+  }
+
+  .ls-article-select {
+    max-width: 190px;
+    font-size: 12px;
+  }
+
+  .ls-article-card {
+    padding: 20px;
+  }
+
+  .ls-article-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .ls-article-nav-actions {
+    flex-wrap: wrap;
+  }
+
+  .ls-article-nav-actions .ls-next-button {
+    flex: 1 1 100%;
   }
 
   .ls-speed-circle {

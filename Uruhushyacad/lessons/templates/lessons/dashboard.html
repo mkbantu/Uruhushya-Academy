@@ -4,122 +4,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Your Uruhushya Academy learner dashboard.">
-  <title>Learner Dashboard | Uruhushya Academy</title>
+  <meta name="description" content="{% if content %}{% t content 'summary' content_lang %}{% else %}{{ ui.learner_workspace }} - Uruhushya Academy{% endif %}">
+  <title>{{ ui.learner_workspace }} | Uruhushya Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'dashboard.css' %}">
 </head>
-<body style="background:#f5f7fa;">
-  <div class="page-shell-mobile" style="max-width:760px;">
-    <header class="dash-header">
-      <div class="welcome-row">
-        <div class="d-flex align-items-center gap-3">
-          <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
-          <div>
-            <p class="welcome-name">{{ ui.welcome_back }} {% firstof request.user.first_name request.user.username "learner" %}</p>
-            <p class="welcome-meta">{{ ui.continue_training }}</p>
-          </div>
+<body class="db-body">
+  <div class="db-page">
+    <div class="db-topbar">
+      <header class="db-header">
+        <div class="db-brand-lines">
+          <p class="db-brand-kicker">{{ ui.brand_name }}</p>
+          <p class="db-header-title">{{ ui.learner_workspace }}</p>
         </div>
-        <div class="d-flex align-items-center gap-2">
+        <div class="db-user">
           {% include 'core/lang-switcher.html' %}
-          <a class="avatar-sm text-decoration-none" href="{% url 'core:home' %}" title="Home">{% firstof request.user.first_name|slice:":1" request.user.username|slice:":1" "U" %}</a>
+          <span class="db-pill">{{ ui.active_learner }}</span>
+          <p class="db-user-name">{% firstof learner_name ui.default_learner %}</p>
         </div>
-      </div>
-    </header>
+      </header>
+      <div class="db-checkered" aria-hidden="true"></div>
+    </div>
 
-    <main class="content-pad">
-      {% if account and not account.is_phone_verified or account and not account.is_identity_verified %}
-      <section class="progress-card" style="border:1px solid #f0d9a8; background:#fffaf0;">
-        <h2 class="card-title" style="font-size:18px;">Verify your account</h2>
-        <p class="page-subtitle mb-3">Complete these steps to activate your account before continuing.</p>
-        <div class="lesson-list">
-          <a class="lesson-item" href="{% url 'accounts:sms_verification' %}">
-            <div class="lesson-num {% if account.is_phone_verified %}done{% endif %}" aria-hidden="true">{% if account.is_phone_verified %}✓{% else %}1{% endif %}</div>
-            <div class="lesson-meta">
-              <p class="lesson-title">SMS verification</p>
-              <p class="lesson-sub">{% if account.is_phone_verified %}Verified{% else %}Confirm your phone number{% endif %}</p>
+    <main class="db-content">
+      <section class="db-card db-syllabus">
+        <h2 class="db-card-title">{{ ui.syllabus_progress }}</h2>
+        <div class="db-modules">
+          {% for item in syllabus %}
+          <div class="db-module-row">
+            <div class="db-module-copy">
+              <p class="db-module-title">{% t item.order 'label' content_lang %}</p>
+              <p class="db-module-sub">{{ item.percent }}% {{ ui.completed }} &nbsp;·&nbsp; {{ item.read }}/{{ item.total }} {{ ui.articles }}</p>
             </div>
-            <span class="badge-status {% if account.is_phone_verified %}done{% else %}pending{% endif %}">{% if account.is_phone_verified %}Done{% else %}Verify{% endif %}</span>
-          </a>
-          <a class="lesson-item" href="{% url 'accounts:liveness' %}">
-            <div class="lesson-num {% if account.is_identity_verified %}done{% endif %}" aria-hidden="true">{% if account.is_identity_verified %}✓{% else %}2{% endif %}</div>
-            <div class="lesson-meta">
-              <p class="lesson-title">Liveness check</p>
-              <p class="lesson-sub">{% if account.is_identity_verified %}Verified{% else %}Take a live photo to confirm your identity{% endif %}</p>
+            <div class="db-track" role="progressbar" aria-label="{% t item.order 'label' content_lang %}" aria-valuenow="{{ item.percent }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="db-fill" style="width:{{ item.percent }}%;"></div>
             </div>
-            <span class="badge-status {% if account.is_identity_verified %}done{% else %}pending{% endif %}">{% if account.is_identity_verified %}Done{% else %}Start{% endif %}</span>
-          </a>
-        </div>
-      </section>
-      {% endif %}
-
-      <section class="stat-grid">
-        <div class="stat-card">
-          <p class="stat-label">{{ ui.course_progress }}</p>
-          <p class="stat-value">{{ progress_percent }}%</p>
-          <p class="stat-note">{{ ui.on_track }}</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">{{ ui.steps_complete }}</p>
-          <p class="stat-value">{{ progress_done }}/{{ progress_total }}</p>
-          <p class="stat-note" style="color:var(--ua-muted);">{{ ui.lesson_progression }}</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">{{ ui.quiz_questions }}</p>
-          <p class="stat-value">{{ question_count }}</p>
-          <p class="stat-note">{{ ui.pass_mark }} {{ content.pass_mark|default:70 }}%</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">{{ ui.study_sections }}</p>
-          <p class="stat-value">{{ section_count }}</p>
-          <p class="stat-note" style="color:var(--ua-muted);">{{ ui.across_books }} {{ contents|length }}</p>
-        </div>
-      </section>
-
-      <section class="progress-card">
-        <div class="d-flex justify-content-between align-items-center gap-3 mb-2">
-          <h2 class="card-title" style="font-size:18px;">{{ ui.overall_progress }}</h2>
-          <span style="font-size:13px; font-weight:700; color:var(--ua-navy);">{{ progress_percent }}%</span>
-        </div>
-        <p class="page-subtitle mb-3">{{ ui.complete_all }}</p>
-        <div class="progress-track" role="progressbar" aria-label="Course progress" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="width:{{ progress_percent }}%;"></div>
-        </div>
-      </section>
-
-      <section>
-        <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
-          <h2 class="section-title">{{ ui.your_lessons }}</h2>
-          <a class="link-muted" href="{% url 'lessons:review' %}">{{ ui.daily_review }}</a>
-        </div>
-        <div class="lesson-list">
-          {% for item in contents %}
-          <a class="lesson-item" href="{% url 'lessons:lesson' %}">
-            <div class="lesson-num{% if progress_done %} done{% endif %}" aria-hidden="true">
-              {% if progress_done %}✓{% else %}{{ item.position }}{% endif %}
-            </div>
-            <div class="lesson-meta">
-              <p class="lesson-title">{{ forloop.counter }}. {% t item 'title' content_lang %}</p>
-              {% t item 'summary' content_lang as item_summary %}
-              <p class="lesson-sub">{{ item_summary|truncatechars:70 }}</p>
-            </div>
-            <span class="badge-status pending">{{ ui.continue }}</span>
-          </a>
+          </div>
           {% empty %}
-          <p class="page-subtitle mb-0">{{ ui.no_content }}</p>
+          <p class="db-hero-sub">{{ ui.no_content }}</p>
           {% endfor %}
         </div>
       </section>
 
-      {% if content %}
-      <section class="card-ua" style="display:flex; flex-direction:column; gap:12px;">
-        <h2 class="card-title" style="font-size:18px;">{{ ui.next_step }}</h2>
-        <p class="card-desc mb-0">{{ ui.finish_and_pass }} "{% t content 'title' content_lang %}" {{ ui.and_pass }}</p>
-        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">{{ ui.continue_lesson }}</a>
-      </section>
-      {% endif %}
+      <div class="db-main-column">
+        <section class="db-card db-hero">
+          <div class="db-hero-copy">
+            <h1 class="db-hero-title">{{ ui.welcome_back }} {% firstof learner_name ui.default_learner %}!</h1>
+            {% if content %}
+            <p class="db-hero-sub">{% t content 'summary' content_lang %}</p>
+            {% endif %}
+          </div>
+          <div class="db-actions">
+            {% if content %}
+            <a class="db-btn-primary" href="{% url 'lessons:lesson' %}">{{ ui.open_lesson }} {{ lesson_short_title }} &nbsp;›</a>
+            {% endif %}
+            <a class="db-btn-secondary" href="{% url 'assessment:quiz' %}">{{ ui.launch_practice_quiz }}</a>
+          </div>
+        </section>
+
+        {% if account and not account.is_phone_verified or account and not account.is_identity_verified %}
+        <section class="db-card db-verify">
+          <h2 class="db-card-title">{{ ui.verify_account }}</h2>
+          <p class="db-verify-note">{{ ui.verify_account_note }}</p>
+          <div class="db-verify-list">
+            <a class="db-verify-item" href="{% url 'accounts:sms_verification' %}">
+              <span class="db-verify-num{% if account.is_phone_verified %} is-done{% endif %}">{% if account.is_phone_verified %}✓{% else %}1{% endif %}</span>
+              <span class="db-verify-copy">
+                <span class="db-verify-title">{{ ui.sms_verification }}</span>
+                <span class="db-verify-sub">{% if account.is_phone_verified %}{{ ui.verified }}{% else %}{{ ui.confirm_phone }}{% endif %}</span>
+              </span>
+              <span class="db-verify-badge{% if account.is_phone_verified %} is-done{% endif %}">{% if account.is_phone_verified %}{{ ui.done }}{% else %}{{ ui.verify }}{% endif %}</span>
+            </a>
+            <a class="db-verify-item" href="{% url 'accounts:liveness' %}">
+              <span class="db-verify-num{% if account.is_identity_verified %} is-done{% endif %}">{% if account.is_identity_verified %}✓{% else %}2{% endif %}</span>
+              <span class="db-verify-copy">
+                <span class="db-verify-title">{{ ui.liveness_check }}</span>
+                <span class="db-verify-sub">{% if account.is_identity_verified %}{{ ui.verified }}{% else %}{{ ui.take_live_photo }}{% endif %}</span>
+              </span>
+              <span class="db-verify-badge{% if account.is_identity_verified %} is-done{% endif %}">{% if account.is_identity_verified %}{{ ui.done }}{% else %}{{ ui.start }}{% endif %}</span>
+            </a>
+          </div>
+        </section>
+        {% endif %}
+
+        <section class="db-stats" aria-label="{{ ui.overall_progress }}">
+          <div class="db-card db-stat">
+            <p class="db-stat-label">{{ ui.overall_progress }}</p>
+            <p class="db-stat-value">{{ progress_percent }}%</p>
+            <p class="db-stat-note">{{ progress_done }} {{ ui.of }} {{ progress_total }} {{ ui.steps_done }}</p>
+          </div>
+          <div class="db-card db-stat">
+            <p class="db-stat-label">{{ ui.pass_mark_heading }}</p>
+            <p class="db-stat-value">{{ content.pass_mark|default:0 }}%</p>
+            <p class="db-stat-note">{{ question_count }} {{ ui.quiz_questions|lower }}</p>
+          </div>
+          <div class="db-card db-stat">
+            <p class="db-stat-label">{{ ui.articles_read_stat }}</p>
+            <p class="db-stat-value">{{ read_count }}/{{ article_total }}</p>
+            <p class="db-stat-note">{{ ui.keep_reading }}</p>
+          </div>
+        </section>
+
+        <section class="db-card db-achievements">
+          <h2 class="db-card-title">{{ ui.recent_achievements }}</h2>
+          <div class="db-achievement-list">
+            {% for step in achievements %}
+            <div class="db-achievement">
+              <img class="db-ellipse" src="{% static 'figma/dashboard-ellipse.svg' %}" alt="">
+              <div class="db-achievement-copy">
+                <p class="db-achievement-title">{% t step 'label' content_lang %}</p>
+                <p class="db-achievement-meta">{{ ui.completed }}</p>
+              </div>
+            </div>
+            {% empty %}
+            <div class="db-achievement">
+              <img class="db-ellipse" src="{% static 'figma/dashboard-ellipse.svg' %}" alt="">
+              <div class="db-achievement-copy">
+                <p class="db-achievement-title">{{ ui.no_achievements }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 </body>

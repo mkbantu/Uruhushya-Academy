@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{% if content %}{% t content 'summary' content_lang %}{% else %}Lesson - Uruhushya Academy road-law training.{% endif %}">
-  <title>{% if content %}{% t content 'title' content_lang %}{% else %}Lesson{% endif %} | Uruhushya Academy</title>
+  <title>{% if current_article %}{% t current_article 'label' content_lang %}{% elif content %}{% t content 'title' content_lang %}{% else %}Lesson{% endif %} | Uruhushya Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,40 +42,52 @@
     <nav class="ls-page-nav-wrap" aria-label="Lesson sections">
       <div class="ls-page-nav">
         <div class="ls-page-links">
-          <a class="ls-page-link" href="{% url 'lessons:dashboard' %}">{{ ui.back }} &nbsp; {{ ui.dashboard }}</a>
-          <a class="ls-page-link is-active" href="#lesson-roadmap">{{ ui.roadmap }}</a>
-          {% for step in progress_steps %}
-          <a class="ls-page-link" href="#ls-progression-{{ step.order }}">{{ ui.article }} {{ step.order }}</a>
-          {% endfor %}
-          <a class="ls-page-link" href="#lesson-checkpoint">{{ ui.checkpoint }}</a>
-          <a class="ls-page-link" href="#official-gazette">Official Gazette</a>
+          <a class="ls-page-link" href="{% url 'lessons:dashboard' %}">&nbsp;‹&nbsp; {{ ui.dashboard }}</a>
+          <a class="ls-page-link{% if view_mode == 'roadmap' %} is-active{% endif %}" href="{% url 'lessons:lesson_roadmap' %}">{{ ui.roadmap }}</a>
+          {% if articles %}
+          <div class="ls-article-picker">
+            {% if prev_article %}
+            <a class="ls-page-link ls-nav-arrow" href="{% url 'lessons:lesson_article' prev_article.id %}" title="{{ ui.previous }}" aria-label="{{ ui.previous }}">‹</a>
+            {% endif %}
+            <label class="ls-visually-hidden" for="ls-article-select">{{ ui.article_navigation }}</label>
+            <select id="ls-article-select" class="ls-article-select" data-ls-article-select>
+              {% for item in roadmap_items %}
+              <option value="{% url 'lessons:lesson_article' item.section.id %}"
+                      {% if view_mode == 'article' and current_article.id == item.section.id %}selected{% endif %}>{{ ui.article }} {{ item.number }} · {% t item.section 'label' content_lang %}</option>
+              {% endfor %}
+            </select>
+            {% if next_article %}
+            <a class="ls-page-link ls-nav-arrow" href="{% url 'lessons:lesson_article' next_article.id %}" title="{{ ui.next }}" aria-label="{{ ui.next }}">›</a>
+            {% endif %}
+          </div>
+          {% endif %}
+          <a class="ls-page-link{% if view_mode == 'gazette' %} is-active{% endif %}" href="{% url 'lessons:lesson_gazette' %}">{{ ui.gazette }}</a>
+          <a class="ls-page-link{% if view_mode == 'checkpoint' %} is-active{% endif %}" href="{% url 'lessons:lesson_checkpoint' %}">{{ ui.checkpoint }}</a>
         </div>
         <p class="ls-page-hint">{{ ui.articles_unlock_in_order }}</p>
       </div>
     </nav>
 
     <main class="ls-workspace">
-      <aside class="ls-sidebar-column" id="lesson-roadmap">
+      <aside class="ls-sidebar-column">
         <section class="ls-card ls-roadmap-card">
           <h2 class="ls-roadmap-title">{{ ui.lesson_roadmap }}</h2>
 
           <div class="ls-progression">
             <div class="ls-progression-header">
-              <p class="ls-progression-title">
-                {% for section in sections.progression %}{% t section 'label' content_lang %}{% endfor %}
-              </p>
-              <p class="ls-progression-count" data-ls-count>{{ progress_done }} {% t content 'progress_count_of' content_lang %} {{ progress_total }} {% t content 'progress_count_complete' content_lang %}</p>
+              <p class="ls-progression-title">{{ ui.reading_progress }}</p>
+              <p class="ls-progression-count">{{ read_count }} / {{ article_total }} {{ ui.articles_read }}</p>
             </div>
             <div class="ls-progress-segments" aria-hidden="true">
-              {% for step in progress_steps %}
-              <span class="ls-progress-segment{% if step.is_complete %} is-complete{% endif %}"></span>
+              {% for filled in progress_segments %}
+              <span class="ls-progress-segment{% if filled %} is-complete{% endif %}"></span>
               {% endfor %}
             </div>
           </div>
 
           <div class="ls-steps">
             {% for step in progress_steps %}
-            <div class="ls-step" id="ls-progression-{{ step.order }}">
+            <div class="ls-step">
               {% if step.is_complete %}
               <span class="ls-step-icon"><img src="{% static step.icon %}" alt=""></span>
               {% elif step.variant == "locked" %}
@@ -100,159 +112,212 @@
             <span>{{ content.study_timer }}</span>
           </span>
         </section>
-      </aside>
 
-      <div class="ls-lesson-column">
-        <section class="ls-card ls-intro-card">
-          <p class="ls-eyebrow">{% t content 'title' content_lang %}</p>
-          {% for section in sections.intro %}
-          <p class="ls-intro-text">{% t section 'body' content_lang %}</p>
-          {% endfor %}
-        </section>
-
-        <section class="ls-card ls-mastery-card">
-          <div class="ls-row-between">
-            <div class="ls-copy ls-copy-wide">
-              {% for section in sections.track %}
-              <h2 class="ls-title">{% t section 'label' content_lang %}</h2>
-              <p class="ls-desc">{% t section 'body' content_lang %}</p>
-              {% endfor %}
-            </div>
-            <div class="ls-pill">
-              <span class="ls-pill-icon"><img src="{% static 'figma/lesson-clock.svg' %}" alt=""></span>
-              <span>{{ content.study_timer }}</span>
-            </div>
-          </div>
-          <p class="ls-track-meta">{{ progress_total }} {{ ui.article }}s &middot; 1 {{ ui.checkpoint }}</p>
-        </section>
-
-        <section class="ls-card ls-checkpoint-card" id="lesson-checkpoint">
-          {% for section in sections.checkpoint %}
-          <div class="ls-row-between">
-            <div class="ls-copy ls-copy-wide">
-              <h2 class="ls-title">{% t section 'label' content_lang %}</h2>
-              <p class="ls-desc">{% t section 'body' content_lang %}</p>
-            </div>
-            <div class="ls-pill ls-pill-status">
-              <span class="ls-pill-icon ls-pill-icon-lock"><img src="{% static 'figma/lesson-lock.svg' %}" alt=""></span>
-              <span class="ls-pill-icon ls-pill-icon-check"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
-              <span data-ls-pill>{% t content 'locked_label' content_lang %}</span>
-            </div>
-          </div>
-          {% endfor %}
-
-          <div class="ls-options">
-            {% for option in checkpoint_options %}
-            <label class="ls-option">
-              <input type="radio" name="ls-checkpoint" value="{{ option.id }}"
-                     data-is-correct="{{ option.is_correct|yesno:'true,false' }}">
-              <span class="ls-option-icon{% if option.variant %} ls-option-icon-{{ option.variant }}{% endif %}">
-                {% if option.icon %}<img src="{% static option.icon %}" alt="">{% endif %}
-              </span>
-              <span class="ls-option-copy">
-                <span class="ls-option-title">{% t option 'label' content_lang %}</span>
-                <span class="ls-option-desc">{% t option 'description' content_lang %}</span>
-              </span>
-            </label>
-            {% endfor %}
-          </div>
-
-          <div class="ls-note">
-            <span class="ls-note-icon"><img src="{% static 'figma/lesson-info-note.svg' %}" alt=""></span>
-            <p class="ls-note-text" data-ls-note>{% t content 'checkpoint_hint' content_lang %}</p>
-          </div>
-        </section>
-
+        {% for section in sections.video %}
         <section class="ls-card ls-video-card">
-          {% for section in sections.video %}
           <div class="ls-row-between">
             <div class="ls-copy ls-video-copy">
               <h2 class="ls-title">{% t section 'label' content_lang %}</h2>
               <p class="ls-desc">{% t section 'body' content_lang %}</p>
             </div>
-            <div class="ls-pill"><span>{{ content.video_duration }}</span></div>
           </div>
-          {% endfor %}
+          <div class="ls-pill"><span>{{ content.video_duration }}</span></div>
           <div class="ls-video-thumbnail">
             <span class="ls-play-button"><img class="ls-play-icon" src="{% static 'figma/lesson-play.svg' %}" alt="Play video"></span>
           </div>
         </section>
+        {% endfor %}
+      </aside>
 
-        <section class="ls-sign-families">
-          <h2 class="ls-title">{% for section in sections.sign_families %}{% t section 'label' content_lang %}{% endfor %}</h2>
-          {% for section in sections.sign_family %}
-          <div class="ls-sign-card">
-            <span class="ls-sign-icon{% if section.variant %} ls-sign-icon-{{ section.variant }}{% endif %}">
-              {% if section.icon %}<img src="{% static section.icon %}" alt="">{% endif %}
-            </span>
-            <div class="ls-sign-copy">
-              <p class="ls-sign-title">{% t section 'label' content_lang %}</p>
-              <p class="ls-sign-desc">{% t section 'body' content_lang %}</p>
+      <div class="ls-lesson-column">
+        {% if view_mode == "article" %}
+          {% if current_article %}
+          <section class="ls-card ls-article-card">
+            <p class="ls-eyebrow">{{ ui.article }} {{ article_number }} {% t content 'progress_count_of' content_lang %} {{ article_total }}</p>
+            {% if article_order %}
+            <p class="ls-article-order">{% t article_order 'label' content_lang %}</p>
+            {% endif %}
+            <h1 class="ls-article-title">{% t current_article 'label' content_lang %}</h1>
+            <pre class="ls-article-body">{% t current_article 'body' content_lang %}</pre>
+          </section>
+
+          <section class="ls-card ls-article-nav-card">
+            <div class="ls-row-between">
+              <div class="ls-copy ls-copy-wide">
+                {% if next_article %}
+                <p class="ls-eyebrow">{{ ui.up_next }} &nbsp;/&nbsp; {{ ui.article }} {{ article_number|add:1 }}</p>
+                <p class="ls-article-nav-title">{% t next_article 'label' content_lang %}</p>
+                {% else %}
+                <p class="ls-eyebrow">{{ ui.up_next }} &nbsp;/&nbsp; {{ ui.checkpoint }}</p>
+                <p class="ls-article-nav-title">{{ ui.go_to_checkpoint }}</p>
+                {% endif %}
+              </div>
             </div>
-          </div>
-          {% endfor %}
-        </section>
+            <div class="ls-article-nav-actions">
+              {% if prev_article %}
+              <a class="ls-prev-button" href="{% url 'lessons:lesson_article' prev_article.id %}">&nbsp;‹&nbsp; {{ ui.previous }}</a>
+              {% endif %}
+              {% if next_article %}
+              <a class="ls-next-button ls-next-button-enabled" href="{% url 'lessons:lesson_article' next_article.id %}">{{ ui.mark_as_read }} &nbsp;›</a>
+              {% else %}
+              <a class="ls-next-button ls-next-button-enabled" href="{% url 'lessons:lesson_checkpoint' %}">{{ ui.mark_as_read }} &nbsp;›</a>
+              {% endif %}
+            </div>
+          </section>
+          {% else %}
+          <section class="ls-card"><p class="ls-intro-text">{{ ui.no_content }}</p></section>
+          {% endif %}
 
-        <section class="ls-card ls-gazette" id="official-gazette">
-          <div class="ls-gazette-head">
-            <h2 class="ls-title">{% t content 'title' content_lang %}</h2>
-            <span class="ls-gazette-kind">Official Gazette 26/02/2015</span>
-          </div>
-          <p class="ls-desc">{% t content 'summary' content_lang %}</p>
-          {% for group in gazette_groups %}
-          <details class="ls-gazette-order"{% if forloop.first %} open{% endif %}>
-            <summary>{% if group.heading %}{% t group.heading 'label' content_lang %}{% else %}{{ group.ref }}{% endif %}</summary>
-            {% for section in group.sections %}
-            <article class="ls-gazette-block">
-              <h3 class="ls-gazette-label">
-                {% t section 'label' content_lang %}
-                <span class="ls-gazette-kind">{{ section.kind }}</span>
-              </h3>
-              <pre class="ls-gazette-body">{% t section 'body' content_lang %}</pre>
-            </article>
+        {% elif view_mode == "roadmap" %}
+          {% for section in sections.intro %}
+          <section class="ls-card ls-intro-card">
+            <p class="ls-intro-text">{% t section 'body' content_lang %}</p>
+          </section>
+          {% endfor %}
+          <section class="ls-card ls-roadmap-list-card">
+            <div class="ls-gazette-head">
+              <h2 class="ls-title">{{ ui.all_articles }}</h2>
+              <span class="ls-gazette-kind">{{ article_total }}</span>
+            </div>
+            <div class="ls-roadmap-list">
+              {% for item in roadmap_items %}
+                {% if item.heading %}
+                <h3 class="ls-roadmap-group">{% t item.heading 'label' content_lang %}</h3>
+                {% endif %}
+                <a class="ls-roadmap-item{% if item.is_current %} is-current{% endif %}{% if item.is_read %} is-read{% endif %}"
+                   href="{% url 'lessons:lesson_article' item.section.id %}">
+                  <span class="ls-roadmap-number">{{ item.number }}</span>
+                  <span class="ls-roadmap-item-label">{% t item.section 'label' content_lang %}</span>
+                  {% if item.is_read %}<span class="ls-roadmap-check">✓</span>{% endif %}
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+
+        {% elif view_mode == "gazette" %}
+          <section class="ls-card ls-intro-card">
+            <p class="ls-eyebrow">{{ content.source_reference }}</p>
+            {% for section in sections.intro %}
+            <p class="ls-intro-text">{% t section 'body' content_lang %}</p>
             {% endfor %}
-          </details>
-          {% endfor %}
-        </section>
+          </section>
 
-        <section class="ls-card ls-speed-card">
-          {% for section in sections.speed_limits %}
-          <p class="ls-eyebrow">{% t section 'label' content_lang %}</p>
-          <p class="ls-desc">{% t section 'body' content_lang %}</p>
+          {% for section in sections.sign_families %}
+          <h2 class="ls-section-title">{% t section 'label' content_lang %}</h2>
           {% endfor %}
-          <div class="ls-speed-signs">
-            {% for speed in sections.speed_limit %}
-            <span class="ls-speed-circle{% if speed.variant %} ls-speed-circle-{{ speed.variant }}{% endif %}">{% t speed 'label' content_lang %}</span>
-            {% endfor %}
-          </div>
-          {% for section in sections.memory_tip %}
-          <div class="ls-memory-tip">
-            <p class="ls-memory-title">{% t section 'label' content_lang %}</p>
-            <p class="ls-memory-text">{% t section 'body' content_lang %}</p>
-          </div>
-          {% endfor %}
-        </section>
-
-        <section class="ls-card ls-requirements-card">
-          {% for section in sections.requirements %}
-          <h2 class="ls-title">{% t section 'label' content_lang %}</h2>
-          {% endfor %}
-          <div class="ls-requirements">
-            {% for step in requirements %}
-            <div class="ls-requirement">
-              <span class="ls-requirement-icon{% if not step.is_complete %} ls-requirement-icon-empty{% endif %}">
-                {% if step.icon %}<img src="{% static step.icon %}" alt="">{% endif %}
+          <div class="ls-sign-families">
+            {% for section in sections.sign_family %}
+            <div class="ls-sign-card">
+              <span class="ls-sign-icon{% if section.variant %} ls-sign-icon-{{ section.variant }}{% endif %}">
+                {% if section.icon %}<img src="{% static section.icon %}" alt="">{% endif %}
               </span>
-              <p class="ls-requirement-text">{% t step 'label' content_lang %}</p>
+              <div class="ls-sign-copy">
+                <p class="ls-sign-title">{% t section 'label' content_lang %}</p>
+                <p class="ls-sign-desc">{% t section 'body' content_lang %}</p>
+              </div>
             </div>
             {% endfor %}
           </div>
-        </section>
 
-        <section class="ls-card ls-complete-card">
-          <a class="ls-next-button" data-ls-next data-ls-next-url="{% url 'assessment:quiz' %}" aria-disabled="true">{% t content 'next_locked_label' content_lang %}</a>
-          <p class="ls-next-note" data-ls-next-note>{% t content 'next_locked_note' content_lang %}</p>
-        </section>
+          <section class="ls-card ls-speed-card">
+            {% for section in sections.speed_limits %}
+            <p class="ls-eyebrow">{% t section 'label' content_lang %}</p>
+            <p class="ls-desc">{% t section 'body' content_lang %}</p>
+            {% endfor %}
+            <div class="ls-speed-signs">
+              {% for speed in sections.speed_limit %}
+              <span class="ls-speed-circle{% if speed.variant %} ls-speed-circle-{{ speed.variant }}{% endif %}">{% t speed 'label' content_lang %}</span>
+              {% endfor %}
+            </div>
+            {% for section in sections.memory_tip %}
+            <div class="ls-memory-tip">
+              <p class="ls-memory-title">{% t section 'label' content_lang %}</p>
+              <p class="ls-memory-text">{% t section 'body' content_lang %}</p>
+            </div>
+            {% endfor %}
+          </section>
+
+          <section class="ls-card ls-gazette">
+            <div class="ls-gazette-head">
+              <h2 class="ls-title">{{ ui.official_gazette }}</h2>
+              <span class="ls-gazette-kind">{{ content.source_reference }}</span>
+            </div>
+            <p class="ls-desc">{% t content 'summary' content_lang %}</p>
+            {% for group in gazette_groups %}
+            <details class="ls-gazette-order"{% if forloop.first %} open{% endif %}>
+              <summary>{% if group.heading %}{% t group.heading 'label' content_lang %}{% else %}{{ group.ref }}{% endif %}</summary>
+              {% for section in group.sections %}
+              <article class="ls-gazette-block">
+                <h3 class="ls-gazette-label">
+                  {% t section 'label' content_lang %}
+                  <span class="ls-gazette-kind">{{ section.kind }}</span>
+                </h3>
+                <pre class="ls-gazette-body">{% t section 'body' content_lang %}</pre>
+              </article>
+              {% endfor %}
+            </details>
+            {% endfor %}
+          </section>
+
+        {% elif view_mode == "checkpoint" %}
+          <section class="ls-card ls-checkpoint-card">
+            {% for section in sections.checkpoint %}
+            <div class="ls-row-between">
+              <div class="ls-copy ls-copy-wide">
+                <h2 class="ls-title">{% t section 'label' content_lang %}</h2>
+                <p class="ls-desc">{% t section 'body' content_lang %}</p>
+              </div>
+              <div class="ls-pill ls-pill-status">
+                <span class="ls-pill-icon ls-pill-icon-lock"><img src="{% static 'figma/lesson-lock.svg' %}" alt=""></span>
+                <span class="ls-pill-icon ls-pill-icon-check"><img src="{% static 'figma/lesson-check.svg' %}" alt=""></span>
+                <span data-ls-pill>{% t content 'locked_label' content_lang %}</span>
+              </div>
+            </div>
+            {% endfor %}
+
+            <div class="ls-options">
+              {% for option in checkpoint_options %}
+              <label class="ls-option">
+                <input type="radio" name="ls-checkpoint" value="{{ option.id }}"
+                       data-is-correct="{{ option.is_correct|yesno:'true,false' }}">
+                <span class="ls-option-icon{% if option.variant %} ls-option-icon-{{ option.variant }}{% endif %}">
+                  {% if option.icon %}<img src="{% static option.icon %}" alt="">{% endif %}
+                </span>
+                <span class="ls-option-copy">
+                  <span class="ls-option-title">{% t option 'label' content_lang %}</span>
+                  <span class="ls-option-desc">{% t option 'description' content_lang %}</span>
+                </span>
+              </label>
+              {% endfor %}
+            </div>
+
+            <div class="ls-note">
+              <span class="ls-note-icon"><img src="{% static 'figma/lesson-info-note.svg' %}" alt=""></span>
+              <p class="ls-note-text" data-ls-note>{% t content 'checkpoint_hint' content_lang %}</p>
+            </div>
+          </section>
+
+          <section class="ls-card ls-requirements-card">
+            {% for section in sections.requirements %}
+            <h2 class="ls-title">{% t section 'label' content_lang %}</h2>
+            {% endfor %}
+            <div class="ls-requirements">
+              {% for step in requirements %}
+              <div class="ls-requirement">
+                <span class="ls-requirement-icon{% if not step.is_complete %} ls-requirement-icon-empty{% endif %}">
+                  {% if step.icon %}<img src="{% static step.icon %}" alt="">{% endif %}
+                </span>
+                <p class="ls-requirement-text">{% t step 'label' content_lang %}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="ls-card ls-complete-card">
+            <a class="ls-next-button" data-ls-next data-ls-next-url="{% url 'assessment:quiz' %}" aria-disabled="true">{% t content 'next_locked_label' content_lang %}</a>
+            <p class="ls-next-note" data-ls-next-note>{% t content 'next_locked_note' content_lang %}</p>
+          </section>
+        {% endif %}
       </div>
     </main>
   </div>
