@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body style="background:#f5f7fa;">
+  <header class="desktop-topbar">
+    <div class="desktop-brand">
+      <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
+      <p class="brand-name mb-0">Uruhushya Academy <span style="font-size:13px; color:var(--ua-muted); font-weight:600;">Teacher</span></p>
+    </div>
+    <nav class="desktop-nav" aria-label="Teacher navigation">
+      <a class="active" href="{% url 'teacher:dashboard' %}">Lesson dashboard</a>
+      <a href="{% url 'teacher:content_edit' %}">Edit lesson</a>
+      <a href="{% url 'teacher:section_add' %}">Add section</a>
+      <a href="{% url 'teacher:question_add' %}">Add question</a>
+      <a href="{% url 'core:home' %}">Site</a>
+    </nav>
+  </header>
+
+  <main class="desktop-main">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+      <div>
+        <h1 style="margin:0; font-size:30px; font-weight:700; color:var(--ua-text);">Teacher lesson dashboard</h1>
+        <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Insert and edit the lesson content given to students.</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn-ua btn-ua-primary" href="{% url 'teacher:content_edit' %}">Edit lesson content</a>
+        <a class="btn-ua" style="background:#eef3fb;color:var(--ua-navy);" href="{% url 'teacher:section_add' %}">Add section</a>
+      </div>
+    </div>
+
+    {% if messages %}{% for message in messages %}<div class="panel" style="margin-bottom:16px; border-left:4px solid #0e7347;">{{ message }}</div>{% endfor %}{% endif %}
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-4"><div class="stat-card"><p class="stat-label">Lesson sections</p><p class="stat-value">{{ sections_count }}</p><p class="stat-note" style="color:var(--ua-muted);">Articles/blocks in the lesson</p></div></div>
+      <div class="col-6 col-lg-4"><div class="stat-card"><p class="stat-label">Quiz questions</p><p class="stat-value">{{ questions_count }}</p><p class="stat-note" style="color:var(--ua-muted);">Assessment questions</p></div></div>
+      <div class="col-12 col-lg-4"><div class="stat-card"><p class="stat-label">Published</p><p class="stat-value">{% if content and content.is_published %}Yes{% else %}No{% endif %}</p><p class="stat-note" style="color:var(--ua-muted);">Student visibility</p></div></div>
+    </div>
+
+    <div class="panel mb-4">
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="card-title mb-0" style="font-size:18px;">Lesson content</h2>
+        <a class="text-link" href="{% url 'teacher:content_edit' %}">Edit</a>
+      </div>
+      {% if content %}
+      <table class="table-clean"><tbody>
+        <tr><th style="width:180px;">Title (EN)</th><td>{{ content.title }}</td></tr>
+        <tr><th>Title (RW)</th><td>{{ content.title_rw|default:"—" }}</td></tr>
+        <tr><th>Title (FR)</th><td>{{ content.title_fr|default:"—" }}</td></tr>
+        <tr><th>Summary</th><td>{{ content.summary|default:"—" }}</td></tr>
+        <tr><th>Pass mark</th><td>{{ content.pass_mark }}%</td></tr>
+      </tbody></table>
+      {% else %}
+      <p style="color:var(--ua-muted);margin:0;">No lesson content yet. <a class="text-link" href="{% url 'teacher:content_edit' %}">Create it</a>.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel mb-4">
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="card-title mb-0" style="font-size:18px;">Lesson sections</h2>
+        <a class="text-link" href="{% url 'teacher:section_add' %}">Add section</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table-clean">
+          <thead><tr><th>Order</th><th>Kind</th><th>Ref</th><th>Label</th><th>Published</th><th></th></tr></thead>
+          <tbody>
+            {% for section in sections %}
+            <tr>
+              <td>{{ section.order }}</td>
+              <td>{{ section.kind }}</td>
+              <td>{{ section.order_ref|default:"—" }}</td>
+              <td class="fw-semibold">{{ section.label|default:section.body|truncatechars:80 }}</td>
+              <td>{{ section.is_published|yesno:"Yes,No" }}</td>
+              <td><a class="text-link" href="{% url 'teacher:section_edit' section.pk %}">Edit</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="color:var(--ua-muted);">No sections yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="questions">
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="card-title mb-0" style="font-size:18px;">Quiz questions</h2>
+        <a class="text-link" href="{% url 'teacher:question_add' %}">Add question</a>
+      </div>
+      {% for question in questions %}
+      <div style="padding:14px 0; border-bottom:1px solid var(--ua-border);">
+        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+          <div>
+            <p style="margin:0;font-size:12px;color:var(--ua-muted);font-weight:700;">Q{{ question.order }} · {{ question.is_published|yesno:"Published,Draft" }}</p>
+            <p style="margin:4px 0 0;font-size:15px;font-weight:600;color:var(--ua-text);">{{ question.prompt }}</p>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="text-link" href="{% url 'teacher:question_edit' question.pk %}">Edit</a>
+            <a class="text-link" href="{% url 'teacher:option_add' question.pk %}">Add option</a>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          {% for option in question.options.all %}
+          <div style="font-size:13px; color:var(--ua-muted); padding:2px 0;">
+            {% if option.is_correct %}<span style="color:#0e7347;font-weight:700;">✓</span>{% else %}<span>•</span>{% endif %}
+            {{ option.label }} <a class="text-link" href="{% url 'teacher:option_edit' option.pk %}">edit</a>
+          </div>
+          {% empty %}
+          <div style="font-size:13px; color:#8a6508;">No options yet.</div>
+          {% endfor %}
+        </div>
+      </div>
+      {% empty %}
+      <p style="color:var(--ua-muted);margin:0;">No questions yet.</p>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

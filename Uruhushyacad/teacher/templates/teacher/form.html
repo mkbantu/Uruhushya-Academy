@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ heading }} | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <style>
+    .cms-form p { margin: 0 0 14px; }
+    .cms-form label { display:block; font-size:12px; font-weight:700; color:var(--ua-text); margin-bottom:6px; }
+    .cms-form input[type="text"], .cms-form input[type="number"], .cms-form input[type="email"], .cms-form select, .cms-form textarea {
+      width:100%; padding:10px 12px; border:1px solid #d8e3dd; border-radius:10px; font:inherit; font-size:14px; color:var(--ua-text); background:#fff; box-sizing:border-box;
+    }
+    .cms-form textarea { resize:vertical; }
+    .cms-form .helptext { display:block; margin-top:4px; font-size:12px; color:var(--ua-muted); }
+    .cms-form ul.errorlist { margin:4px 0 0; padding-left:18px; color:#b3261e; font-size:12px; }
+    .cms-form input[type="checkbox"] { width:auto; }
+  </style>
+</head>
+<body style="background:#f5f7fa;">
+  <header class="desktop-topbar">
+    <div class="desktop-brand">
+      <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
+      <p class="brand-name mb-0">Uruhushya Academy <span style="font-size:13px; color:var(--ua-muted); font-weight:600;">Teacher</span></p>
+    </div>
+    <nav class="desktop-nav">
+      <a href="{% url 'teacher:dashboard' %}">Lesson dashboard</a>
+      <a href="{% url 'teacher:content_edit' %}">Edit lesson</a>
+      <a href="{% url 'teacher:section_add' %}">Add section</a>
+      <a href="{% url 'teacher:question_add' %}">Add question</a>
+    </nav>
+  </header>
+  <main class="desktop-main">
+    <div style="max-width:920px;">
+      <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+        <div>
+          <h1 style="margin:0; font-size:28px; font-weight:700; color:var(--ua-text);">{{ heading }}</h1>
+          <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Saved data is shown to students in the lesson and quiz.</p>
+        </div>
+        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'teacher:dashboard' %}">Back</a>
+      </div>
+      {% if messages %}{% for message in messages %}<div class="panel" style="margin-bottom:16px; border-left:4px solid #0e7347;">{{ message }}</div>{% endfor %}{% endif %}
+      <div class="panel">
+        <form method="post" class="cms-form">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="d-flex gap-3 flex-wrap" style="margin-top:8px;">
+            <button type="submit" class="btn-ua btn-ua-primary">Save</button>
+            <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'teacher:dashboard' %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
