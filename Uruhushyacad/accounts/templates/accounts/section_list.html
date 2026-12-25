@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load static content_i18n %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sections | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body style="background:#f5f7fa;">
+  <header class="desktop-topbar">
+    <div class="desktop-brand">
+      <div class="brand-mark" style="width:36px;height:36px;background:var(--ua-navy);"><span style="color:#fff;font-size:12px;">UA</span></div>
+      <p class="brand-name mb-0">Uruhushya Academy <span style="font-size:13px; color:var(--ua-muted); font-weight:600;">Admin</span></p>
+    </div>
+    <nav class="desktop-nav">
+      <a href="{% url 'accounts:admin_panel' %}">Overview</a>
+      <a href="{% url 'accounts:content_edit' %}">Course content</a>
+      <a class="active" href="{% url 'accounts:section_list' %}">Sections</a>
+      <a href="{% url 'accounts:question_list' %}">Quiz questions</a>
+    </nav>
+  </header>
+  <main class="desktop-main">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+      <div>
+        <h1 style="margin:0; font-size:28px; font-weight:700; color:var(--ua-text);">Study sections</h1>
+        <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Gazette articles and lesson blocks shown to learners.</p>
+      </div>
+      <a class="btn-ua btn-ua-primary" href="{% url 'accounts:section_add' %}">Add section</a>
+    </div>
+    {% if messages %}{% for message in messages %}<div class="panel" style="margin-bottom:16px; border-left:4px solid #0e7347;">{{ message }}</div>{% endfor %}{% endif %}
+    <div class="panel">
+      <div class="table-responsive">
+        <table class="table-clean">
+          <thead><tr><th>Order</th><th>Kind</th><th>Ref</th><th>Label</th><th>Published</th><th></th></tr></thead>
+          <tbody>
+            {% for section in sections %}
+            <tr>
+              <td>{{ section.order }}</td>
+              <td>{{ section.kind }}</td>
+              <td>{{ section.order_ref|default:"—" }}</td>
+              <td class="fw-semibold">{{ section.label|default:section.body|truncatechars:80 }}</td>
+              <td>{{ section.is_published|yesno:"Yes,No" }}</td>
+              <td><a class="text-link" href="{% url 'accounts:section_edit' section.pk %}">Edit</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="color:var(--ua-muted);">No sections yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

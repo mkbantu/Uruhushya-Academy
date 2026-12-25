@@ -19,53 +19,75 @@
     </div>
     <nav class="desktop-nav" aria-label="Admin navigation">
       <a class="active" href="{% url 'accounts:admin_panel' %}">Overview</a>
-      <a href="{% url 'accounts:school_officer_dashboard' %}">Schools</a>
-      <a href="{% url 'accounts:instructor_dashboard' %}">Instructors</a>
-      <a href="{% url 'certificates:verify' %}">Verification</a>
-      <a href="{% url 'core:home' %}">Sign out</a>
+      <a href="{% url 'accounts:content_edit' %}">Course content</a>
+      <a href="{% url 'accounts:section_list' %}">Sections</a>
+      <a href="{% url 'accounts:question_list' %}">Quiz questions</a>
+      <a href="{% url 'admin:index' %}">Django admin</a>
+      <a href="{% url 'core:home' %}">Site</a>
     </nav>
   </header>
 
   <main class="desktop-main">
     <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
       <div>
-        <h1 style="margin:0; font-size:30px; font-weight:700; color:var(--ua-text);">Admin Panel</h1>
-        <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">System overview, partner schools, and certificate operations.</p>
+        <h1 style="margin:0; font-size:30px; font-weight:700; color:var(--ua-text);">Content dashboard</h1>
+        <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Insert and edit the study data shown to learners.</p>
       </div>
-      <div style="background:#fff; border:1px solid var(--ua-border); border-radius:10px; padding:10px 14px; font-size:13px; font-weight:600; color:var(--ua-text);">System status: <span style="color:#0e7347;">Operational</span></div>
+      {% if content %}
+      <a class="btn-ua btn-ua-primary" href="{% url 'accounts:content_edit' %}">Edit course content</a>
+      {% endif %}
     </div>
 
+    {% if messages %}
+      {% for message in messages %}
+      <div class="panel" style="margin-bottom:16px; border-left:4px solid #0e7347;">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
     <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Total learners</p><p class="stat-value">1,284</p><p class="stat-note">+32 this week</p></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Certificates issued</p><p class="stat-value">842</p><p class="stat-note" style="color:var(--ua-muted);">All time</p></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Partner schools</p><p class="stat-value">12</p><p class="stat-note" style="color:var(--ua-muted);">ANPAER accredited</p></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Pending verifications</p><p class="stat-value">9</p><p class="stat-note" style="color:#8a6508;">Needs review</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Sections</p><p class="stat-value">{{ sections_count }}</p><p class="stat-note"><a class="text-link" href="{% url 'accounts:section_list' %}">Manage sections</a></p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Quiz questions</p><p class="stat-value">{{ questions_count }}</p><p class="stat-note"><a class="text-link" href="{% url 'accounts:question_list' %}">Manage questions</a></p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Quiz attempts</p><p class="stat-value">{{ attempts_count }}</p><p class="stat-note" style="color:var(--ua-muted);">Recorded</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Users</p><p class="stat-value">{{ users_count }}</p><p class="stat-note" style="color:var(--ua-muted);">Registered accounts</p></div></div>
     </div>
 
     <div class="row g-4">
       <div class="col-12 col-xl-7">
         <div class="panel">
-          <h2 class="card-title mb-3" style="font-size:18px;">Partner schools</h2>
+          <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+            <h2 class="card-title mb-0" style="font-size:18px;">Current course content</h2>
+            <a class="text-link" href="{% url 'accounts:content_edit' %}">Edit</a>
+          </div>
+          {% if content %}
           <div class="table-responsive">
             <table class="table-clean">
-              <thead><tr><th>School</th><th>Licence</th><th>Learners</th><th>Status</th></tr></thead>
               <tbody>
-                <tr><td class="fw-semibold">Kigali Driving School</td><td>ANP-0241</td><td>124</td><td><span class="badge-status done">Active</span></td></tr>
-                <tr><td class="fw-semibold">Horizon Auto École</td><td>ANP-0198</td><td>96</td><td><span class="badge-status done">Active</span></td></tr>
-                <tr><td class="fw-semibold">Umujyi Driving School</td><td>ANP-0310</td><td>58</td><td><span class="badge-status pending">Review</span></td></tr>
+                <tr><th style="width:180px;">Title (EN)</th><td>{{ content.title }}</td></tr>
+                <tr><th>Title (RW)</th><td>{{ content.title_rw|default:"—" }}</td></tr>
+                <tr><th>Title (FR)</th><td>{{ content.title_fr|default:"—" }}</td></tr>
+                <tr><th>Pass mark</th><td>{{ content.pass_mark }}%</td></tr>
+                <tr><th>Published</th><td>{{ content.is_published|yesno:"Yes,No" }}</td></tr>
+                <tr><th>Summary</th><td>{{ content.summary|default:"—" }}</td></tr>
               </tbody>
             </table>
           </div>
+          {% else %}
+          <p style="color:var(--ua-muted); margin:0;">No content found. <a class="text-link" href="{% url 'accounts:content_edit' %}">Create it</a>.</p>
+          {% endif %}
         </div>
       </div>
       <div class="col-12 col-xl-5">
         <div class="panel">
-          <h2 class="card-title mb-3" style="font-size:18px;">Recent activity</h2>
+          <h2 class="card-title mb-3" style="font-size:18px;">Recent audit activity</h2>
           <div class="d-flex flex-column gap-3">
-            <div class="d-flex justify-content-between gap-3" style="font-size:13px;"><span style="color:var(--ua-text);">Certificate UA-2026-00142 verified</span><span style="color:var(--ua-muted); white-space:nowrap;">2 min ago</span></div>
-            <div class="d-flex justify-content-between gap-3" style="font-size:13px;"><span style="color:var(--ua-text);">New learner registration (Kigali Driving School)</span><span style="color:var(--ua-muted); white-space:nowrap;">18 min ago</span></div>
-            <div class="d-flex justify-content-between gap-3" style="font-size:13px;"><span style="color:var(--ua-text);">Instructor qualification renewed</span><span style="color:var(--ua-muted); white-space:nowrap;">1 hr ago</span></div>
-            <div class="d-flex justify-content-between gap-3" style="font-size:13px;"><span style="color:var(--ua-text);">Payment confirmed (MTN MoMo)</span><span style="color:var(--ua-muted); white-space:nowrap;">3 hrs ago</span></div>
+            {% for log in recent_logs %}
+            <div class="d-flex justify-content-between gap-3" style="font-size:13px;">
+              <span style="color:var(--ua-text);">{{ log.action }}{% if log.target %} — {{ log.target }}{% endif %}</span>
+              <span style="color:var(--ua-muted); white-space:nowrap;">{{ log.timestamp|date:"Y-m-d H:i" }}</span>
+            </div>
+            {% empty %}
+            <p style="color:var(--ua-muted); margin:0;">No activity yet.</p>
+            {% endfor %}
           </div>
         </div>
       </div>

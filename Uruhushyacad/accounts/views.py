@@ -116,6 +116,17 @@ def logout(request):
     return redirect("core:home")
 
 
+from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib import messages
+from django.shortcuts import get_object_or_404
+from django.db.models import Count
+
+from lessons.models import AcademicContent, ContentSection
+from assessment.models import QuizQuestion, QuizOption, QuizAttempt
+from .forms import AcademicContentForm, ContentSectionForm, QuizQuestionForm, QuizOptionForm
+from audit.models import AuditLog
+
+
 def school_officer_dashboard(request):
     return render(request, "accounts/school-officer-dashboard.html")
 
@@ -124,5 +135,130 @@ def instructor_dashboard(request):
     return render(request, "accounts/instructor-dashboard.html")
 
 
+@staff_member_required
 def admin_panel(request):
-    return render(request, "accounts/admin.html")
+    content = AcademicContent.objects.first()
+    context = {
+        "content": content,
+        "contents": AcademicContent.objects.all(),
+        "sections_count": ContentSection.objects.filter(content=content).count() if content else 0,
+        "questions_count": QuizQuestion.objects.filter(content=content).count() if content else 0,
+        "attempts_count": QuizAttempt.objects.count(),
+        "users_count": get_user_model().objects.count(),
+        "recent_logs": AuditLog.objects.select_related("actor")[:8],
+    }
+    return render(request, "accounts/admin.html", context)
+
+
+@staff_member_required
+def content_edit(request):
+    content = AcademicContent.objects.first()
+    if content is None:
+        content = AcademicContent.objects.create(title="New course content", slug="main-content")
+    if request.method == "POST":
+        form = AcademicContentForm(request.POST, instance=content)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Content saved.")
+            return redirect("accounts:admin_panel")
+    else:
+        form = AcademicContentForm(instance=content)
+    return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit course content", "content": content})
+
+
+@staff_member_required
+def section_list(request):
+    content = AcademicContent.objects.first()
+    sections = ContentSection.objects.filter(content=content).order_by("kind", "order", "id") if content else ContentSection.objects.none()
+    return render(request, "accounts/section_list.html", {"sections": sections, "content": content})
+
+
+@staff_member_required
+def section_add(request):
+    content = AcademicContent.objects.first()
+    if request.method == "POST":
+        form = ContentSectionForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Section saved.")
+            return redirect("accounts:section_list")
+    else:
+        form = ContentSectionForm(initial={"content": content})
+    return render(request, "accounts/content_form.html", {"form": form, "heading": "Add section"})
+
+
+@staff_member_required
+def section_edit(request, pk):
+    section = get_object_or_404(ContentSection, pk=pk)
+    if request.method == "POST":
+        form = ContentSectionForm(request.POST, instance=section)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Section updated.")
+            return redirect("accounts:section_list")
+    else:
+        form = ContentSectionForm(instance=section)
+    return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit section"})
+
+
+@staff_member_required
+def question_list(request):
+    content = AcademicContent.objects.first()
+    questions = QuizQuestion.objects.filter(content=content).prefetch_related("options").order_by("order", "id") if content else QuizQuestion.objects.none()
+    return render(request, "accounts/question_list.html", {"questions": questions, "content": content})
+
+
+@staff_member_required
+def question_add(request):
+    content = AcademicContent.objects.first()
+    if request.method == "POST":
+        form = QuizQuestionForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Question saved.")
+            return redirect("accounts:question_list")
+    else:
+        form = QuizQuestionForm(initial={"content": content})
+    return render(request, "accounts/content_form.html", {"form": form, "heading": "Add quiz question"})
+
+
+@staff_member_required
+def question_edit(request, pk):
+    question = get_object_or_404(QuizQuestion, pk=pk)
+    if request.method == "POST":
+        form = QuizQuestionForm(request.POST, instance=question)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Question updated.")
+            return redirect("accounts:question_list")
+    else:
+        form = QuizQuestionForm(instance=question)
+    return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit quiz question"})
+
+
+@staff_member_required
+def option_add(request, question_id):
+    question = get_object_or_404(QuizQuestion, pk=question_id)
+    if request.method == "POST":
+        form = QuizOptionForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Option saved.")
+            return redirect("accounts:question_list")
+    else:
+        form = QuizOptionForm(initial={"question": question})
+    return render(request, "accounts/content_form.html", {"form": form, "heading": f"Add option: {question.prompt[:50]}"})
+
+
+@staff_member_required
+def option_edit(request, pk):
+    option = get_object_or_404(QuizOption, pk=pk)
+    if request.method == "POST":
+        form = QuizOptionForm(request.POST, instance=option)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Option updated.")
+            return redirect("accounts:question_list")
+    else:
+        form = QuizOptionForm(instance=option)
+    return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit option"})
