@@ -1077,3 +1077,28 @@ body {
   color: var(--ua-navy);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
 }
+
+/* Published lesson-content switcher (shown when more than one lesson exists) */
+.ua-content-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+}
+.ua-content-switcher-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.ua-content-switcher select {
+  max-width: 190px;
+  padding: 5px 8px;
+  border: 1px solid var(--ua-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ua-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}

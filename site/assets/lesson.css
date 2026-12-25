@@ -1036,6 +1036,21 @@
   color: var(--ls-navy-dark);
 }
 
+.ls-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.ls-header .ua-content-switcher { color: #fff; }
+.ls-header .ua-content-switcher select {
+  background: #ffffff14;
+  border-color: #ffffff66;
+  color: #fff;
+}
+.ls-header .ua-content-switcher option { color: #192341; }
+
 /* ── Article navigation in the page nav ─────────────────────────── */
 .ls-visually-hidden {
   position: absolute;

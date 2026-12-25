@@ -20,6 +20,7 @@
           <p class="db-header-title">{{ ui.learner_workspace }}</p>
         </div>
         <div class="db-user">
+          {% include 'core/content-switcher.html' %}
           {% include 'core/lang-switcher.html' %}
           <span class="db-pill">{{ ui.active_learner }}</span>
           <p class="db-user-name">{% firstof learner_name ui.default_learner %}</p>

@@ -4,13 +4,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from audit.services import log_event
-from lessons.models import AcademicContent
+from core.content_selection import published_contents, selected_content
 
 from .models import QuizAttempt, QuizQuestion
 
 
-def published_content():
-    return AcademicContent.objects.filter(is_published=True).first()
+def published_content(request):
+    return selected_content(request)
 
 
 def _question_payload(question, lang):
@@ -21,7 +21,7 @@ def _question_payload(question, lang):
 
 
 def quiz(request):
-    content = published_content()
+    content = published_content(request)
     questions = []
     if content:
         questions = list(
@@ -72,6 +72,7 @@ def quiz(request):
         request,
         "assessment/quiz.html",
         {
+            "contents": published_contents(),
             "content": content,
             "questions": questions,
             "error": error,
@@ -82,7 +83,7 @@ def quiz(request):
 
 
 def quiz_results(request, attempt_id=None):
-    content = published_content()
+    content = published_content(request)
     attempt = None
     if attempt_id is not None:
         attempt = get_object_or_404(QuizAttempt, id=attempt_id)
@@ -111,6 +112,7 @@ def quiz_results(request, attempt_id=None):
         request,
         "assessment/quiz-results.html",
         {
+            "contents": published_contents(),
             "content": content,
             "pass_mark": content.pass_mark if content else 70,
             "attempt": attempt,

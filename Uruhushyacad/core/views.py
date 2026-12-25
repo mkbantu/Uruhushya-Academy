@@ -1,8 +1,7 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
-from lessons.models import AcademicContent
-
+from .content_selection import published_contents, selected_content
 from .forms import ContactForm
 from .models import FAQ, Partner, SchoolInfo
 
@@ -14,7 +13,8 @@ def _public_context(request):
         "rnp_steps": school.steps(request.session.get("content_lang", "en")) if school else [],
         "faqs": FAQ.objects.filter(is_published=True),
         "partners": Partner.objects.filter(is_published=True),
-        "content": AcademicContent.objects.filter(is_published=True).first(),
+        "contents": published_contents(),
+        "content": selected_content(request),
     }
 
 

@@ -8,7 +8,7 @@ class AcademicContentForm(forms.ModelForm):
     class Meta:
         model = AcademicContent
         fields = [
-            "title", "title_rw", "title_fr",
+            "title", "slug", "title_rw", "title_fr",
             "summary", "summary_rw", "summary_fr",
             "source_reference", "language", "pass_mark",
             "is_published",
