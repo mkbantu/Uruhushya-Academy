@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import QuizOption, QuizQuestion
+from .models import QuizAttempt, QuizOption, QuizQuestion
 
 
 class QuizOptionInline(admin.TabularInline):
@@ -21,3 +21,10 @@ class QuizQuestionAdmin(admin.ModelAdmin):
 class QuizOptionAdmin(admin.ModelAdmin):
     list_display = ("label", "question", "is_correct", "order")
     list_filter = ("is_correct",)
+
+@admin.register(QuizAttempt)
+class QuizAttemptAdmin(admin.ModelAdmin):
+    list_display = ("attempted_at", "user", "content", "score_percent", "passed")
+    list_filter = ("passed", "attempted_at")
+    readonly_fields = ("user", "content", "score_percent", "correct_count", "total_count", "passed", "answers", "attempted_at")
+

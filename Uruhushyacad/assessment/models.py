@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -46,3 +47,33 @@ class QuizOption(models.Model):
 
     def __str__(self):
         return self.label[:80]
+
+
+class QuizAttempt(models.Model):
+    """A learner's graded quiz attempt (FR-13, FR-15, FR-19)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="quiz_attempts",
+    )
+    content = models.ForeignKey(
+        "lessons.AcademicContent",
+        on_delete=models.CASCADE,
+        related_name="quiz_attempts",
+    )
+    score_percent = models.PositiveIntegerField(default=0)
+    correct_count = models.PositiveIntegerField(default=0)
+    total_count = models.PositiveIntegerField(default=0)
+    passed = models.BooleanField(default=False)
+    answers = models.JSONField(default=dict, blank=True)
+    attempted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-attempted_at"]
+
+    def __str__(self):
+        who = self.user.get_username() if self.user else "anonymous"
+        return f"{who} {self.score_percent}% ({'passed' if self.passed else 'failed'})"

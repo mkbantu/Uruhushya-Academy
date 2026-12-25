@@ -23,33 +23,40 @@
 
     <main class="content-pad">
       <section class="card-ua text-center" style="padding:28px 20px;">
-        <div style="width:110px;height:110px;border-radius:55px;border:8px solid #d9efe5;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#f4fbf8;">
-          <span style="font-size:30px;font-weight:700;color:#0e7347;line-height:1;">80%</span>
-          <span style="font-size:11px;font-weight:700;color:#0e7347;letter-spacing:0.4px;margin-top:4px;">{{ ui.passed }}</span>
+        <div style="width:110px;height:110px;border-radius:55px;border:8px solid {% if attempt and attempt.passed %}#d9efe5{% else %}#fde8e8{% endif %};margin:0 auto 16px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:{% if attempt and attempt.passed %}#f4fbf8{% else %}#fff8f8{% endif %};">
+          <span style="font-size:30px;font-weight:700;color:{% if attempt and attempt.passed %}#0e7347{% else %}#b3261e{% endif %};line-height:1;">{% if attempt %}{{ attempt.score_percent }}%{% else %}0%{% endif %}</span>
+          <span style="font-size:11px;font-weight:700;color:{% if attempt and attempt.passed %}#0e7347{% else %}#b3261e{% endif %};letter-spacing:0.4px;margin-top:4px;">{% if attempt and attempt.passed %}{{ ui.passed }}{% else %}FAILED{% endif %}</span>
         </div>
-        <h1 class="page-title-sm mb-2">{{ ui.quiz_passed }}</h1>
-        <p class="page-subtitle mb-0">{{ ui.score }} 8 / 10 {{ ui.correct_answers }}</p>
+        <h1 class="page-title-sm mb-2">{% if attempt and attempt.passed %}{{ ui.quiz_passed }}{% else %}Quiz result{% endif %}</h1>
+        <p class="page-subtitle mb-0">{{ ui.score }} {% if attempt %}{{ attempt.correct_count }} / {{ attempt.total_count }}{% else %}0 / 0{% endif %} {{ ui.correct_answers }}</p>
       </section>
 
       <div class="callout" style="border-left-color:#f0b429; background:#fffaf0; color:#6a560f;">
         <strong>{{ ui.review_mistakes }}:</strong> {{ ui.review_callout }} {{ pass_mark }}% {{ ui.or_higher }}
       </div>
 
-      <section class="card-ua">
-        <h2 class="card-title mb-3" style="font-size:16px;">Topic accuracy</h2>
-        <div class="mb-3">
-          <div class="d-flex justify-content-between mb-1" style="font-size:13px;"><span class="fw-semibold">Road Signs</span><span style="color:var(--ua-muted);">90%</span></div>
-          <div class="progress-track" style="height:8px;"><div class="progress-fill green" style="width:90%;"></div></div>
+      {% if review %}
+      <section class="card-ua" style="display:flex;flex-direction:column;gap:14px;">
+        <h2 class="card-title mb-1" style="font-size:16px;">Your answers</h2>
+        {% for item in review %}
+        <div style="padding:12px 0;border-bottom:1px solid #f0f2f6;">
+          <p style="margin:0 0 6px;font-size:14px;font-weight:600;color:#0f1b2d;">{% t item.question 'prompt' content_lang %}</p>
+          <p style="margin:0;font-size:13px;color:{% if item.is_correct %}#0e7347{% else %}#b3261e{% endif %};">
+            {% if item.chosen %}{% t item.chosen 'label' content_lang %}{% else %}No answer{% endif %}
+            {% if not item.is_correct and item.correct %}<span style="color:#5a6670;"> — Correct: {% t item.correct 'label' content_lang %}</span>{% endif %}
+          </p>
         </div>
-        <div>
-          <div class="d-flex justify-content-between mb-1" style="font-size:13px;"><span class="fw-semibold">Penalties &amp; Fees</span><span style="color:var(--ua-muted);">70%</span></div>
-          <div class="progress-track" style="height:8px;"><div class="progress-fill" style="width:70%; background:#f0b429;"></div></div>
-        </div>
+        {% endfor %}
       </section>
+      {% endif %}
 
-      <div class="d-flex gap-3 flex-column">
-        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:lesson' %}">{{ ui.next_lesson }} <span aria-hidden="true" class="ms-1">&rarr;</span></a>
-        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'lessons:review' %}">{{ ui.review_mistakes }}</a>
+      <div class="d-flex gap-3 flex-column flex-sm-row">
+        <a class="btn-ua" style="background:#eef3fb; color:var(--ua-navy);" href="{% url 'assessment:quiz' %}">{{ ui.review_mistakes }}</a>
+        {% if attempt and attempt.passed %}
+        <a class="btn-ua btn-ua-primary" href="{% url 'lessons:dashboard' %}">{{ ui.next_lesson }}</a>
+        {% else %}
+        <a class="btn-ua btn-ua-primary" href="{% url 'assessment:quiz' %}">Retake quiz</a>
+        {% endif %}
       </div>
     </main>
   </div>
