@@ -150,6 +150,14 @@
   color: #283a64;
 }
 
+.db-header .ua-content-switcher { color: #fff; }
+.db-header .ua-content-switcher select {
+  background: #ffffff14;
+  border-color: #ffffff66;
+  color: #fff;
+}
+.db-header .ua-content-switcher option { color: #192341; }
+
 /* ── Content shell: fixed-height horizontal workspace ───────────── */
 .db-content {
   width: 100%;

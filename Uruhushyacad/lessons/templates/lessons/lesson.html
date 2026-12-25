@@ -34,7 +34,10 @@
           <img class="ls-logo" src="{% static 'figma/lesson-logo.svg' %}" alt="">
           <p class="ls-header-title">{% t content 'title' content_lang %}</p>
         </a>
-        {% include 'core/lang-switcher.html' %}
+        <div class="ls-header-right">
+          {% include 'core/content-switcher.html' %}
+          {% include 'core/lang-switcher.html' %}
+        </div>
       </header>
       <div class="ls-checkered" aria-hidden="true"></div>
     </div>

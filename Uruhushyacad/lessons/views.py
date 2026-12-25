@@ -4,6 +4,7 @@ from django.db.models import Prefetch
 from django.shortcuts import render
 
 from assessment.models import QuizQuestion
+from core.content_selection import selected_content
 
 from .models import (
     LANGUAGES,
@@ -33,7 +34,9 @@ def gazette_groups(sections):
 
 
 def published_contents():
-    return AcademicContent.objects.filter(is_published=True).prefetch_related(
+    return AcademicContent.objects.filter(is_published=True).order_by(
+        "position", "id"
+    ).prefetch_related(
         Prefetch(
             "sections", queryset=ContentSection.objects.filter(is_published=True)
         ),
@@ -45,6 +48,35 @@ def published_contents():
     )
 
 
+def active_content(request):
+    """Return the learner-selected published content with prefetched relations."""
+    contents = list(published_contents())
+    if not contents:
+        request.session.pop("active_content_id", None)
+        return None
+
+    requested = request.GET.get("content")
+    if requested:
+        match = next(
+            (
+                item
+                for item in contents
+                if item.slug == requested or str(item.pk) == str(requested)
+            ),
+            None,
+        )
+        if match:
+            request.session["active_content_id"] = match.pk
+            return match
+
+    active_id = request.session.get("active_content_id")
+    for item in contents:
+        if item.pk == active_id:
+            return item
+
+    return contents[0]
+
+
 def dashboard(request):
     """Render the learner workspace using only published DB content and session progress."""
     account = None
@@ -53,7 +85,7 @@ def dashboard(request):
         account = getattr(request.user, "account", None)
         learner_name = request.user.get_full_name().strip() or request.user.get_username()
     contents = list(published_contents())
-    content = contents[0] if contents else None
+    content = active_content(request)
     progress = [
         step
         for item in contents
@@ -144,7 +176,7 @@ def lesson(request, mode="article", article_id=None):
     Knowledge checkpoint through the same Figma page navigation.
     """
     mode = mode if mode in VIEW_MODES else "article"
-    content = published_contents().first()
+    content = active_content(request)
     sections = {}
     steps = list(content.steps.all()) if content else []
     progress_steps = [step for step in steps if step.group == "progression"]
@@ -184,7 +216,7 @@ def lesson(request, mode="article", article_id=None):
             if article_index + 1 < len(articles)
             else None
         )
-        ref = (current_article.order_ref or "").split()[0]
+        ref = (current_article.order_ref or "other").split()[0]
         article_order = next(
             (
                 section
@@ -247,6 +279,7 @@ def lesson(request, mode="article", article_id=None):
         request,
         "lessons/lesson.html",
         {
+            "contents": list(published_contents()),
             "content": content,
             "sections": sections,
             "view_mode": mode,
@@ -274,7 +307,7 @@ def lesson(request, mode="article", article_id=None):
 
 def review(request):
     contents = list(published_contents())
-    content = contents[0] if contents else None
+    content = active_content(request)
     questions = []
     if content:
         questions = list(

@@ -1,0 +1,12 @@
+{% load content_i18n %}
+{% if contents|length > 1 %}
+<form method="get" class="ua-content-switcher" aria-label="Choose lesson content">
+  {% if content_lang %}<input type="hidden" name="lang" value="{{ content_lang }}">{% endif %}
+  <label class="ua-content-switcher-label" for="ua-content-select">Lesson</label>
+  <select id="ua-content-select" name="content" onchange="this.form.submit()">
+    {% for item in contents %}
+    <option value="{{ item.slug }}"{% if content and item.pk == content.pk %} selected{% endif %}>{% t item 'title' content_lang %}</option>
+    {% endfor %}
+  </select>
+</form>
+{% endif %}

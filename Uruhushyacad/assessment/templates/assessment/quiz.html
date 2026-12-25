@@ -21,6 +21,7 @@
         <p class="eyebrow mb-0">{{ ui.lesson_quiz }}</p>
         <p class="header-title mb-0" style="font-size:16px;">{% if content %}{% t content 'title' content_lang %}{% else %}Quiz{% endif %}</p>
       </div>
+      {% include 'core/content-switcher.html' %}
       {% include 'core/lang-switcher.html' %}
       {% if questions %}<span class="badge-status pending">Question 1/{{ questions|length }}</span>{% endif %}
     </header>

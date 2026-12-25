@@ -18,7 +18,7 @@
     </div>
     <nav class="desktop-nav" aria-label="Teacher navigation">
       <a class="active" href="{% url 'teacher:dashboard' %}">Lesson dashboard</a>
-      <a href="{% url 'teacher:content_edit' %}">Edit lesson</a>
+      <a href="{% url 'teacher:content_add' %}">Add lesson content</a>
       <a href="{% url 'teacher:section_add' %}">Add section</a>
       <a href="{% url 'teacher:question_add' %}">Add question</a>
       <a href="{% url 'core:home' %}">Site</a>
@@ -32,41 +32,70 @@
         <p style="margin:6px 0 0; font-size:14px; color:var(--ua-muted);">Insert and edit the lesson content given to students.</p>
       </div>
       <div class="d-flex gap-2 flex-wrap">
-        <a class="btn-ua btn-ua-primary" href="{% url 'teacher:content_edit' %}">Edit lesson content</a>
-        <a class="btn-ua" style="background:#eef3fb;color:var(--ua-navy);" href="{% url 'teacher:section_add' %}">Add section</a>
+        <a class="btn-ua btn-ua-primary" href="{% url 'teacher:content_add' %}">Add lesson content</a>
+        {% if content %}
+        <a class="btn-ua" style="background:#eef3fb;color:var(--ua-navy);" href="{% url 'teacher:content_edit' content.pk %}">Edit current</a>
+        <a class="btn-ua" style="background:#eef3fb;color:var(--ua-navy);" href="{% url 'teacher:section_add' %}?content={{ content.pk }}">Add section</a>
+        {% endif %}
       </div>
     </div>
 
     {% if messages %}{% for message in messages %}<div class="panel" style="margin-bottom:16px; border-left:4px solid #0e7347;">{{ message }}</div>{% endfor %}{% endif %}
 
     <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-4"><div class="stat-card"><p class="stat-label">Lesson sections</p><p class="stat-value">{{ sections_count }}</p><p class="stat-note" style="color:var(--ua-muted);">Articles/blocks in the lesson</p></div></div>
-      <div class="col-6 col-lg-4"><div class="stat-card"><p class="stat-label">Quiz questions</p><p class="stat-value">{{ questions_count }}</p><p class="stat-note" style="color:var(--ua-muted);">Assessment questions</p></div></div>
-      <div class="col-12 col-lg-4"><div class="stat-card"><p class="stat-label">Published</p><p class="stat-value">{% if content and content.is_published %}Yes{% else %}No{% endif %}</p><p class="stat-note" style="color:var(--ua-muted);">Student visibility</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Lesson contents</p><p class="stat-value">{{ contents|length }}</p><p class="stat-note" style="color:var(--ua-muted);">Course records</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Lesson sections</p><p class="stat-value">{{ sections_count }}</p><p class="stat-note" style="color:var(--ua-muted);">In selected content</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Quiz questions</p><p class="stat-value">{{ questions_count }}</p><p class="stat-note" style="color:var(--ua-muted);">In selected content</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><p class="stat-label">Published</p><p class="stat-value">{% if content and content.is_published %}Yes{% else %}No{% endif %}</p><p class="stat-note" style="color:var(--ua-muted);">Student visibility</p></div></div>
     </div>
 
     <div class="panel mb-4">
       <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
-        <h2 class="card-title mb-0" style="font-size:18px;">Lesson content</h2>
-        <a class="text-link" href="{% url 'teacher:content_edit' %}">Edit</a>
+        <h2 class="card-title mb-0" style="font-size:18px;">Lesson contents</h2>
+        <a class="text-link" href="{% url 'teacher:content_add' %}">Add another lesson content</a>
       </div>
-      {% if content %}
-      <table class="table-clean"><tbody>
-        <tr><th style="width:180px;">Title (EN)</th><td>{{ content.title }}</td></tr>
-        <tr><th>Title (RW)</th><td>{{ content.title_rw|default:"—" }}</td></tr>
-        <tr><th>Title (FR)</th><td>{{ content.title_fr|default:"—" }}</td></tr>
-        <tr><th>Summary</th><td>{{ content.summary|default:"—" }}</td></tr>
-        <tr><th>Pass mark</th><td>{{ content.pass_mark }}%</td></tr>
-      </tbody></table>
+      {% if contents %}
+      <div class="table-responsive">
+        <table class="table-clean">
+          <thead><tr><th>Title (EN)</th><th>Kinyarwanda</th><th>French</th><th>Published</th><th></th></tr></thead>
+          <tbody>
+            {% for item in contents %}
+            <tr {% if content and item.pk == content.pk %}style="background:#eef3fb;"{% endif %}>
+              <td class="fw-semibold"><a class="text-link" href="{% url 'teacher:dashboard' %}?content={{ item.pk }}">{{ item.title }}</a></td>
+              <td>{{ item.title_rw|default:"—" }}</td>
+              <td>{{ item.title_fr|default:"—" }}</td>
+              <td>{{ item.is_published|yesno:"Yes,No" }}</td>
+              <td class="d-flex gap-3 flex-wrap">
+                <a class="text-link" href="{% url 'teacher:content_edit' item.pk %}">Edit</a>
+                <a class="text-link" href="{% url 'lessons:dashboard' %}?content={{ item.slug }}">View as learner</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
       {% else %}
-      <p style="color:var(--ua-muted);margin:0;">No lesson content yet. <a class="text-link" href="{% url 'teacher:content_edit' %}">Create it</a>.</p>
+      <p style="color:var(--ua-muted);margin:0;">No lesson content yet. <a class="text-link" href="{% url 'teacher:content_add' %}">Create it</a>.</p>
       {% endif %}
+    </div>
+
+    {% if content %}
+    <div class="panel mb-4">
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="card-title mb-0" style="font-size:18px;">Selected lesson content</h2>
+        <a class="text-link" href="{% url 'teacher:content_edit' content.pk %}">Edit</a>
+      </div>
+      <table class="table-clean"><tbody>
+        <tr><th style="width:180px;">Summary (EN)</th><td>{{ content.summary|default:"—" }}</td></tr>
+        <tr><th>Pass mark</th><td>{{ content.pass_mark }}%</td></tr>
+        <tr><th>Source</th><td>{{ content.source_reference|default:"—" }}</td></tr>
+      </tbody></table>
     </div>
 
     <div class="panel mb-4">
       <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
         <h2 class="card-title mb-0" style="font-size:18px;">Lesson sections</h2>
-        <a class="text-link" href="{% url 'teacher:section_add' %}">Add section</a>
+        <a class="text-link" href="{% url 'teacher:section_add' %}?content={{ content.pk }}">Add section</a>
       </div>
       <div class="table-responsive">
         <table class="table-clean">
@@ -92,7 +121,7 @@
     <div class="panel" id="questions">
       <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
         <h2 class="card-title mb-0" style="font-size:18px;">Quiz questions</h2>
-        <a class="text-link" href="{% url 'teacher:question_add' %}">Add question</a>
+        <a class="text-link" href="{% url 'teacher:question_add' %}?content={{ content.pk }}">Add question</a>
       </div>
       {% for question in questions %}
       <div style="padding:14px 0; border-bottom:1px solid var(--ua-border);">
@@ -121,6 +150,7 @@
       <p style="color:var(--ua-muted);margin:0;">No questions yet.</p>
       {% endfor %}
     </div>
+    {% endif %}
   </main>
 </body>
 </html>
