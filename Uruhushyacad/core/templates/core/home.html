@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{% load static content_i18n %}
+{% load static content_i18n humanize %}
 <html lang="{{ content_lang }}">
 <head>
   <meta charset="UTF-8">
@@ -225,7 +225,7 @@
                 <span class="ld-trust-num" aria-hidden="true">01</span>
                 <div class="ld-trust-item-copy">
                   <p class="ld-trust-item-title">ANPAER-accredited partner school</p>
-                  <p class="ld-trust-item-desc">Training is delivered with a licensed partner school · ANPAER licence: [insert number].</p>
+                  <p class="ld-trust-item-desc">Training is delivered with a licensed partner school · ANPAER licence: {{ school_info.anpaer_license_no|default:"Not published" }}.</p>
                 </div>
               </article>
               <article class="ld-trust-item">
@@ -266,6 +266,41 @@
                 <p class="ld-card-copy">Finish with a certificate that includes a unique serial number and QR code.</p>
               </article>
             </div>
+          </section>
+
+          <!-- Price and path to the official RNP theory test (FR-41, FR-42) -->
+          <section class="ld-section" aria-labelledby="ld-path-title">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">Course fee &amp; next steps</span>
+              <h2 class="ld-section-title" id="ld-path-title">Your path to the RNP theory test.</h2>
+              <p class="ld-section-copy">Training is offered at {% if school_info.course_price %}{{ school_info.course_price|floatformat:0|intcomma }} RWF{% else %}a price set by our partner school{% endif %} under ANPAER licence {{ school_info.anpaer_license_no|default:"—" }}.</p>
+            </div>
+            {% if rnp_steps %}
+            <ol class="ld-path-list">
+              {% for step in rnp_steps %}
+              <li class="ld-path-item">{{ step }}</li>
+              {% endfor %}
+            </ol>
+            {% endif %}
+          </section>
+
+          <!-- Frequently asked questions (DB-driven) -->
+          <section class="ld-section" aria-labelledby="ld-faq-title">
+            <div class="ld-section-header">
+              <span class="ld-eyebrow">Questions</span>
+              <h2 class="ld-section-title" id="ld-faq-title">Frequently asked questions.</h2>
+            </div>
+            <div class="ld-faq-list">
+              {% for faq in faqs %}
+              <article class="ld-faq">
+                <h3 class="ld-faq-q">{% t faq 'question' content_lang %}</h3>
+                <p class="ld-faq-a">{% t faq 'answer' content_lang %}</p>
+              </article>
+              {% empty %}
+              <p class="ld-section-copy">No questions have been published yet.</p>
+              {% endfor %}
+            </div>
+            <p class="ld-section-copy">Still have a question? <a class="text-link" href="{% url 'core:contact' %}">Contact us</a>.</p>
           </section>
 
           <!-- Partners -->

@@ -835,3 +835,133 @@
     padding: 20px;
   }
 }
+
+/* ── Database-driven public info: RNP steps, FAQ, contact ─────────── */
+.ld-path-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: ld-path;
+}
+
+.ld-path-item {
+  counter-increment: ld-path;
+  padding: 14px 18px 14px 56px;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 14px;
+  color: var(--ld-ink);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 2px 6px #0000000f;
+}
+
+.ld-path-item::before {
+  content: counter(ld-path);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--ld-navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ld-faq-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ld-faq {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px #0000000f;
+}
+
+.ld-faq-q {
+  margin: 0 0 6px;
+  color: var(--ld-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ld-faq-a {
+  margin: 0;
+  color: var(--ld-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ld-contact-card {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px #0000000f;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ld-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ld-contact-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ld-ink);
+}
+
+.ld-contact-input,
+.ld-contact-textarea {
+  padding: 11px 13px;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ld-ink);
+  background: #fff;
+}
+
+.ld-contact-input:focus,
+.ld-contact-textarea:focus {
+  outline: none;
+  border-color: var(--ld-navy);
+}
+
+.ld-contact-error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 12px;
+}
+
+.ld-contact-success {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e7f6ef;
+  color: #0e7347;
+  font-size: 14px;
+  font-weight: 600;
+}
