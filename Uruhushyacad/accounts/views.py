@@ -1,5 +1,7 @@
-from django.contrib.auth import authenticate, get_user_model, login as auth_login
+from django.contrib.auth import authenticate, get_user_model, login as auth_login, logout as auth_logout
 from django.shortcuts import redirect, render
+
+from audit.services import log_event
 
 from .forms import RegisterForm
 from .models import Account
@@ -33,6 +35,7 @@ def register(request):
                 driving_school=form.cleaned_data["driving_school"],
             )
             auth_login(request, user)
+            log_event(request, "account_registered", target=user.username)
             return redirect("lessons:dashboard")
     else:
         form = RegisterForm()
@@ -73,6 +76,7 @@ def login(request):
 
         if user is not None:
             auth_login(request, user)
+            log_event(request, "login", target=user.username)
             next_url = request.POST.get("next") or request.GET.get("next")
             return redirect(next_url or "lessons:dashboard")
         error = "Invalid phone/email or password."
@@ -89,6 +93,7 @@ def sms_verification(request):
         if account:
             account.is_phone_verified = True
             account.save(update_fields=["is_phone_verified"])
+            log_event(request, "phone_verified", target=request.user.username)
         return redirect("lessons:dashboard")
     return render(request, "accounts/sms-verification.html")
 
@@ -99,8 +104,16 @@ def liveness(request):
         if account:
             account.is_identity_verified = True
             account.save(update_fields=["is_identity_verified"])
+            log_event(request, "identity_verified", target=request.user.username)
         return redirect("lessons:dashboard")
     return render(request, "accounts/liveness.html")
+
+
+def logout(request):
+    if request.user.is_authenticated:
+        log_event(request, "logout", target=request.user.username)
+    auth_logout(request)
+    return redirect("core:home")
 
 
 def school_officer_dashboard(request):

@@ -29,7 +29,7 @@ body {
 
 .page-bg {
   min-height: 100vh;
-  background-image: url('../assets/images/hero-bg.png');
+  background-image: url('../images/hero-bg.png');
   background-size: 45.5px 222.5px;
   background-position: top left;
   background-repeat: repeat;
@@ -1049,4 +1049,31 @@ body {
   .desktop-nav { display: none; }
   .desktop-main { padding: 20px 16px 32px; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Trilingual content switcher */
+.ua-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: #eef2f7;
+  border: 1px solid var(--ua-border);
+  border-radius: 10px;
+}
+.ua-lang-link {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--ua-muted);
+  text-decoration: none;
+}
+.ua-lang-link:hover { color: var(--ua-navy); }
+.ua-lang-link.is-active {
+  background: #fff;
+  color: var(--ua-navy);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
 }

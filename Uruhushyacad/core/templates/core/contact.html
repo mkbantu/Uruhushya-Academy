@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% load static content_i18n %}
+<html lang="{{ content_lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Uruhushya Academy and its ANPAER-accredited partner school.">
+  <title>Contact | Uruhushya Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'landing.css' %}">
+</head>
+<body class="ld-landing">
+  <div class="ld-page">
+    <header class="ld-top fixed-top">
+      <div class="ld-top-inner ld-frame">
+        <a class="ld-brand" href="{% url 'core:home' %}">
+          <span class="ld-logo" aria-hidden="true">UA</span>
+          <span class="ld-brand-name">Uruhushya Academy</span>
+        </a>
+        <nav class="ld-nav" aria-label="Primary navigation">
+          <a class="ld-login" href="{% url 'core:home' %}">Home</a>
+          <a class="ld-login" href="{% url 'accounts:login' %}">Log in</a>
+          <a class="ld-register" href="{% url 'accounts:register' %}">Register</a>
+          {% include 'core/lang-switcher.html' %}
+        </nav>
+        <div class="ld-checkered" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="ld-body">
+      <div class="ld-frame">
+        <div class="ld-content" style="flex-direction:column; align-items:center;">
+          <div class="ld-section-header" style="text-align:center;">
+            <span class="ld-eyebrow">Get in touch</span>
+            <h1 class="ld-section-title">Contact the partner school</h1>
+            <p class="ld-section-copy">
+              {% if school_info %}
+              {{ school_info.school_name }} · ANPAER licence: {{ school_info.anpaer_license_no }} · {{ school_info.phone }}
+              {% endif %}
+            </p>
+          </div>
+
+          {% if messages %}
+            {% for message in messages %}
+            <p class="ld-contact-success" role="status">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+
+          <form class="ld-contact-card" method="post" action="{% url 'core:contact' %}">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<p class="ld-contact-error">{{ form.non_field_errors|striptags }}</p>{% endif %}
+            <div class="ld-contact-field">
+              <label class="ld-contact-label" for="{{ form.name.id_for_label }}">Full name</label>
+              {{ form.name }}
+              {% if form.name.errors %}<p class="ld-contact-error">{{ form.name.errors|striptags }}</p>{% endif %}
+            </div>
+            <div class="ld-contact-field">
+              <label class="ld-contact-label" for="{{ form.phone.id_for_label }}">Phone number</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<p class="ld-contact-error">{{ form.phone.errors|striptags }}</p>{% endif %}
+            </div>
+            <div class="ld-contact-field">
+              <label class="ld-contact-label" for="{{ form.email.id_for_label }}">Email (optional)</label>
+              {{ form.email }}
+            </div>
+            <div class="ld-contact-field">
+              <label class="ld-contact-label" for="{{ form.message.id_for_label }}">Message</label>
+              {{ form.message }}
+              {% if form.message.errors %}<p class="ld-contact-error">{{ form.message.errors|striptags }}</p>{% endif %}
+            </div>
+            <button class="ld-btn ld-btn-primary" type="submit">Send message &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

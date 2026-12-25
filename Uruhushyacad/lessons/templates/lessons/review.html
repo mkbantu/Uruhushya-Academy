@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-{% load static %}
-<html lang="en">
+{% load static content_i18n %}
+<html lang="{{ content_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,9 +27,10 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div>
-        <p class="header-title mb-0">Daily Review</p>
+        <p class="header-title mb-0">{{ ui.daily_review }}</p>
         <p class="mb-0" style="font-size:12px; color:var(--ua-muted);">Spaced repetition</p>
       </div>
+      {% include 'core/lang-switcher.html' %}
     </header>
 
     <main class="content-pad">
@@ -41,18 +42,26 @@
 
       <section class="card-ua" style="display:flex; flex-direction:column; gap:16px;">
         <div class="d-flex justify-content-between align-items-center gap-2">
-          <span class="eyebrow">Question 1 of 5</span>
+          <span class="eyebrow">Question 1/{{ questions|length }}</span>
           <span class="badge-status pending">Due today</span>
         </div>
 
-        <h1 class="page-title-sm">What is the absolute maximum speed limit allowed on urban public roads in Rwanda if there are no signs?</h1>
+        {% for question in questions %}
+        <h1 class="page-title-sm">{% t question 'prompt' content_lang %}</h1>
 
         <hr class="my-0" style="border-color:#edf0f3; opacity:1;">
 
         <div>
           <p class="eyebrow mb-2">Answer</p>
-          <p class="mb-0" style="font-size:14px; line-height:1.7; color:#3f4b57;">The speed limit is 40 km/h in urban/built-up areas unless indicated otherwise.</p>
+          {% for option in question.options.all %}
+          {% if option.is_correct %}
+          <p class="mb-0" style="font-size:14px; line-height:1.7; color:#3f4b57;">{% t option 'label' content_lang %}</p>
+          {% endif %}
+          {% endfor %}
         </div>
+        {% empty %}
+        <p class="page-subtitle mb-0">{{ ui.no_quiz }}</p>
+        {% endfor %}
       </section>
 
       <section>

@@ -1,0 +1,8 @@
+<div class="ua-lang-switcher" role="group" aria-label="Content language">
+  {% for code, label in content_languages %}
+  <a href="?lang={{ code }}"
+     class="ua-lang-link{% if content_lang == code %} is-active{% endif %}"
+     {% if content_lang == code %}aria-current="true"{% endif %}
+     title="{{ label }}">{{ code|upper }}</a>
+  {% endfor %}
+</div>

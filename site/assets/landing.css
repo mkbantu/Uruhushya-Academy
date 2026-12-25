@@ -35,16 +35,16 @@
 
 .ld-frame {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .ld-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 32px;
-  padding: 32px 60px 48px 64px;
+  padding: 32px 48px 48px;
 }
 
 .ld-content p {
@@ -139,24 +139,48 @@
   white-space: nowrap;
 }
 
-.ld-lang-button {
-  width: 40px;
+.ld-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   height: 40px;
-  flex: 0 0 40px;
+  padding: 0 8px;
   border: 1px solid #ffffff66;
   border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
+  background: #ffffff14;
 }
 
 .ld-flag {
   display: block;
   width: 24px;
   height: 16px;
+  margin-right: 4px;
   border-radius: 2px;
   object-fit: cover;
+}
+
+.ld-lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 13px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.ld-lang-link:hover {
+  background: #ffffff26;
+}
+
+.ld-lang-link.is-active {
+  background: var(--ld-white);
+  color: var(--ld-navy);
 }
 
 /* Decorative checkered strip from the Figma canvas (35 × 32px cells). */
@@ -756,11 +780,14 @@
     height: 36px;
   }
 
-  .ld-lang-button {
-    width: 36px;
+  .ld-lang-switcher {
     height: 36px;
-    flex-basis: 36px;
-    border-radius: 18px;
+    padding: 0 6px;
+    gap: 2px;
+  }
+
+  .ld-flag {
+    display: none;
   }
 
   .ld-content {
@@ -807,4 +834,134 @@
   .ld-partners {
     padding: 20px;
   }
+}
+
+/* ── Database-driven public info: RNP steps, FAQ, contact ─────────── */
+.ld-path-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-reset: ld-path;
+}
+
+.ld-path-item {
+  counter-increment: ld-path;
+  padding: 14px 18px 14px 56px;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 14px;
+  color: var(--ld-ink);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 2px 6px #0000000f;
+}
+
+.ld-path-item::before {
+  content: counter(ld-path);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--ld-navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ld-faq-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ld-faq {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px #0000000f;
+}
+
+.ld-faq-q {
+  margin: 0 0 6px;
+  color: var(--ld-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ld-faq-a {
+  margin: 0;
+  color: var(--ld-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ld-contact-card {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px #0000000f;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ld-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ld-contact-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ld-ink);
+}
+
+.ld-contact-input,
+.ld-contact-textarea {
+  padding: 11px 13px;
+  border: 1px solid var(--ld-lavender);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ld-ink);
+  background: #fff;
+}
+
+.ld-contact-input:focus,
+.ld-contact-textarea:focus {
+  outline: none;
+  border-color: var(--ld-navy);
+}
+
+.ld-contact-error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 12px;
+}
+
+.ld-contact-success {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e7f6ef;
+  color: #0e7347;
+  font-size: 14px;
+  font-weight: 600;
 }

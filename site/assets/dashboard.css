@@ -1,0 +1,641 @@
+/* Uruhushya Academy learner dashboard — translated from Figma
+   "Dashboard · Learner journey" (node 163:842).
+   Scoped to .db-* classes so the landing and lesson screens keep their styles. */
+
+.db-body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f1b2d;
+  background-color: #eef2f8;
+}
+
+.db-page,
+.db-page *,
+.db-page *::before,
+.db-page *::after {
+  box-sizing: border-box;
+}
+
+.db-page p,
+.db-page h1,
+.db-page h2 {
+  margin: 0;
+}
+
+.db-page {
+  height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #eef2f8;
+  background-image: url("images/hero-bg.png");
+  background-size: 45.5px 222.5px;
+  background-position: top left;
+  background-repeat: repeat;
+}
+
+/* ── Header + decorative checkered strip ────────────────────────── */
+.db-topbar {
+  width: 100%;
+  flex: 0 0 auto;
+  background: #1a2b6d;
+}
+
+.db-header {
+  width: 100%;
+  max-width: 1100px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.db-brand-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.db-brand-kicker {
+  color: #b8c4d8;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.db-header-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.db-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 0 0 auto;
+}
+
+.db-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #d8dfed;
+  color: #192341;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.db-user-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.db-checkered {
+  width: 100%;
+  height: 16px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f2c200 0 32px,
+    #1a2b6d 32px 64px
+  );
+}
+
+/* ── Language switcher in the dark header ───────────────────────── */
+.db-header .ua-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: #ffffff14;
+  border: 1px solid #ffffff66;
+  border-radius: 20px;
+}
+
+.db-header .ua-lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 30px;
+  padding: 0 9px;
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.db-header .ua-lang-link:hover {
+  background: #ffffff26;
+}
+
+.db-header .ua-lang-link.is-active {
+  background: #fff;
+  color: #283a64;
+}
+
+/* ── Content shell: fixed-height horizontal workspace ───────────── */
+.db-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 32px 20px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.db-card {
+  width: 100%;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #d8dfed;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px #0000000f;
+}
+
+.db-main-column {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.db-card-title {
+  color: #0f1b2d;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: normal;
+}
+
+/* ── Welcome hero ───────────────────────────────────────────────── */
+.db-hero {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 0 0 auto;
+}
+
+.db-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.db-hero-title {
+  color: #0f1b2d;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: normal;
+  word-break: break-word;
+}
+
+.db-hero-sub {
+  color: #6b7a85;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.db-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.db-btn-primary,
+.db-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.db-btn-primary {
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #1b2a63;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.db-btn-secondary {
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: #283a64;
+  font-size: 14px;
+  line-height: normal;
+}
+
+.db-btn-primary:hover,
+.db-btn-secondary:hover {
+  filter: brightness(1.12);
+}
+
+/* ── Account verification notice (only shown when incomplete) ───── */
+.db-verify {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-color: #f0d9a8;
+  background: #fffaf0;
+}
+
+.db-verify-note {
+  color: #6b7a85;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.db-verify-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.db-verify-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #d8dfed;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.db-verify-item:hover {
+  border-color: #283a64;
+}
+
+.db-verify-num {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #e6ebf4;
+  color: #283a64;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.db-verify-num.is-done {
+  background: #283a64;
+  color: #fff;
+}
+
+.db-verify-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.db-verify-title {
+  color: #0f1b2d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.db-verify-sub {
+  color: #6b7a85;
+  font-size: 12px;
+}
+
+.db-verify-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2c200;
+  color: #192341;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.db-verify-badge.is-done {
+  background: #d8dfed;
+}
+
+/* ── Stat cards ─────────────────────────────────────────────────── */
+.db-stats {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.db-stat {
+  padding: 16px;
+  border-radius: 16px;
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.db-stat-label {
+  color: #6b7a85;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.db-stat-value {
+  color: #0f1b2d;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.db-stat-note {
+  color: #6b7a85;
+  font-size: 12px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Syllabus progress (left panel) + recent achievements ───────── */
+.db-syllabus {
+  padding: 18px;
+  flex: 0 0 42%;
+  max-width: 560px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.db-modules {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.db-module-row {
+  width: 100%;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.db-module-row:last-child {
+  border-bottom: 0;
+}
+
+.db-module-copy {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.db-module-title {
+  color: #0f1b2d;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: normal;
+  word-break: break-word;
+}
+
+.db-module-sub {
+  color: #6b7a85;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.db-track {
+  width: auto;
+  flex: 0 1 160px;
+  min-width: 90px;
+  max-width: 300px;
+  height: 8px;
+  border-radius: 99px;
+  background: #f6faf8;
+  overflow: hidden;
+}
+
+.db-fill {
+  height: 8px;
+  border-radius: 99px;
+  background: #283a64;
+  transition: width 0.25s ease;
+}
+
+.db-achievements {
+  flex: 0 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.db-achievement-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.db-achievement {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.db-ellipse {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  display: block;
+}
+
+.db-achievement-copy {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.db-achievement-title {
+  color: #0f1b2d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  word-break: break-word;
+}
+
+.db-achievement-meta {
+  color: #6b7a85;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+/* Keep the two horizontal panes side by side on laptops; only the
+   inner panes scroll so the document itself never scrolls. */
+@media (min-width: 1400px) {
+  .db-content {
+    padding: 20px 48px 24px;
+  }
+}
+
+@media (max-width: 980px) {
+  .db-syllabus {
+    flex-basis: 38%;
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 860px) {
+  .db-header,
+  .db-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .db-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .db-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .db-content {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 12px;
+    padding-bottom: 16px;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .db-syllabus,
+  .db-main-column {
+    width: 100%;
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: 0;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .db-header,
+  .db-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .db-header {
+    gap: 8px;
+  }
+
+  .db-brand-kicker {
+    font-size: 13px;
+  }
+
+  .db-header-title {
+    font-size: 15px;
+  }
+
+  .db-user {
+    gap: 8px;
+  }
+
+  .db-user-name {
+    font-size: 12px;
+  }
+
+  .db-card {
+    padding: 16px;
+  }
+
+  .db-hero-title {
+    font-size: 20px;
+  }
+
+  .db-actions {
+    flex-wrap: wrap;
+  }
+
+  .db-stats {
+    flex-direction: column;
+  }
+
+  .db-stat {
+    flex: 0 0 auto;
+  }
+
+  .db-module-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .db-track {
+    width: 100%;
+    max-width: 300px;
+    flex: 0 0 auto;
+  }
+}
