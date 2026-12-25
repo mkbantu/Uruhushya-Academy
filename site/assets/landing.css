@@ -35,16 +35,16 @@
 
 .ld-frame {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .ld-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 32px;
-  padding: 32px 60px 48px 64px;
+  padding: 32px 48px 48px;
 }
 
 .ld-content p {
