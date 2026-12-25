@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "certificates",
     "payments",
     "audit",
+    "teacher",
 ]
 
 MIDDLEWARE = [

@@ -135,7 +135,7 @@ def instructor_dashboard(request):
     return render(request, "accounts/instructor-dashboard.html")
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def admin_panel(request):
     content = AcademicContent.objects.first()
     context = {
@@ -150,7 +150,7 @@ def admin_panel(request):
     return render(request, "accounts/admin.html", context)
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def content_edit(request):
     content = AcademicContent.objects.first()
     if content is None:
@@ -166,14 +166,14 @@ def content_edit(request):
     return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit course content", "content": content})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def section_list(request):
     content = AcademicContent.objects.first()
     sections = ContentSection.objects.filter(content=content).order_by("kind", "order", "id") if content else ContentSection.objects.none()
     return render(request, "accounts/section_list.html", {"sections": sections, "content": content})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def section_add(request):
     content = AcademicContent.objects.first()
     if request.method == "POST":
@@ -187,7 +187,7 @@ def section_add(request):
     return render(request, "accounts/content_form.html", {"form": form, "heading": "Add section"})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def section_edit(request, pk):
     section = get_object_or_404(ContentSection, pk=pk)
     if request.method == "POST":
@@ -201,14 +201,14 @@ def section_edit(request, pk):
     return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit section"})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def question_list(request):
     content = AcademicContent.objects.first()
     questions = QuizQuestion.objects.filter(content=content).prefetch_related("options").order_by("order", "id") if content else QuizQuestion.objects.none()
     return render(request, "accounts/question_list.html", {"questions": questions, "content": content})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def question_add(request):
     content = AcademicContent.objects.first()
     if request.method == "POST":
@@ -222,7 +222,7 @@ def question_add(request):
     return render(request, "accounts/content_form.html", {"form": form, "heading": "Add quiz question"})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def question_edit(request, pk):
     question = get_object_or_404(QuizQuestion, pk=pk)
     if request.method == "POST":
@@ -236,7 +236,7 @@ def question_edit(request, pk):
     return render(request, "accounts/content_form.html", {"form": form, "heading": "Edit quiz question"})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def option_add(request, question_id):
     question = get_object_or_404(QuizQuestion, pk=question_id)
     if request.method == "POST":
@@ -250,7 +250,7 @@ def option_add(request, question_id):
     return render(request, "accounts/content_form.html", {"form": form, "heading": f"Add option: {question.prompt[:50]}"})
 
 
-@staff_member_required
+@staff_member_required(login_url="accounts:login")
 def option_edit(request, pk):
     option = get_object_or_404(QuizOption, pk=pk)
     if request.method == "POST":
